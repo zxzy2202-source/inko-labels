@@ -186,4 +186,5 @@ Existing local application and production reference images were reused. Captions
 - Desktop and 390px mobile checks passed before handoff with all images loaded and no horizontal overflow or clipping.
 - Post-recovery browser verification: complete page rendered, zero JavaScript exceptions, zero console errors and no failed resources.
 - Independent verification: passed after the breadcrumb correction.
-- Commit: not created; repository push and production deployment were not requested.
+- Optimization commit: `393706c` (`feat: standardize product pages and inquiry flows`).
+- Repository push and production deployment were not requested.

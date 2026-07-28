@@ -3,7 +3,31 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import FaqItem from "@/components/FaqItem";
-import { ChevronRight, CheckCircle2, Sparkles, Droplets, FlaskConical, Apple, Wine, Beer, Pill, PawPrint, Home, Car, Factory, Cpu, Leaf, FileText, Package, Layers, Shield, Thermometer, Zap, RotateCcw, AlertTriangle, Snowflake, Barcode, Scroll, Printer, Award, Clock, Truck, Headphones } from "lucide-react";
+import CosmeticLabelsPage from "@/components/CosmeticLabelsPage";
+import FreezerLabelsPage from "@/components/FreezerLabelsPage";
+import VariableDataLabelsPage from "@/components/VariableDataLabelsPage";
+import ThermalLabelsPage from "@/components/ThermalLabelsPage";
+import TamperEvidentLabelsPage from "@/components/TamperEvidentLabelsPage";
+import ChemicalResistantLabelsPage from "@/components/ChemicalResistantLabelsPage";
+import ResealableWipesLabelsPage from "@/components/ResealableWipesLabelsPage";
+import WaterproofLabelsPage from "@/components/WaterproofLabelsPage";
+import EssentialOilLabelsPage from "@/components/EssentialOilLabelsPage";
+import PeptideVialLabelsPage from "@/components/PeptideVialLabelsPage";
+import {
+  AutomotiveLabelsPage,
+  HighTemperatureLabelsPage,
+  IndustrialLabelsPage,
+  PetProductLabelsPage,
+} from "@/components/IndustryProductLabelsPages";
+import BeverageBottleLabelsPage from "@/components/BeverageBottleLabelsPage";
+import FoodPackagingLabelsPage from "@/components/FoodPackagingLabelsPage";
+import SupplementLabelsPage from "@/components/SupplementLabelsPage";
+import WineSpiritsLabelsPage from "@/components/WineSpiritsLabelsPage";
+import { getRemainingProductConfig, getRemainingProductMetadata, RemainingProductPage } from "@/components/RemainingProductPages";
+import RelatedProductsSection from "@/components/RelatedProductsSection";
+import { catalogPaths } from "@/lib/label-catalog";
+import { getProductCardImageAlt } from "@/lib/product-card-images";
+import { ChevronRight, CheckCircle2, Sparkles, Droplets, FlaskConical, Apple, Wine, Beer, Pill, PawPrint, Home, Car, Factory, Cpu, Leaf, FileText, Package, Layers, Shield, Thermometer, Zap, RotateCcw, AlertTriangle, Snowflake, Barcode, Scroll, Printer } from "lucide-react";
 
 // ─── Industry Products ───────────────────────────────────────────────────────
 const industryProducts = [
@@ -11,38 +35,38 @@ const industryProducts = [
     slug: "cosmetic-labels",
     icon: Sparkles,
     title: "Cosmetic & Skincare Labels",
-    subtitle: "Premium labels for beauty and personal care brands",
-    desc: "Premium labels for skincare, serums, haircare, and cosmetics. Foil stamping, soft-touch matte, embossed, and spot UV finishes available.",
-    longDesc: "INKO Custom Labels specializes in high-end cosmetic and skincare label printing. Our labels are designed to enhance your brand's shelf presence with premium finishes including hot foil stamping, soft-touch matte lamination, embossing, and spot UV coating. We work with leading cosmetic brands worldwide, delivering consistent color accuracy and luxury aesthetics at competitive B2B pricing.",
+    subtitle: "Application-fit labels for beauty and personal care brands",
+    desc: "Custom labels for skincare, serum, haircare and cosmetic bottles, jars and tubes, selected around the real container and use conditions.",
+    longDesc: "Cosmetic label construction should be reviewed around the container, formula exposure, application method and desired appearance. Facestock, adhesive, print protection, decoration and roll format are evaluated together, with critical performance confirmed under defined sample or container-test conditions.",
     tags: ["FOIL STAMPING", "SOFT TOUCH", "EMBOSSED", "SPOT UV"],
     img: "/manus-storage/product-hero-cosmetic.jpg",
     materials: ["White BOPP", "Clear BOPP", "Metallic BOPP", "Coated Paper"],
     finishes: ["Gloss Lamination", "Matte Lamination", "Soft-Touch Matte", "Hot Foil Stamping", "Embossing", "Spot UV"],
     features: [
-      "FDA-compliant materials for cosmetic contact",
-      "PANTONE color matching for brand consistency",
-      "Foil stamping in gold, silver, rose gold, holographic",
-      "Soft-touch matte for premium tactile feel",
-      "Waterproof and moisture-resistant options",
-      "Low MOQ from 500 rolls per design",
+      "Container-led material and adhesive review",
+      "Color and white-ink planning against an approved reference",
+      "Foil, embossing and selective-gloss options subject to artwork review",
+      "Oil, moisture and scuff testing under defined conditions",
+      "Clear-film and opacity review on the actual pack",
+      "SKU, language and machine-ready roll planning",
     ],
     industries: ["Skincare", "Haircare", "Makeup", "Fragrance", "Body Care"],
     specs: {
-      moq: "500 rolls / design",
-      leadTime: "7–10 business days",
-      sampleTime: "3–5 business days",
-      printColors: "Up to 7 colors (CMYK + spot)",
-      minSize: "10mm × 20mm",
-      maxSize: "200mm × 300mm",
-      coreSize: "76mm (3\") standard",
-      windDirection: "Inside or outside wind",
+      moq: "Confirmed after size, construction and SKU review",
+      leadTime: "Confirmed after artwork and construction review",
+      sampleTime: "Defined by the required sample or application test",
+      printColors: "Process and spot colors reviewed against artwork",
+      minSize: "Confirmed against container geometry and artwork",
+      maxSize: "Confirmed against container geometry and application",
+      coreSize: "Specified for the applicator or handling method",
+      windDirection: "Confirmed for the applicator and label orientation",
     },
     faqs: [
-      { q: "What is the minimum order quantity for cosmetic labels?", a: "Our standard MOQ is 500 rolls per design. For digital short-run printing, we can accommodate orders as low as 100 labels for sampling purposes." },
-      { q: "Can you match our exact Pantone color?", a: "Yes. We use a 7-color resin-plate flexo press with PANTONE matching capability. We provide a color proof before mass production to ensure exact color accuracy." },
-      { q: "What materials do you recommend for serum and moisturizer bottles?", a: "We recommend White BOPP or Clear BOPP with soft-touch matte lamination for a premium feel. For glass bottles, we suggest a strong permanent adhesive to ensure long-term adhesion." },
-      { q: "Do you offer foil stamping and embossing on the same label?", a: "Yes. Our foil stamping + die-cutting high-speed press can apply hot foil stamping, embossing, and die-cutting in a single pass, which reduces production time and cost." },
-      { q: "How do I send my artwork for production?", a: "Please send us your artwork in AI, PDF, or EPS format with fonts outlined and images at 300 DPI. We provide a free pre-press review and will notify you of any issues before production." },
+      { q: "How is the order quantity confirmed for cosmetic labels?", a: "Quantity is reviewed with label size, construction, SKU count, version split and application method before the production scope is confirmed." },
+      { q: "How should cosmetic label color be approved?", a: "Define the color reference and white-ink plan, then compare the physical result on the intended container because its color, clarity and surface can change the appearance." },
+      { q: "What materials should be considered for serum and moisturizer bottles?", a: "Paper, BOPP and other films can be useful starting points. The final construction depends on the actual container, curvature, formula exposure, moisture, squeeze and finish requirements." },
+      { q: "Can foil, embossing and selective gloss be combined?", a: "Decoration options are reviewed against the artwork, facestock, label size, curvature, fine copy and durability requirements before a process route is confirmed." },
+      { q: "What should be sent for an artwork and application review?", a: "Send the artwork, dieline, container details, label size, quantity and versions, application method, target finish and any known exposure or failure risk." },
     ],
   },
   {
@@ -84,7 +108,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "peptide-labels",
+    slug: "peptide-vial-labels",
     icon: FlaskConical,
     title: "Peptide & Small Vial Labels",
     subtitle: "Precision labels for pharmaceutical and research packaging",
@@ -122,7 +146,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "food-labels",
+    slug: "food-packaging-labels",
     icon: Apple,
     title: "Food Packaging Labels",
     subtitle: "FDA-compliant labels for food and specialty food brands",
@@ -160,7 +184,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "beverage-labels",
+    slug: "beverage-bottle-labels",
     icon: Beer,
     title: "Beverage Bottle Labels",
     subtitle: "Moisture-resistant labels for bottles and cans",
@@ -274,7 +298,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "pet-food-labels",
+    slug: "pet-product-labels",
     icon: PawPrint,
     title: "Pet Food & Pet Care Labels",
     subtitle: "Durable labels for pet food bags, cans, and treats",
@@ -312,7 +336,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "household-labels",
+    slug: "household-cleaning-labels",
     icon: Home,
     title: "Household & Cleaning Labels",
     subtitle: "Chemical-resistant labels for cleaning and household products",
@@ -350,7 +374,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "automotive-labels",
+    slug: "automotive-lubricant-labels",
     icon: Car,
     title: "Automotive & Lubricant Labels",
     subtitle: "High-performance labels for automotive and lubricant products",
@@ -388,7 +412,7 @@ const industryProducts = [
     ],
   },
   {
-    slug: "industrial-labels",
+    slug: "industrial-chemical-labels",
     icon: Factory,
     title: "Industrial & Chemical Labels",
     subtitle: "Heavy-duty labels for industrial and chemical applications",
@@ -544,7 +568,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "kraft-labels",
+    slug: "kraft-paper-labels",
     icon: Package,
     title: "Kraft & Textured Paper Labels",
     subtitle: "Natural and artisan-look labels for organic and craft brands",
@@ -582,7 +606,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "bopp-labels",
+    slug: "white-bopp-labels",
     icon: Layers,
     title: "White BOPP Labels",
     subtitle: "Durable white film labels for waterproof applications",
@@ -620,7 +644,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "clear-labels",
+    slug: "clear-bopp-labels",
     icon: Layers,
     title: "Clear BOPP Labels",
     subtitle: "Transparent no-label-look labels for premium packaging",
@@ -658,7 +682,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "metallic-labels",
+    slug: "metallic-specialty-labels",
     icon: Sparkles,
     title: "Metallic BOPP Labels",
     subtitle: "Eye-catching metallic film labels for premium products",
@@ -734,7 +758,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "pet-film-labels",
+    slug: "pet-durable-film-labels",
     icon: Shield,
     title: "PET & Durable Film Labels",
     subtitle: "High-performance polyester labels for demanding applications",
@@ -810,7 +834,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "waterproof-labels",
+    slug: "waterproof-condensation-resistant-labels",
     icon: Droplets,
     title: "Waterproof Labels",
     subtitle: "100% waterproof labels for wet and outdoor environments",
@@ -927,38 +951,38 @@ const materialProducts = [
     slug: "chemical-resistant-labels",
     icon: FlaskConical,
     title: "Chemical-Resistant Labels",
-    subtitle: "Heavy-duty labels for chemical and industrial products",
-    desc: "Heavy-duty chemical-resistant labels for industrial chemicals, solvents, and hazardous materials.",
-    longDesc: "Chemical-resistant labels are essential for products containing harsh chemicals, solvents, and hazardous materials. INKO produces heavy-duty labels with specialized chemical-resistant adhesives and substrates that comply with GHS/CLP hazard communication standards.",
-    tags: ["CHEMICAL-RESISTANT", "GHS COMPLIANT", "SOLVENT-PROOF", "HEAVY-DUTY"],
-    img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1200&q=80",
+    subtitle: "Labels reviewed against the actual chemical, concentration, contact type and container surface",
+    desc: "Chemical-resistant label constructions selected around the defined chemical agent, exposure type and GHS identification requirements.",
+    longDesc: "Chemical-resistant label construction must be reviewed against the actual chemical agent, concentration, temperature, contact type and container surface. PET, polyimide and durable polyolefin films are starting points for discussion. GHS/CLP hazard communication requirements set the framework for pictograms, signal words, hazard and precautionary statements. No construction should be assumed suitable until tested on the actual container.",
+    tags: ["CHEMICAL-RESISTANT", "GHS IDENTIFICATION", "PET FILM", "POLYIMIDE"],
+    img: "/manus-storage/product-industrial-labels_6294141b.jpg",
     materials: ["PET Film", "Polyimide", "PE Film"],
-    finishes: ["Gloss Lamination", "Matte Lamination"],
+    finishes: ["Gloss or Matte Protection", "UV Lamination where required"],
     features: [
-      "Resistant to acids, bases, and organic solvents",
-      "GHS/CLP compliant for hazardous materials",
-      "Maintains adhesion in chemical environments",
-      "UV-resistant for outdoor storage",
-      "Available in various sizes for drums and containers",
-      "Low MOQ from 500 rolls per design",
+      "Facestock and adhesive reviewed against the defined chemical agent",
+      "GHS/CLP elements sized and placed per the applicable regulation",
+      "Four exposure modes: splash, vapour, wipe, continuous contact and immersion",
+      "Test on the actual container under defined chemical and temperature conditions",
+      "Combined chemical and outdoor exposure review where required",
+      "MOQ confirmed after chemical, size and artwork review",
     ],
     industries: ["Industrial Chemicals", "Cleaning Products", "Pharmaceutical", "Laboratory", "Oil & Gas"],
     specs: {
-      moq: "500 rolls / design",
-      leadTime: "7–10 business days",
-      sampleTime: "3–5 business days",
-      printColors: "Up to 7 colors (CMYK + spot)",
-      minSize: "30mm × 50mm",
-      maxSize: "300mm × 400mm",
-      coreSize: "76mm (3\") standard",
-      windDirection: "Inside or outside wind",
+      moq: "Confirmed after chemical exposure and size review",
+      leadTime: "Confirmed after construction and test scope review",
+      sampleTime: "Defined by the required chemical exposure test",
+      printColors: "Process and spot colours reviewed against artwork and chemical exposure",
+      minSize: "Confirmed against container geometry and GHS requirements",
+      maxSize: "Confirmed against container and converting method",
+      coreSize: "Specified for the applicator or handling method",
+      windDirection: "Inside or outside wind, confirmed against equipment",
     },
     faqs: [
-      { q: "What chemicals can your chemical-resistant labels withstand?", a: "Our chemical-resistant labels are formulated to resist acids, bases, alcohols, ketones, and most organic solvents. Please contact us with your specific chemical exposure requirements for a tailored recommendation." },
-      { q: "Do your chemical labels comply with GHS hazard communication standards?", a: "Yes. We produce GHS/CLP-compliant labels with all required hazard pictograms, signal words, and hazard statements for chemical products." },
-      { q: "Can you produce labels for large drums and IBC containers?", a: "Yes. We can produce labels up to 300mm × 400mm for drums, IBC containers, and large chemical packaging." },
-      { q: "What substrate do you recommend for the most demanding chemical environments?", a: "For the most demanding chemical environments, we recommend polyimide (Kapton) or PET film with aggressive chemical-resistant adhesives." },
-      { q: "Do your chemical labels maintain adhesion after immersion in chemicals?", a: "Our chemical-resistant labels are designed to maintain adhesion during normal chemical exposure. For immersion applications, please contact us for our specialized immersion-grade label options." },
+      { q: "Does chemical resistance mean every chemical is covered?", a: "No. Resistance is specific to the chemical agent, concentration, temperature and contact duration. Define the actual exposure before selecting a construction." },
+      { q: "How should GHS/CLP labels be specified?", a: "Provide the required pictograms, signal words, hazard and precautionary statements, plus the regulated format, size and languages per market. The label must remain attached and legible for the full product lifecycle." },
+      { q: "What substrates are available?", a: "PET film, polyimide and select polyolefin films can be evaluated. None should be assumed suitable until tested with the actual chemical under defined conditions." },
+      { q: "Do labels survive immersion?", a: "Immersion is a distinct exposure type. Adhesive, facestock, ink and edge sealing must be tested under the exact immersion conditions." },
+      { q: "Can chemical-resistant labels also handle outdoor exposure?", a: "Some constructions can be reviewed for combined chemical and UV exposure. Both must be tested together on the actual container." },
     ],
   },
   {
@@ -1079,118 +1103,118 @@ const materialProducts = [
     slug: "tamper-evident-labels",
     icon: AlertTriangle,
     title: "Tamper-Evident Labels",
-    subtitle: "Security labels that show evidence of tampering",
-    desc: "Tamper-evident and void labels for product security and anti-counterfeiting.",
-    longDesc: "Tamper-evident labels provide visible evidence of tampering or unauthorized opening. INKO produces a range of tamper-evident labels including void labels, destructible labels, and security seals for pharmaceutical, food, and electronics applications.",
-    tags: ["TAMPER-EVIDENT", "VOID", "SECURITY", "ANTI-COUNTERFEIT"],
-    img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1200&q=80",
-    materials: ["Destructible Vinyl", "VOID PET Film", "Security Paper"],
-    finishes: ["Gloss Lamination", "Matte Lamination"],
+    subtitle: "Visible evidence designed around the pack, closure, surface and inspection method",
+    desc: "VOID, non-transfer and destructible constructions reviewed against the actual surface and required evidence.",
+    longDesc: "Tamper-evident labels are designed to show visible evidence when removal or opening is attempted. The mechanism, material and adhesive should be selected around the real pack, closure, surface, application conditions, dwell time and agreed removal test. Tamper evidence does not by itself authenticate a product or establish regulatory compliance.",
+    tags: ["TAMPER-EVIDENT", "VOID", "DESTRUCTIBLE", "SECURITY SEAL"],
+    img: "/manus-storage/product-industrial-labels_6294141b.jpg",
+    materials: ["VOID PET Film", "Destructible Film", "Frangible Paper"],
+    finishes: ["Gloss or Matte Protection", "Controlled Print Elements"],
     features: [
-      "Visible tamper evidence on removal",
-      "VOID pattern revealed when label is removed",
-      "Destructible labels that cannot be reapplied",
-      "Anti-counterfeit holographic options",
-      "Suitable for pharmaceutical, food, and electronics",
-      "Low MOQ from 500 rolls per design",
+      "Total-transfer, partial-transfer and non-transfer VOID options",
+      "Destructible constructions subject to surface and dwell testing",
+      "Evidence location and inspection method defined before selection",
+      "Custom print and serialization subject to data-control review",
+      "Actual pack, closure or device surface validation",
+      "Roll format confirmed against the intended application method",
     ],
     industries: ["Pharmaceutical", "Food & Beverage", "Electronics", "Cosmetics", "Automotive"],
     specs: {
-      moq: "500 rolls / design",
-      leadTime: "7–10 business days",
-      sampleTime: "3–5 business days",
-      printColors: "Up to 7 colors (CMYK + spot)",
-      minSize: "20mm × 30mm",
-      maxSize: "150mm × 200mm",
-      coreSize: "76mm (3\") standard",
-      windDirection: "Inside or outside wind",
+      moq: "Confirmed after mechanism, size and artwork review",
+      leadTime: "Confirmed after construction and test scope review",
+      sampleTime: "Defined by the required application and removal test",
+      printColors: "Process and spot colors reviewed against artwork",
+      minSize: "Confirmed against seal geometry and evidence mechanism",
+      maxSize: "Confirmed against the application and converting method",
+      coreSize: "Specified for the applicator or handling method",
+      windDirection: "Inside or outside wind, confirmed against equipment",
     },
     faqs: [
-      { q: "How do tamper-evident labels work?", a: "Tamper-evident labels use specialized materials that leave visible evidence of removal. VOID labels reveal a 'VOID' pattern when removed. Destructible labels break apart when removal is attempted, making reapplication impossible." },
-      { q: "What is the difference between VOID labels and destructible labels?", a: "VOID labels reveal a 'VOID' or 'OPENED' pattern on both the label and the surface when removed. Destructible labels physically break apart when removal is attempted, making them impossible to remove in one piece." },
-      { q: "Are tamper-evident labels suitable for pharmaceutical products?", a: "Yes. Our tamper-evident labels are widely used in pharmaceutical applications for product security and compliance with regulatory requirements for tamper-evident packaging." },
-      { q: "Can you add holographic elements for anti-counterfeiting?", a: "Yes. We offer holographic tamper-evident labels with custom holographic patterns that are difficult to replicate, providing an additional layer of anti-counterfeiting protection." },
-      { q: "Do tamper-evident labels work on all surface types?", a: "Our tamper-evident labels work on most smooth surfaces including glass, plastic, and metal. Performance may vary on rough or textured surfaces." },
+      { q: "How do tamper-evident labels work?", a: "They use a selected transfer, separation or fracture mechanism to create visible evidence when removal is attempted. The result must be tested on the actual surface under defined conditions." },
+      { q: "What is the difference between VOID and destructible labels?", a: "VOID film creates a designed transfer or separation pattern. Destructible material is intended to fracture. Neither behavior should be assumed until the construction is tested on the actual surface." },
+      { q: "Does tamper evidence authenticate a product?", a: "No. Tamper evidence indicates disturbance. Authentication requires separate identity, data, inspection and supply-chain controls." },
+      { q: "Can controlled holographic or serialized elements be added?", a: "They can be reviewed as additional layers, subject to design, data and inspection controls. They do not replace application testing." },
+      { q: "Do tamper-evident labels work on all surfaces?", a: "No universal construction works on every surface. Material, coating, texture, curvature, contamination, temperature and dwell time all affect the result." },
     ],
   },
   {
-    slug: "resealable-labels",
+    slug: "resealable-wet-wipes-labels",
     icon: Package,
     title: "Resealable Wet Wipes Labels",
-    subtitle: "Resealable flap labels for wet wipes and moist products",
-    desc: "Resealable flap labels for wet wipes, moist towelettes, and moisture-sensitive products.",
-    longDesc: "Resealable labels feature a peel-and-reseal flap that allows consumers to open and reclose the package multiple times while maintaining moisture. INKO produces high-quality resealable labels for wet wipes, moist towelettes, and similar products.",
-    tags: ["RESEALABLE", "PEEL & RESEAL", "MOISTURE SEAL", "WET WIPES"],
-    img: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=1200&q=80",
+    subtitle: "Flap-label construction reviewed against the pack film, adhesive cycle, registration and filling line",
+    desc: "Resealable flap labels for wet wipes and moisture-sensitive packs, selected around the actual pack film and dispensing behaviour.",
+    longDesc: "Resealable labels feature a peel-and-reseal flap. Construction depends on the pack film, flap geometry, adhesive, print registration and converting method. A construction that reseals on one pack film may fail on another. Performance should be validated on the actual filled pack under representative usage conditions.",
+    tags: ["RESEALABLE", "PEEL & RESEAL", "MOISTURE MANAGEMENT", "WET WIPES"],
+    img: "/manus-storage/hero-labels-showcase_bfe5db00.jpg",
     materials: ["White BOPP", "Clear BOPP", "PE Film"],
-    finishes: ["Gloss Lamination", "Matte Lamination"],
+    finishes: ["Gloss or Matte Protection", "Flap-specific Adhesive-Free Zones"],
     features: [
-      "Peel-and-reseal flap for multiple openings",
-      "Maintains moisture seal between uses",
-      "Suitable for wet wipes and moist products",
-      "Custom flap sizes and configurations",
-      "Excellent print quality on resealable surface",
-      "Low MOQ from 500 rolls per design",
+      "Custom flap size, shape, position and opening direction",
+      "Adhesive reviewed for peel-open and reseal on the actual pack film",
+      "Moisture management between uses, not hermetic sealing",
+      "Base and flap print registration across converting and filling",
+      "Pack film compatibility and filling-line review",
+      "MOQ confirmed after pack and size review",
     ],
     industries: ["Wet Wipes", "Baby Care", "Personal Care", "Cleaning Products", "Medical"],
     specs: {
-      moq: "500 rolls / design",
-      leadTime: "10–14 business days",
-      sampleTime: "5–7 business days",
-      printColors: "Up to 7 colors (CMYK + spot)",
-      minSize: "50mm × 70mm",
-      maxSize: "200mm × 300mm",
-      coreSize: "76mm (3\") standard",
-      windDirection: "Inside or outside wind",
+      moq: "Confirmed after pack film and size review",
+      leadTime: "Confirmed after construction and test scope review",
+      sampleTime: "Defined by the required pack and cycle test",
+      printColors: "Process and spot colors reviewed against artwork and registration",
+      minSize: "Confirmed against flap geometry and pack dimensions",
+      maxSize: "Confirmed against pack and converting method",
+      coreSize: "Specified for the applicator or handling method",
+      windDirection: "Inside or outside wind, confirmed against equipment",
     },
     faqs: [
-      { q: "How many times can a resealable label be opened and resealed?", a: "Our resealable labels are designed for 50–100 open/reseal cycles while maintaining an effective moisture seal. Performance depends on the specific product and usage conditions." },
-      { q: "Can resealable labels maintain a hermetic moisture seal?", a: "Our resealable labels provide an effective moisture seal that significantly slows moisture loss between uses. They are not designed for hermetic sealing of highly moisture-sensitive products." },
-      { q: "What is the minimum size for resealable labels?", a: "Our minimum size for resealable labels is 50mm × 70mm to accommodate the resealable flap mechanism. Custom sizes and flap configurations are available." },
-      { q: "Are resealable labels suitable for baby wipes?", a: "Yes. Our resealable labels are widely used for baby wipes and other baby care products. We use materials that comply with baby product safety standards." },
-      { q: "Can you print on both the base label and the resealable flap?", a: "Yes. We can print full-color graphics on both the base label and the resealable flap, allowing for maximum branding and information display." },
+      { q: "How many times can a resealable label be opened and resealed?", a: "Cycle count depends on the adhesive, pack film, product contents and usage. A construction should be tested under representative conditions before a cycle specification is confirmed." },
+      { q: "Does a resealable label provide a moisture-proof seal?", a: "It reduces moisture loss between uses. It is not a hermetic seal. Define the complete packaging system for highly moisture-sensitive products." },
+      { q: "What materials are used?", a: "White BOPP, clear BOPP and PE film constructions can be reviewed. Selection depends on the pack film, product contents and reseal requirements." },
+      { q: "Are resealable labels suitable for baby care products?", a: "They can be evaluated. Safety and regulatory suitability depend on the market, product and closure system. The responsible brand or regulatory team should approve the final construction." },
+      { q: "Can you print on both the base and the flap?", a: "Yes. Full-colour graphics on base, flap or both, subject to registration and adhesive-free-zone review." },
     ],
   },
   {
-    slug: "barcode-labels",
+    slug: "variable-data-labels",
     icon: Barcode,
     title: "Barcode & Variable Data Labels",
-    subtitle: "Pre-printed labels with barcodes, QR codes, and serial numbers",
-    desc: "Pre-printed labels with barcodes, QR codes, serial numbers, and variable data for traceability.",
-    longDesc: "Variable data labels allow each label in a roll to carry unique information such as serial numbers, barcodes, QR codes, and expiry dates. INKO produces high-quality variable data labels using digital printing technology for precise and reliable barcode scanning.",
+    subtitle: "Controlled serial, barcode and QR code label projects",
+    desc: "Variable data labels planned around the source file, uniqueness rule, target scanner, verification method and roll format.",
+    longDesc: "A controlled variable-data project defines the source file, field rules, code type, quantity, uniqueness owner, target scanner, verification method, waste and replacement controls, and roll or carton reconciliation before production approval.",
     tags: ["BARCODE", "QR CODE", "SERIAL NUMBER", "TRACEABILITY"],
     img: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=1200&q=80",
     materials: ["White BOPP", "Coated Paper", "PET Film"],
     finishes: ["Gloss Lamination", "Matte Lamination"],
     features: [
-      "High-resolution barcode and QR code printing",
-      "Serialized variable data for traceability",
-      "GS1-compliant barcode formats",
-      "Lot number and expiry date printing",
-      "Compatible with all major barcode scanners",
-      "Low MOQ from 500 rolls per design",
+      "Source-data and field-rule review",
+      "Representative code and scan proof",
+      "Controlled waste and replacement rules",
+      "Serial-range and quantity reconciliation",
+      "Roll and carton range identification planning",
+      "Test-batch approval before production scale-up",
     ],
     industries: ["Logistics", "Retail", "Pharmaceutical", "Food & Beverage", "Electronics"],
     specs: {
-      moq: "500 rolls / design",
-      leadTime: "7–10 business days",
-      sampleTime: "3–5 business days",
-      printColors: "Up to 7 colors (CMYK + spot)",
-      minSize: "20mm × 30mm",
-      maxSize: "150mm × 200mm",
-      coreSize: "76mm (3\") standard",
-      windDirection: "Inside or outside wind",
+      moq: "Confirmed after data, construction and test scope review",
+      leadTime: "Confirmed after data and artwork approval",
+      sampleTime: "Defined by the proof and test-batch requirement",
+      printColors: "Reviewed against fixed artwork and variable fields",
+      minSize: "Confirmed against code, scanner and label construction",
+      maxSize: "Confirmed against package and application requirements",
+      coreSize: "Specified for the applicator or downstream process",
+      windDirection: "Confirmed with roll orientation and applicator needs",
     },
     faqs: [
-      { q: "What barcode formats do you support?", a: "We support all major barcode formats including Code 128, Code 39, EAN-13, EAN-8, UPC-A, UPC-E, QR Code, Data Matrix, PDF417, and GS1 DataBar." },
-      { q: "Can each label in a roll have a unique barcode or serial number?", a: "Yes. We offer variable data printing where each label carries a unique barcode, serial number, QR code, or other variable information for traceability and serialization." },
-      { q: "What is the minimum barcode size for reliable scanning?", a: "The minimum barcode size depends on the barcode type and scanning distance. We recommend a minimum X-dimension of 0.25mm for Code 128 and a minimum module size of 0.35mm for QR codes." },
-      { q: "Do your barcodes comply with GS1 standards?", a: "Yes. We produce GS1-compliant barcodes for retail, logistics, and pharmaceutical applications. We can provide a GS1 compliance certificate upon request." },
-      { q: "Can you combine variable barcodes with fixed full-color graphics?", a: "Yes. We can combine fixed full-color flexo-printed graphics with variable digital-printed barcodes and data in a single label, providing both visual appeal and traceability." },
+      { q: "How is a code format confirmed?", a: "Share the code type, encoded fields, data standard, target scanner and customer acceptance method. Compatibility is confirmed against the approved project scope rather than a universal format list." },
+      { q: "Can each label carry a unique identifier?", a: "A serialised project can be reviewed when the source, uniqueness owner, range, quantity, waste and replacement rules are defined and approved for a test batch." },
+      { q: "What is the minimum reliable code size?", a: "There is no single size for every code and scanner. Dimensions depend on the symbology, data length, print method, material, scanner, distance and environment, so a representative proof should be tested." },
+      { q: "Who is responsible for GS1 or regulatory content?", a: "The customer owns the identifier allocation, regulatory content and approvals. Production should follow the approved data and artwork; any verification scope must be defined for the project." },
+      { q: "Can fixed graphics and variable fields share one label?", a: "The artwork and variable fields can be reviewed together when their print process, material, code contrast, finishing and verification requirements are compatible." },
     ],
   },
   {
-    slug: "roll-labels",
+    slug: "custom-printed-roll-labels",
     icon: Scroll,
     title: "Custom Printed Roll Labels",
     subtitle: "Full-color custom labels on rolls for all industries",
@@ -1228,7 +1252,7 @@ const materialProducts = [
     ],
   },
   {
-    slug: "short-run-labels",
+    slug: "multi-sku-short-run-labels",
     icon: Printer,
     title: "Digital Short-Run Labels",
     subtitle: "Low-MOQ digital printing for small batches and samples",
@@ -1267,19 +1291,583 @@ const materialProducts = [
   },
 ];
 
+const applicationProducts = [
+  {
+    slug: "wet-wipes-personal-care-labels",
+    icon: Package,
+    title: "Wet Wipes & Personal Care Labels",
+    subtitle: "Labels reviewed for flexible packs and repeated opening",
+    desc: "Pressure-sensitive and resealable label constructions for wet wipes and personal-care packaging.",
+    longDesc: "Wet wipes and personal-care labels should be selected around the pack film, opening cycle, moisture, dispensing force and available adhesive area.",
+    tags: ["RESEALABLE", "FLEXIBLE PACK", "APPLICATION REVIEW"],
+    img: "/manus-storage/product-cosmetic-labels_3696937e.jpg",
+    materials: ["White BOPP", "Clear BOPP", "PET Film"],
+    finishes: ["Gloss Lamination", "Matte Lamination"],
+    features: [],
+    industries: ["Wet Wipes", "Personal Care", "Pet Wipes"],
+    specs: { moq: "Project review", leadTime: "Project review", sampleTime: "Project review", printColors: "Project review", minSize: "Project review", maxSize: "Project review", coreSize: "Project review", windDirection: "Project review" },
+    faqs: [],
+  },
+  {
+    slug: "cold-chain-frozen-food-labels",
+    icon: Snowflake,
+    title: "Cold Chain & Frozen Food Labels",
+    subtitle: "Labels reviewed for chilled and frozen packaging",
+    desc: "Label constructions selected around cold application, frozen service and condensation cycles.",
+    longDesc: "Cold-chain and frozen-food labels require the application temperature, service temperature, condensation, frost, dwell time and package surface to be defined before selection.",
+    tags: ["COLD CHAIN", "FROZEN PACKAGING", "DEFINED CONDITIONS"],
+    img: "/manus-storage/product-food-labels_1701c8ab.jpg",
+    materials: ["White BOPP", "PET Film", "Paper Options"],
+    finishes: ["Gloss Lamination", "Matte Lamination"],
+    features: [],
+    industries: ["Frozen Food", "Cold Storage", "Chilled Products"],
+    specs: { moq: "Project review", leadTime: "Project review", sampleTime: "Project review", printColors: "Project review", minSize: "Project review", maxSize: "Project review", coreSize: "Project review", windDirection: "Project review" },
+    faqs: [],
+  },
+  {
+    slug: "blank-roll-labels",
+    icon: Scroll,
+    title: "Blank Roll Labels",
+    subtitle: "Blank labels for on-demand printing",
+    desc: "Blank roll labels reviewed against the printer, ribbon, sensing and roll requirements.",
+    longDesc: "Blank roll labels should match the printer, ribbon, facestock, liner, sensing method, core, roll diameter and downstream use.",
+    tags: ["BLANK ROLLS", "THERMAL TRANSFER", "PRINTER FIT"],
+    img: "/manus-storage/factory-production-line_3b0322fe.jpg",
+    materials: ["Paper", "White BOPP", "PET Film", "Thermal Materials"],
+    finishes: ["Uncoated", "Top-Coated", "Printable Surface"],
+    features: [],
+    industries: ["Warehousing", "Manufacturing", "Retail", "Logistics"],
+    specs: { moq: "Project review", leadTime: "Project review", sampleTime: "Project review", printColors: "Project review", minSize: "Project review", maxSize: "Project review", coreSize: "Project review", windDirection: "Project review" },
+    faqs: [],
+  },
+  {
+    slug: "sheet-labels",
+    icon: FileText,
+    title: "Sheet Labels",
+    subtitle: "Sheet-format labels for manual application",
+    desc: "Sheet labels for trials, samples, manual application and project-specific use.",
+    longDesc: "Sheet labels should be defined around the sheet size, printing or hand-application method, die shape, material, environment and quantity.",
+    tags: ["SHEET FORMAT", "MANUAL APPLICATION", "PROJECT REVIEW"],
+    img: "/manus-storage/hero-labels-showcase_bfe5db00.jpg",
+    materials: ["Paper", "White BOPP", "Clear BOPP", "PET Film"],
+    finishes: ["Gloss", "Matte", "Unlaminated"],
+    features: [],
+    industries: ["Product Sampling", "Manual Packing", "Short Projects"],
+    specs: { moq: "Project review", leadTime: "Project review", sampleTime: "Project review", printColors: "Project review", minSize: "Project review", maxSize: "Project review", coreSize: "Not applicable", windDirection: "Not applicable" },
+    faqs: [],
+  },
+];
+
 // ─── All products combined ────────────────────────────────────────────────────
-const allProducts = [...industryProducts, ...materialProducts];
+const rawProducts = [...industryProducts, ...materialProducts, ...applicationProducts];
+const safeProductTags = ["APPLICATION REVIEW", "CONSTRUCTION REVIEW", "PHYSICAL TESTING"];
+const safeProductFeatures = [
+  "Container, package and surface reviewed before construction selection",
+  "Exposure, temperature and service conditions defined before performance is confirmed",
+  "Artwork, SKU count and variable-data requirements reviewed together",
+  "Candidate facestocks, adhesives and finishes narrowed around the actual application",
+  "Critical adhesion, resistance and compatibility requirements confirmed by representative testing",
+  "Quantity, dimensions, schedule and roll format confirmed after project review",
+];
+const safeProductSpecs = {
+  moq: "Confirmed after size, construction, quantity and SKU review",
+  leadTime: "Confirmed after artwork, construction and test-scope approval",
+  sampleTime: "Defined by the required sample or application test",
+  printColors: "Process and spot colors reviewed against artwork and reference requirements",
+  minSize: "Confirmed against package geometry, artwork and converting requirements",
+  maxSize: "Confirmed against package geometry, application and converting requirements",
+  coreSize: "Specified for the applicator or handling method",
+  windDirection: "Confirmed for the applicator and label orientation",
+};
+
+function getSafeDescription(title: string) {
+  return `${title} should be selected around the actual container, contents, application method and service environment. Facestock, adhesive, print, finish and roll format are reviewed as one construction, then critical performance is confirmed under defined conditions.`;
+}
+
+function getProjectFaqs(title: string) {
+  return [
+    { q: `How do you select a construction for ${title}?`, a: "We review the container or package, surface, contents, application temperature, service environment, label size, artwork and application method before narrowing the facestock, adhesive and finish." },
+    { q: "Can a material name guarantee the final performance?", a: "No. Final performance depends on the facestock, adhesive, container, surface condition, temperature, exposure and application process. Critical requirements should be tested on the actual package." },
+    { q: "What should I send for an application review?", a: "Send the package or container material, label size, use environment, quantity, SKU count, artwork status and any roll or applicator requirements. Physical samples are useful when adhesion or exposure is critical." },
+    { q: "How are roll specifications confirmed?", a: "For roll labels, we review core size, maximum roll diameter, unwind direction, label gap, liner, sensing method, line speed and packing requirements before production." },
+  ];
+}
+
+const allProducts = rawProducts.map((product) => ({
+  ...product,
+  subtitle: "Application-fit construction reviewed around the actual package and service conditions",
+  desc: getSafeDescription(product.title),
+  longDesc: getSafeDescription(product.title),
+  tags: safeProductTags,
+  features: safeProductFeatures,
+  specs: safeProductSpecs,
+  faqs: getProjectFaqs(product.title),
+}));
+const fallbackRelatedProductSlugs: Record<string, string[]> = {
+  "oil-resistant-labels": ["essential-oil-labels", "industrial-chemical-labels", "white-bopp-labels"],
+  "multi-sku-short-run-labels": ["variable-data-labels", "custom-printed-roll-labels", "blank-roll-labels"],
+};
+const dedicatedProductSlugs = new Set([
+  "multi-sku-short-run-labels",
+  "oil-resistant-labels",
+  "waterproof-condensation-resistant-labels",
+]);
+const safeRelatedSummaries = new Map(
+  catalogPaths.flatMap((path) => path.items).map((item) => [item.href, item.summary]),
+);
+
+const projectReviewChecklist = [
+  "Container or packaging material, surface and shape",
+  "Application temperature, service temperature and storage",
+  "Moisture, oil, chemical, abrasion or outdoor exposure",
+  "Artwork status, SKU count and variable-data requirements",
+  "Manual application, applicator or on-demand printer requirements",
+  "Label size, quantity, core, roll diameter, unwind and packing",
+];
+
+const projectInputs = [
+  "Product and package",
+  "Container material",
+  "Use environment",
+  "Label size",
+  "Quantity and SKUs",
+  "Artwork status",
+  "Application method",
+  "Roll requirements",
+];
+
+const industryPageMetadata: Record<string, {
+  title: string;
+  description: string;
+  keywords: string[];
+  image: string;
+  imageAlt: string;
+}> = {
+  "pet-product-labels": {
+    title: "Custom Pet Food and Pet Care Labels",
+    description: "Custom labels for pet food bags, cans, treats and care products. Review package flex, moisture, grease, refrigeration, required copy and roll format before production.",
+    keywords: ["custom pet food labels", "pet product labels", "pet treat labels", "pet care labels", "pet food pouch labels", "pet food can labels", "pet supplement labels"],
+    image: "https://inkolabels.com/manus-storage/product-petfood-labels_ecc6466e.jpg",
+    imageAlt: "Custom printed labels on pet food and pet care packaging",
+  },
+  "automotive-lubricant-labels": {
+    title: "Custom Automotive and Lubricant Labels",
+    description: "Custom labels for oils, lubricants, additives, parts and service products. Define the surface, fluid contact, abrasion, temperature, UV and service duration before production.",
+    keywords: ["custom automotive labels", "lubricant labels", "engine oil labels", "automotive parts labels", "oil bottle labels", "durable equipment labels", "automotive barcode labels"],
+    image: "https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg",
+    imageAlt: "Industrial labels for automotive fluids, parts and equipment",
+  },
+  "industrial-chemical-labels": {
+    title: "Custom Industrial and Chemical Labels",
+    description: "Custom labels for chemical containers, drums, IBCs, machinery and industrial equipment. Define the chemical, surface, exposure mode, service conditions and traceability requirements before production.",
+    keywords: ["custom industrial labels", "chemical container labels", "drum labels", "IBC labels", "industrial equipment labels", "hazard communication labels", "industrial barcode labels"],
+    image: "https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg",
+    imageAlt: "Custom industrial and chemical identification labels",
+  },
+  "high-temp-labels": {
+    title: "Custom High-Temperature Labels",
+    description: "Custom labels for defined elevated-temperature applications. Separate application, continuous and peak temperatures, duration, cycling, surface and print-protection requirements before production.",
+    keywords: ["custom high temperature labels", "heat resistant labels", "polyimide labels", "industrial oven labels", "autoclave label testing", "electronics component labels", "thermal cycle labels"],
+    image: "https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg",
+    imageAlt: "Industrial labels reviewed for defined elevated-temperature applications",
+  },
+};
 
 // ─── SEO: generateStaticParams & generateMetadata ────────────────────────────
 export async function generateStaticParams() {
-  return allProducts.map((p) => ({ slug: p.slug }));
+  return allProducts.filter((product) => !dedicatedProductSlugs.has(product.slug)).map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const product = allProducts.find((p) => p.slug === params.slug);
   if (!product) return {};
-  const title = `${product.title} — Custom Label Manufacturer China`;
-  const description = `${product.longDesc.slice(0, 155)}…`;
+  const remainingProductMetadata = getRemainingProductMetadata(product.slug);
+  if (remainingProductMetadata) return remainingProductMetadata;
+  if (product.slug === "cosmetic-labels") {
+    const title = "Custom Cosmetic & Skincare Labels";
+    const description = "Custom cosmetic labels for bottles, jars and tubes. Compare BOPP, paper, adhesives and finishes, then define sample or container testing before production.";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom cosmetic labels",
+        "cosmetic labels",
+        "cosmetic bottle labels",
+        "skincare labels",
+        "skincare product labels",
+        "serum bottle labels",
+        "cosmetic jar labels",
+        "cosmetic label manufacturer",
+        "lip gloss labels",
+        "custom skincare labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/cosmetic-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/cosmetic-labels",
+        images: [{
+          url: "https://inkolabels.com/manus-storage/product-hero-cosmetic.jpg",
+          width: 2560,
+          height: 1440,
+          alt: "Custom cosmetic and skincare labels on bottles and jars",
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["https://inkolabels.com/manus-storage/product-hero-cosmetic.jpg"],
+      },
+    };
+  }
+  if (product.slug === "waterproof-condensation-resistant-labels") {
+    const title = "Waterproof & Condensation-Resistant Labels";
+    const description = "Waterproof labels with wet-strength adhesives for ice-bucket, refrigerated, outdoor and condensation-exposure applications. Surface conditions, exposure type and adhesion confirmed before production.";
+    return {
+      title,
+      description,
+      keywords: [
+        "waterproof labels",
+        "condensation resistant labels",
+        "wet strength labels",
+        "ice bucket labels",
+        "outdoor waterproof labels",
+        "waterproof label manufacturer China",
+        "BOPP waterproof labels",
+        "beverage bottle labels waterproof",
+        "marine labels",
+        "UV resistant labels outdoor",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/waterproof-condensation-resistant-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/waterproof-condensation-resistant-labels",
+        images: [{ url: "https://inkolabels.com/manus-storage/product-hero-beverage.jpg", width: 1200, height: 630, alt: "Waterproof labels on beverage bottles in ice" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: ["https://inkolabels.com/manus-storage/product-hero-beverage.jpg"] },
+    };
+  }
+  if (product.slug === "freezer-labels") {
+    const title = "Freezer Labels & Cryogenic Low-Temp Labels";
+    const description = "Freezer and low-temperature labels for frozen food and cold-chain applications. Review the package, application temperature and freeze-thaw conditions before production.";
+    return {
+      title,
+      description,
+      keywords: [
+        "freezer labels",
+        "cryogenic labels",
+        "low temperature labels",
+        "cold chain labels",
+        "frozen food labels",
+        "freezer grade adhesive",
+        "pharmaceutical cold storage labels",
+        "biotech cryogenic labels",
+        "minus 40 degree labels",
+        "freeze thaw labels",
+        "cold storage label manufacturer",
+        "BOPP freezer labels",
+      ],
+      alternates: {
+        canonical: "https://inkolabels.com/products/freezer-labels",
+        languages: {
+          en: "https://inkolabels.com/products/freezer-labels",
+          es: "https://inkolabels.com/es/products/freezer-labels",
+          "x-default": "https://inkolabels.com/products/freezer-labels",
+        },
+      },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/freezer-labels",
+        images: [{
+          url: "https://inkolabels.com/manus-storage/product-food-labels_1701c8ab.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Cryogenic freezer labels applied to frozen food packaging",
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["https://inkolabels.com/manus-storage/product-food-labels_1701c8ab.jpg"],
+      },
+    };
+  }
+
+  if (product.slug === "variable-data-labels") {
+    const title = "Serial Number Labels & Variable Data";
+    const description = "Custom variable data labels for serial numbers, barcodes and QR codes. Define source data, scan verification, replacements and roll specifications first.";
+    return {
+      title,
+      description,
+      keywords: [
+        "serial number labels",
+        "variable data labels",
+        "barcode labels",
+        "QR code labels",
+        "sequential barcode labels",
+        "custom serialised labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/variable-data-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/variable-data-labels",
+        images: [{
+          url: "https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg",
+          width: 2560,
+          height: 1440,
+          alt: "Industrial product labels with printed barcodes and identification data",
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg"],
+      },
+    };
+  }
+
+  if (product.slug === "tamper-evident-labels") {
+    const title = "Custom Tamper-Evident Labels & Security Seals";
+    const description = "VOID, destructible and non-transfer tamper-evident constructions reviewed on the actual surface under defined dwell and removal conditions.";
+    return {
+      title,
+      description,
+      keywords: [
+        "tamper evident labels",
+        "void labels",
+        "destructible labels",
+        "security seals",
+        "custom tamper seals",
+        "tamper proof labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/tamper-evident-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/tamper-evident-labels",
+        images: [{
+          url: "https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg",
+          width: 2560,
+          height: 1440,
+          alt: "Tamper-evident label and security seal applications on industrial containers",
+        }],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: ["https://inkolabels.com/manus-storage/product-industrial-labels_6294141b.jpg"],
+      },
+    };
+  }
+
+  if (product.slug === "essential-oil-labels") {
+    const title = "Custom Essential Oil Labels for Small Bottles";
+    const description = "Essential oil labels for dropper bottles, roller vials and diffusers. Review bottle geometry, formula contact, clear-film appearance and roll format before production.";
+    const image = "https://inkolabels.com/manus-storage/product-essential-oil-labels_ba7458ab.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom essential oil labels",
+        "essential oil bottle labels",
+        "dropper bottle labels",
+        "roller bottle labels",
+        "small bottle labels",
+        "clear labels for amber bottles",
+        "aromatherapy labels",
+        "diffuser bottle labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/essential-oil-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/essential-oil-labels",
+        images: [{ url: image, width: 1536, height: 1024, alt: "Botanical labels on small amber essential oil bottles" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  if (product.slug === "peptide-vial-labels") {
+    const title = "Peptide and Small Vial Labels";
+    const description = "Small vial labels for research, biotechnology and controlled identification projects. Review vial geometry, final-size legibility, variable data, storage conditions and roll format before production.";
+    const image = "https://inkolabels.com/manus-storage/product-supplement-labels_0b224cc0.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "peptide vial labels",
+        "small vial labels",
+        "pharmaceutical vial labels",
+        "research sample labels",
+        "biotech vial labels",
+        "small format barcode labels",
+        "variable data vial labels",
+        "cold chain vial labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/peptide-vial-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/peptide-vial-labels",
+        images: [{ url: image, width: 1200, height: 630, alt: "Small-format labels on compact bottles and vials" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  const industryMetadata = industryPageMetadata[product.slug];
+  if (industryMetadata) {
+    const { title, description, keywords, image, imageAlt } = industryMetadata;
+    const url = `https://inkolabels.com/products/${product.slug}`;
+    return {
+      title,
+      description,
+      keywords,
+      alternates: { canonical: url },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url,
+        images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  if (product.slug === "beverage-bottle-labels") {
+    const title = "Custom Beverage Bottle Labels";
+    const description = "Custom beverage bottle labels for water, juice, energy drinks and craft beverages. Review bottle surface, condensation, ice-bucket exposure and roll format before production.";
+    const image = "https://inkolabels.com/manus-storage/product-hero-beverage.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom beverage labels",
+        "beverage bottle labels",
+        "water bottle labels",
+        "juice bottle labels",
+        "energy drink labels",
+        "clear beverage labels",
+        "waterproof bottle labels",
+        "custom drink labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/beverage-bottle-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/beverage-bottle-labels",
+        images: [{ url: image, width: 1200, height: 630, alt: "Custom labels on chilled beverage bottles" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  if (product.slug === "food-packaging-labels") {
+    const title = "Custom Food Packaging Labels";
+    const description = "Custom food packaging labels for jars, pouches, tubs, frozen foods and specialty products. Review package surface, contact boundary, storage journey and required copy before production.";
+    const image = "https://inkolabels.com/manus-storage/product-hero-food.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom food packaging labels",
+        "food packaging labels",
+        "food product labels",
+        "frozen food labels",
+        "jar labels for food",
+        "pouch labels",
+        "nutrition labels",
+        "private label food packaging",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/food-packaging-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/food-packaging-labels",
+        images: [{ url: image, width: 1200, height: 630, alt: "Custom labels on food jars and packaging" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  if (product.slug === "supplement-labels") {
+    const title = "Custom Supplement Labels";
+    const description = "Custom supplement labels for vitamin bottles, sports nutrition, herbal products and private-label programs. Review container fit, required copy, SKU versions and traceability data before production.";
+    const image = "https://inkolabels.com/manus-storage/product-supplement-labels_0b224cc0.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom supplement labels",
+        "supplement bottle labels",
+        "vitamin bottle labels",
+        "nutraceutical labels",
+        "sports nutrition labels",
+        "private label supplement packaging",
+        "supplement facts labels",
+        "variable data supplement labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/supplement-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/supplement-labels",
+        images: [{ url: image, width: 1200, height: 630, alt: "Custom printed labels on supplement bottles" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  if (product.slug === "wine-spirits-labels") {
+    const title = "Custom Wine & Spirits Labels";
+    const description = "Custom wine and spirits labels for bottles, coordinated label sets and premium decoration. Review bottle fit, paper or film, wet exposure and application requirements before production.";
+    const image = "https://inkolabels.com/manus-storage/hero-labels-showcase_bfe5db00.jpg";
+    return {
+      title,
+      description,
+      keywords: [
+        "custom wine labels",
+        "custom spirits labels",
+        "wine bottle labels",
+        "liquor bottle labels",
+        "premium bottle labels",
+        "textured wine labels",
+        "foil wine labels",
+        "wet strength wine labels",
+      ],
+      alternates: { canonical: "https://inkolabels.com/products/wine-spirits-labels" },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        url: "https://inkolabels.com/products/wine-spirits-labels",
+        images: [{ url: image, width: 1536, height: 1024, alt: "Premium wine and spirits labels with foil and textured finishes" }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
+    };
+  }
+
+  const title = `${product.title} - Application-Fit Custom Label Printing`;
+  const description = getSafeDescription(product.title);
   return {
     title,
     description,
@@ -1287,7 +1875,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       product.title.toLowerCase(),
       "custom labels China",
       "B2B label manufacturer",
-      "low MOQ labels",
       ...product.tags.map(t => t.toLowerCase()),
     ],
     alternates: { canonical: `https://inkolabels.com/products/${product.slug}` },
@@ -1304,8 +1891,91 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   const product = allProducts.find((p) => p.slug === params.slug);
   if (!product) notFound();
 
+  const remainingProductConfig = getRemainingProductConfig(product.slug);
+  if (remainingProductConfig) {
+    return <RemainingProductPage slug={product.slug} />;
+  }
+
+  if (product.slug === "cosmetic-labels") {
+    return <CosmeticLabelsPage />;
+  }
+
+  if (product.slug === "waterproof-condensation-resistant-labels") {
+    return <WaterproofLabelsPage />;
+  }
+
+  if (product.slug === "freezer-labels") {
+    return <FreezerLabelsPage />;
+  }
+
+  if (product.slug === "variable-data-labels") {
+    return <VariableDataLabelsPage />;
+  }
+
+  if (product.slug === "thermal-labels") {
+    return <ThermalLabelsPage />;
+  }
+
+  if (product.slug === "tamper-evident-labels") {
+    return <TamperEvidentLabelsPage />;
+  }
+
+  if (product.slug === "chemical-resistant-labels") {
+    return <ChemicalResistantLabelsPage />;
+  }
+
+  if (product.slug === "resealable-wet-wipes-labels") {
+    return <ResealableWipesLabelsPage />;
+  }
+
+  if (product.slug === "essential-oil-labels") {
+    return <EssentialOilLabelsPage />;
+  }
+
+  if (product.slug === "peptide-vial-labels") {
+    return <PeptideVialLabelsPage />;
+  }
+
+  if (product.slug === "pet-product-labels") {
+    return <PetProductLabelsPage />;
+  }
+
+  if (product.slug === "automotive-lubricant-labels") {
+    return <AutomotiveLabelsPage />;
+  }
+
+  if (product.slug === "industrial-chemical-labels") {
+    return <IndustrialLabelsPage />;
+  }
+
+  if (product.slug === "high-temp-labels") {
+    return <HighTemperatureLabelsPage />;
+  }
+
+  if (product.slug === "beverage-bottle-labels") {
+    return <BeverageBottleLabelsPage />;
+  }
+
+  if (product.slug === "food-packaging-labels") {
+    return <FoodPackagingLabelsPage />;
+  }
+
+  if (product.slug === "supplement-labels") {
+    return <SupplementLabelsPage />;
+  }
+
+  if (product.slug === "wine-spirits-labels") {
+    return <WineSpiritsLabelsPage />;
+  }
+
   const Icon = product.icon;
-  const relatedProducts = allProducts.filter(p => p.slug !== product.slug).slice(0, 6);
+  const relatedProducts = (fallbackRelatedProductSlugs[product.slug] ?? [])
+    .map((slug) => allProducts.find((item) => item.slug === slug))
+    .filter((item): item is (typeof allProducts)[number] => Boolean(item));
+  const safeDescription = getSafeDescription(product.title);
+  const projectFaqs = getProjectFaqs(product.title);
+  const productHref = `/products/${product.slug}`;
+  const ownerPath = catalogPaths.find((path) => path.items.some((item) => item.href === productHref));
 
   return (
     <>
@@ -1316,31 +1986,29 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <div className="flex items-center gap-2 text-white/50 text-sm mb-6">
             <Link href="/products" className="hover:text-[#E8A020] transition-colors">Products</Link>
             <ChevronRight className="w-3.5 h-3.5" />
+            {ownerPath ? (
+              <>
+                <Link href={ownerPath.href} className="hover:text-[#E8A020] transition-colors">{ownerPath.shortTitle}</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </>
+            ) : null}
             <span className="text-white/80">{product.title}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
             {/* Left: Text */}
             <div className="pb-16">
-              <div className="inline-flex items-center gap-2 bg-[#E8A020]/20 text-[#E8A020] text-xs font-bold tracking-widest uppercase px-3 py-1.5 rounded mb-5">
-                <Icon className="w-3.5 h-3.5" />
-                {product.subtitle}
-              </div>
+              <Icon className="mb-5 h-9 w-9 text-[#E8A020]" aria-hidden="true" />
               <h1 className="font-display text-5xl lg:text-6xl font-black text-white uppercase leading-tight mb-5" style={{ fontFamily: "var(--font-barlow)" }}>
                 {product.title}
               </h1>
-              <p className="text-white/70 text-lg mb-6 leading-relaxed">{product.desc}</p>
-              <div className="flex flex-wrap gap-2 mb-8">
-                {product.tags.map((tag) => (
-                  <span key={tag} className="bg-white/10 text-white/80 text-xs font-bold tracking-wider px-3 py-1.5 rounded">{tag}</span>
-                ))}
-              </div>
+              <p className="text-white/70 text-lg mb-8 leading-relaxed">{safeDescription}</p>
               <div className="flex flex-wrap gap-4">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200 hover:scale-[1.02]" style={{ fontFamily: "var(--font-barlow)" }}>
-                  REQUEST FREE SAMPLE <ChevronRight className="w-4 h-4" />
+                  REVIEW MY APPLICATION <ChevronRight className="w-4 h-4" />
                 </Link>
-                <Link href="/contact" className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200">
-                  GET A QUOTE
+                <Link href="/products" className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200">
+                  EXPLORE PRODUCT PATHS
                 </Link>
               </div>
             </div>
@@ -1365,10 +2033,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             {[
-              { icon: Award, label: "ISO 9001 Certified" },
-              { icon: Clock, label: "24h Quote Response" },
-              { icon: Truck, label: "DHL / FedEx Worldwide" },
-              { icon: Headphones, label: "Dedicated Account Manager" },
+              { icon: Package, label: "Container Review" },
+              { icon: Shield, label: "Defined Test Conditions" },
+              { icon: Scroll, label: "Roll Specification Control" },
+              { icon: Barcode, label: "Artwork Version Checks" },
             ].map(({ icon: TrustIcon, label }) => (
               <div key={label} className="flex items-center justify-center gap-2">
                 <TrustIcon className="w-4 h-4 text-[#0F2744]" />
@@ -1388,16 +2056,16 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               {/* Why Choose INKO */}
               <div>
                 <h2 className="font-display text-3xl font-black text-[#0F2744] uppercase mb-4" style={{ fontFamily: "var(--font-barlow)" }}>
-                  Why Choose INKO for {product.title}?
+                  Plan {product.title} Around the Actual Application
                 </h2>
-                <p className="text-gray-600 leading-relaxed text-base">{product.longDesc}</p>
+                <p className="text-gray-600 leading-relaxed text-base">{safeDescription}</p>
               </div>
 
               {/* Key Features */}
               <div>
-                <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-4">Key Features</h3>
+                <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-4">What We Review</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {product.features.map((f) => (
+                  {projectReviewChecklist.map((f) => (
                     <div key={f} className="flex items-start gap-3 bg-gray-50 rounded-lg p-3">
                       <CheckCircle2 className="w-4 h-4 text-[#E8A020] flex-shrink-0 mt-0.5" />
                       <span className="text-gray-700 text-sm">{f}</span>
@@ -1409,7 +2077,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               {/* Materials & Finishes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-3">Available Materials</h3>
+                  <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-3">Candidate Materials to Review</h3>
                   <div className="flex flex-wrap gap-2">
                     {product.materials.map((m) => (
                       <span key={m} className="bg-[#0F2744]/5 border border-[#0F2744]/10 text-[#0F2744] text-xs font-medium px-3 py-1.5 rounded-full">{m}</span>
@@ -1417,7 +2085,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-3">Available Finishes</h3>
+                  <h3 className="font-bold text-[#0F2744] text-sm uppercase tracking-widest mb-3">Candidate Finishes to Review</h3>
                   <div className="flex flex-wrap gap-2">
                     {product.finishes.map((f) => (
                       <span key={f} className="bg-[#E8A020]/10 border border-[#E8A020]/20 text-[#0F2744] text-xs font-medium px-3 py-1.5 rounded-full">{f}</span>
@@ -1432,7 +2100,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   Frequently Asked Questions
                 </h2>
                 <div className="bg-gray-50 rounded-xl p-6">
-                  {product.faqs.map((faq) => (
+                  {projectFaqs.map((faq) => (
                     <FaqItem key={faq.q} q={faq.q} a={faq.a} />
                   ))}
                 </div>
@@ -1444,31 +2112,22 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               {/* Specs Card */}
               <div className="bg-[#0F2744] rounded-2xl p-6 text-white sticky top-24">
                 <h3 className="font-display text-lg font-black uppercase mb-5 text-[#E8A020]" style={{ fontFamily: "var(--font-barlow)" }}>
-                  Product Specifications
+                  Project Inputs to Confirm
                 </h3>
                 <div className="space-y-3">
-                  {[
-                    { label: "Min. Order Qty", value: product.specs.moq },
-                    { label: "Lead Time", value: product.specs.leadTime },
-                    { label: "Sample Time", value: product.specs.sampleTime },
-                    { label: "Print Colors", value: product.specs.printColors },
-                    { label: "Min. Label Size", value: product.specs.minSize },
-                    { label: "Max. Label Size", value: product.specs.maxSize },
-                    { label: "Core Size", value: product.specs.coreSize },
-                    { label: "Wind Direction", value: product.specs.windDirection },
-                  ].map(({ label, value }) => (
-                    <div key={label} className="flex justify-between items-start gap-2 py-2 border-b border-white/10 last:border-0">
-                      <span className="text-white/60 text-xs">{label}</span>
-                      <span className="text-white text-xs font-semibold text-right">{value}</span>
+                  {projectInputs.map((label) => (
+                    <div key={label} className="flex items-center gap-2 py-2 border-b border-white/10 last:border-0">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#E8A020]" />
+                      <span className="text-white/75 text-xs">{label}</span>
                     </div>
                   ))}
                 </div>
                 <div className="mt-6 space-y-3">
                   <Link href="/contact" className="block w-full text-center bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold px-6 py-3 rounded text-sm uppercase tracking-wide transition-all duration-200" style={{ fontFamily: "var(--font-barlow)" }}>
-                    Request Free Sample
+                    Review My Application
                   </Link>
                   <Link href="/contact" className="block w-full text-center border border-white/30 hover:border-white text-white font-bold px-6 py-3 rounded text-sm uppercase tracking-wide transition-all duration-200">
-                    Get a Quote
+                    Send Project Details
                   </Link>
                 </div>
               </div>
@@ -1487,36 +2146,19 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         </div>
       </section>
 
-      {/* ── Related Products ─────────────────────────────────────────────── */}
-      <section className="py-16 bg-gray-50 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-black text-[#0F2744] uppercase mb-8" style={{ fontFamily: "var(--font-barlow)" }}>
-            You May Also Be Interested In
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {relatedProducts.map((p) => {
-              const RelIcon = p.icon;
-              return (
-                <Link
-                  key={p.slug}
-                  href={`/products/${p.slug}`}
-                  className="group bg-white rounded-xl p-4 border border-gray-200 hover:border-[#E8A020] hover:shadow-md transition-all duration-200 flex flex-col items-center text-center gap-3"
-                >
-                  <div className="w-10 h-10 bg-[#0F2744]/5 group-hover:bg-[#E8A020]/10 rounded-full flex items-center justify-center transition-colors">
-                    <RelIcon className="w-5 h-5 text-[#0F2744] group-hover:text-[#E8A020] transition-colors" />
-                  </div>
-                  <span className="text-[#0F2744] text-xs font-semibold leading-tight">{p.title}</span>
-                </Link>
-              );
-            })}
-          </div>
-          <div className="mt-6 text-center">
-            <Link href="/products" className="inline-flex items-center gap-2 text-[#E8A020] font-bold text-sm uppercase tracking-wide hover:underline">
-              View All 40+ Products <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RelatedProductsSection
+        eyebrow="Continue comparing"
+        title="Explore Other Label Products"
+        items={relatedProducts.map((p) => ({
+          href: `/products/${p.slug}`,
+          title: p.title,
+          description: safeRelatedSummaries.get(`/products/${p.slug}`) ?? getSafeDescription(p.title),
+          image: p.img,
+          imageAlt: getProductCardImageAlt(`/products/${p.slug}`),
+        }))}
+        viewAllHref="/products"
+        viewAllLabel="View all product paths"
+      />
     </>
   );
 }

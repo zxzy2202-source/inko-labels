@@ -11,7 +11,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = postsEs.find((p) => p.slug === params.slug);
   if (!post) return {};
-  const slugEn = (post as any).slugEn || post.slug;
+  const slugEn = post.slugEn || post.slug;
   return {
     title: `${post.title} | Blog INKO Custom Labels`,
     description: post.excerpt,
@@ -132,7 +132,7 @@ export default function BlogPostPageEs({ params }: { params: { slug: string } })
   const post = postsEs.find((p) => p.slug === params.slug);
   if (!post) notFound();
 
-  const slugEn = (post as any).slugEn || post.slug;
+  const slugEn = post.slugEn || post.slug;
   const relatedPosts = postsEs.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

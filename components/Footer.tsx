@@ -9,9 +9,24 @@ export default function Footer() {
   const pathname = usePathname();
   const currentLocale = (["es","fr","pt","de","ru","ja","ar"].find(l => pathname.startsWith(`/${l}`)) || "en") as Locale;
   const t = getTranslations(currentLocale);
-  const localePath = (path: string) => currentLocale === "en" ? path : `/${currentLocale}${path === "/" ? "" : path}`;
+  const globalOnlyPaths = ["/capabilities", "/products", "/solutions", "/trade-label-printing", "/privacy", "/terms"];
+  const localePath = (path: string) => {
+    const isGlobalOnly = globalOnlyPaths.some((route) => path === route || path.startsWith(`${route}#`));
+    return currentLocale === "en" || isGlobalOnly ? path : `/${currentLocale}${path === "/" ? "" : path}`;
+  };
 
-  const productLinks = {
+  const productSlugs = [
+    "/products/cosmetic-labels",
+    "/products/food-packaging-labels",
+    "/products/beverage-bottle-labels",
+    "/products/wine-spirits-labels",
+    "/products/pet-product-labels",
+    "/products/supplement-labels",
+    "/products/industrial-chemical-labels",
+    "/products/waterproof-condensation-resistant-labels",
+  ];
+
+  const productLinks: Record<string, string[]> = {
     en: ["Cosmetic & Skincare Labels","Food Packaging Labels","Beverage Bottle Labels","Wine & Spirits Labels","Pet Food Labels","Supplement Labels","Industrial Labels","Waterproof Labels"],
     es: ["Etiquetas de Cosméticos","Etiquetas de Alimentos","Etiquetas de Bebidas","Etiquetas de Vino","Etiquetas para Mascotas","Etiquetas de Suplementos","Etiquetas Industriales","Etiquetas Impermeables"],
     fr: ["Étiquettes Cosmétiques","Étiquettes Alimentaires","Étiquettes Boissons","Étiquettes Vin","Étiquettes Animaux","Étiquettes Compléments","Étiquettes Industrielles","Étiquettes Imperméables"],
@@ -35,10 +50,8 @@ export default function Footer() {
 
   const privacyLabel = { en:"Privacy Policy", es:"Política de Privacidad", fr:"Politique de Confidentialité", pt:"Política de Privacidade", de:"Datenschutz", ru:"Политика Конфиденциальности", ja:"プライバシーポリシー", ar:"سياسة الخصوصية" };
   const termsLabel   = { en:"Terms of Use", es:"Términos de Uso", fr:"Conditions d'Utilisation", pt:"Termos de Uso", de:"Nutzungsbedingungen", ru:"Условия Использования", ja:"利用規約", ar:"شروط الاستخدام" };
-  const acceptingLabel = { en:"Accepting New Orders", es:"Aceptando Nuevos Pedidos", fr:"Acceptons de Nouvelles Commandes", pt:"Aceitando Novos Pedidos", de:"Nehmen Neue Bestellungen An", ru:"Принимаем Новые Заказы", ja:"新規注文受付中", ar:"نقبل طلبات جديدة" };
-
-  const products = productLinks[currentLocale] ?? productLinks.en;
-  const company  = companyLinks[currentLocale] ?? companyLinks.en;
+  const productLabels = productLinks[currentLocale] ?? productLinks.en;
+  const company = currentLocale === "en" ? [["About Us","/about"],["Printing & Finishing","/capabilities/printing-finishing"],["Machine-Ready Rolls","/capabilities/machine-ready-roll-labels"],["Project Review","/contact"]] : (companyLinks[currentLocale] ?? companyLinks.en);
 
   return (
     <footer className="bg-[#091b30] text-white">
@@ -53,19 +66,16 @@ export default function Footer() {
                 <div className="text-[#E8A020] text-[10px] tracking-widest uppercase">Custom Labels</div>
               </div>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-4">{t.footer.tagline}</p>
-            <div className="flex items-center gap-2 text-[#E8A020] text-xs font-medium">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              {acceptingLabel[currentLocale]}
-            </div>
+            <p className="text-white/60 text-sm leading-relaxed mb-4">{currentLocale === "en" ? "Application-fit custom label printing for brands, manufacturers and packaging partners." : t.footer.tagline}</p>
+            <Link href={localePath("/contact")} className="text-[#E8A020] text-xs font-medium hover:text-white">{t.nav.getQuote}</Link>
           </div>
 
           {/* Products */}
           <div>
             <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-4" style={{ fontFamily: "var(--font-barlow)" }}>{t.footer.productsTitle}</h4>
             <ul className="space-y-2 text-sm text-white/60">
-              {products.map(p => (
-                <li key={p}><Link href={localePath("/products")} className="hover:text-[#E8A020] transition-colors">{p}</Link></li>
+              {productLabels.map((label, i) => (
+                <li key={label}><Link href={productSlugs[i]} className="hover:text-[#E8A020] transition-colors">{label}</Link></li>
               ))}
             </ul>
           </div>
@@ -92,11 +102,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
-          <p>© 2024 INKO Custom Labels · Xi&apos;an Haoz Printing Labels Co., Ltd. {t.footer.rights}</p>
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+          <p>© 2026 INKO Custom Labels · Xi&apos;an Haoz Printing Labels Co., Ltd. {t.footer.rights}</p>
           <div className="flex gap-4">
-            <Link href={localePath("/privacy")} className="hover:text-white/70 transition-colors">{privacyLabel[currentLocale]}</Link>
-            <Link href={localePath("/terms")} className="hover:text-white/70 transition-colors">{termsLabel[currentLocale]}</Link>
+            <Link href={localePath("/privacy")} className="hover:text-white transition-colors">{privacyLabel[currentLocale]}</Link>
+            <Link href={localePath("/terms")} className="hover:text-white transition-colors">{termsLabel[currentLocale]}</Link>
           </div>
         </div>
       </div>

@@ -1,81 +1,81 @@
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 
-export async function POST(req: NextRequest) {
+const inquirySchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  company: z.string().trim().min(2).max(150),
+  email: z.string().trim().email().max(200),
+  phone: z.string().trim().max(80).optional().default(""),
+  country: z.string().trim().min(2).max(100),
+  businessType: z.string().trim().min(2).max(100),
+  productType: z.string().trim().min(2).max(120),
+  containerMaterial: z.string().trim().min(2).max(200),
+  labelSize: z.string().trim().max(100).optional().default(""),
+  applicationMethod: z.string().trim().min(2).max(120),
+  environment: z.string().trim().min(5).max(2000),
+  quantity: z.string().trim().min(1).max(200),
+  artworkStatus: z.string().trim().min(2).max(120),
+  rollRequirements: z.string().trim().max(2000).optional().default(""),
+  message: z.string().trim().max(3000).optional().default(""),
+  projectContext: z.string().trim().max(200).optional().default(""),
+  sourcePage: z.string().trim().max(300).optional().default(""),
+  privacyConsent: z.literal("accepted"),
+  website: z.string().max(0).optional().default(""),
+});
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>'"]/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "'": "&#39;",
+    '"': "&quot;",
+  })[character] || character);
+}
+
+export async function POST(request: NextRequest) {
   try {
-    const data = await req.json();
+    const parsed = inquirySchema.safeParse(await request.json());
+    if (!parsed.success) {
+      return NextResponse.json({ error: "Please complete the required project fields." }, { status: 400 });
+    }
 
-    // Log inquiry to console for debugging
-    console.log("[INKO Inquiry]", JSON.stringify(data, null, 2));
+    if (!process.env.RESEND_API_KEY) {
+      console.error("[INKO Inquiry] RESEND_API_KEY is not configured");
+      return NextResponse.json({ error: "The inquiry service is temporarily unavailable." }, { status: 503 });
+    }
 
-    // Send email notification via Resend
-    // Requires RESEND_API_KEY environment variable to be set in Vercel
-    if (process.env.RESEND_API_KEY) {
-      const { Resend } = await import("resend");
-      const resend = new Resend(process.env.RESEND_API_KEY);
+    const data = parsed.data;
+    const rows = [
+      ["Project context", data.projectContext],
+      ["Source page", data.sourcePage],
+      ["Name", data.name], ["Company", data.company], ["Email", data.email], ["Phone / WhatsApp", data.phone],
+      ["Country / market", data.country], ["Business type", data.businessType], ["Product application", data.productType],
+      ["Container / packaging", data.containerMaterial], ["Label size", data.labelSize], ["Application method", data.applicationMethod],
+      ["Environment / exposure", data.environment], ["Quantity / SKUs", data.quantity], ["Artwork status", data.artworkStatus],
+      ["Roll / printer requirements", data.rollRequirements], ["Additional details", data.message],
+    ].filter(([, value]) => Boolean(value));
 
-      const emailHtml = `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 0;">
-          <div style="background: #0F2744; padding: 24px 32px;">
-            <h1 style="color: #E8A020; font-size: 22px; margin: 0; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;">
-              New Inquiry — INKO Custom Labels
-            </h1>
-          </div>
-          <div style="padding: 32px; background: #ffffff;">
-            <table style="width: 100%; border-collapse: collapse;">
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; width: 140px; font-weight: bold;">Name</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.name || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Company</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.company || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Email</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;"><a href="mailto:${data.email}" style="color: #E8A020;">${data.email || "—"}</a></td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Phone / WhatsApp</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.phone || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Country</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.country || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Product Type</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.productType || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #666; font-size: 13px; font-weight: bold;">Quantity</td>
-                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #1a1a2e; font-size: 14px;">${data.quantity || "—"}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px 0; color: #666; font-size: 13px; font-weight: bold; vertical-align: top;">Message</td>
-                <td style="padding: 10px 0; color: #1a1a2e; font-size: 14px; white-space: pre-wrap;">${data.message || "—"}</td>
-              </tr>
-            </table>
-          </div>
-          <div style="background: #f0f0f0; padding: 16px 32px; text-align: center;">
-            <p style="color: #999; font-size: 12px; margin: 0;">
-              Submitted via inkolabels.com · ${new Date().toUTCString()}
-            </p>
-          </div>
-        </div>
-      `;
+    const tableRows = rows.map(([label, value]) => `<tr><td style="width:180px;padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#52606d;font-weight:600;vertical-align:top">${escapeHtml(label)}</td><td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;color:#0F2744;white-space:pre-wrap">${escapeHtml(value || "-")}</td></tr>`).join("");
 
-      await resend.emails.send({
-        from: "INKO Inquiry <inquiry@inkolabels.com>",
-        to: process.env.INQUIRY_TO_EMAIL || "info@inkolabels.com",
-        replyTo: data.email,
-        subject: `New B2B Inquiry from ${data.name || "Unknown"} — ${data.company || ""}`,
-        html: emailHtml,
-      });
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
+      from: "INKO Inquiry <inquiry@inkolabels.com>",
+      to: process.env.INQUIRY_TO_EMAIL || "info@inkolabels.com",
+      replyTo: data.email,
+      subject: `Label project review - ${data.company} - ${data.productType}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:760px;margin:auto"><div style="background:#0F2744;padding:24px 28px"><h1 style="margin:0;color:#E8A020;font-size:22px">New label project review</h1></div><table style="width:100%;border-collapse:collapse;background:#fff">${tableRows}</table></div>`,
+    });
+
+    if (result.error) {
+      console.error("[INKO Inquiry] Email provider rejected the message", result.error.name);
+      return NextResponse.json({ error: "The inquiry could not be delivered. Please email us directly." }, { status: 502 });
     }
 
     return NextResponse.json({ success: true });
-  } catch (err) {
-    console.error("[INKO Inquiry Error]", err);
-    return NextResponse.json({ error: "Failed to process inquiry" }, { status: 500 });
+  } catch (error) {
+    console.error("[INKO Inquiry] Unexpected processing error", error instanceof Error ? error.message : "unknown");
+    return NextResponse.json({ error: "The inquiry could not be processed." }, { status: 500 });
   }
 }

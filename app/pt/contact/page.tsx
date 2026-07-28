@@ -63,7 +63,7 @@ export default function ContactPage() {
                   <MessageCircle className="w-5 h-5 text-[#E8A020]" /><span className="text-gray-700">WhatsApp</span>
                 </a>
                 <div className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm">
-                  <MapPin className="w-5 h-5 text-[#E8A020] mt-0.5" /><span className="text-gray-700">Xi'an, Shaanxi Province, China</span>
+                  <MapPin className="w-5 h-5 text-[#E8A020] mt-0.5" /><span className="text-gray-700">Xi&apos;an, Shaanxi Province, China</span>
                 </div>
               </div>
             </div>

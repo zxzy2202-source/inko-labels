@@ -68,11 +68,11 @@ export default function BlogPage() {
       <section className="py-16 bg-[#0F2744]">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-black text-white uppercase mb-3" style={{ fontFamily: "var(--font-barlow)" }}>
-            Ready to Order Your Labels?
+            Need Help Applying This to Your Package?
           </h2>
-          <p className="text-white/60 mb-6">Get a free sample and quote within 24 hours.</p>
+          <p className="text-white/60 mb-6">Share the container, environment, quantity, artwork status and roll requirements for a project review.</p>
           <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold px-8 py-3 rounded text-sm uppercase tracking-wide transition-all duration-200" style={{ fontFamily: "var(--font-barlow)" }}>
-            Request Free Sample <ChevronRight className="w-4 h-4" />
+            Review My Application <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

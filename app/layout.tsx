@@ -2,6 +2,21 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
+import { Barlow_Condensed, DM_Sans } from "next/font/google";
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
 
 const Navbar = dynamic(() => import("@/components/Navbar"), { ssr: false });
 const WhatsAppFloat = dynamic(() => import("@/components/WhatsAppFloat"), { ssr: false });
@@ -9,10 +24,10 @@ const WhatsAppFloat = dynamic(() => import("@/components/WhatsAppFloat"), { ssr:
 export const metadata: Metadata = {
   metadataBase: new URL("https://inkolabels.com"),
   title: {
-    default: "INKO Custom Labels - B2B Label Manufacturer China | Low MOQ, Fast Turnaround",
+    default: "INKO Custom Labels - Application-Fit Custom Label Printing",
     template: "%s | INKO Custom Labels",
   },
-  description: "Professional B2B custom label manufacturer in China. Cosmetic, food, beverage, pet food, supplement labels. ISO 9001 certified, 15+ years export, 60+ countries. Low MOQ 500 rolls.",
+  description: "Custom label printing for brands, OEM/ODM factories, contract manufacturers and packaging partners. Application-fit materials, machine-ready rolls and controlled multi-SKU production.",
   keywords: [
     "custom label printing",
     "label manufacturer China",
@@ -22,12 +37,10 @@ export const metadata: Metadata = {
     "beverage labels",
     "pet food labels",
     "waterproof labels",
-    "low MOQ label printing",
     "BOPP labels",
     "foil stamping labels",
     "private label printing",
     "OEM label manufacturer",
-    "ISO 9001 label manufacturer",
     "China label factory",
   ],
   authors: [{ name: "INKO Custom Labels", url: "https://inkolabels.com" }],
@@ -46,7 +59,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "INKO Custom Labels - B2B Label Manufacturer China",
-    description: "Professional B2B custom label manufacturer. ISO 9001 certified, Low MOQ 500 rolls, fast turnaround, worldwide shipping to 60+ countries.",
+    description: "Custom label printing built around packaging, environment, roll specifications and controlled multi-SKU production.",
     type: "website",
     locale: "en_US",
     url: "https://inkolabels.com",
@@ -63,7 +76,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "INKO Custom Labels - B2B Label Manufacturer China",
-    description: "Professional B2B custom label manufacturer. ISO 9001 certified, Low MOQ 500 rolls, worldwide shipping.",
+    description: "Application-fit custom label printing for brands, manufacturers and packaging partners.",
     images: ["/og-image.jpg"],
   },
   alternates: {
@@ -80,9 +93,8 @@ export const metadata: Metadata = {
       "x-default": "https://inkolabels.com",
     },
   },
-  verification: {
-    google: "google-site-verification-placeholder",
-  },
+  // TODO: replace with real token from Google Search Console → Settings → Ownership verification
+  // verification: { google: "YOUR_TOKEN_HERE" },
 };
 
 // Global JSON-LD: Organization Schema
@@ -92,7 +104,7 @@ const organizationSchema = {
   name: "INKO Custom Labels",
   url: "https://inkolabels.com",
   logo: "https://inkolabels.com/logo.png",
-  description: "Professional B2B custom label manufacturer in China. ISO 9001 certified, 15+ years export experience, serving 60+ countries.",
+  description: "Custom label printing for brands, OEM/ODM factories, contract manufacturers and packaging partners.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Xi'an",
@@ -108,17 +120,14 @@ const organizationSchema = {
       availableLanguage: ["English", "Chinese"],
     },
   ],
-  sameAs: [],
-  foundingDate: "2009",
-  numberOfEmployees: {
-    "@type": "QuantitativeValue",
-    value: 50,
-  },
+  sameAs: [
+    "https://www.alibaba.com/",
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning className={`${barlowCondensed.variable} ${dmSans.variable}`}>
       <head>
         <script
           type="application/ld+json"

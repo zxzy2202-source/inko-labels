@@ -4,32 +4,29 @@ const BASE_URL = "https://inkolabels.com";
 
 const productSlugs = [
   // by industry
-  "cosmetic-labels", "essential-oil-labels", "peptide-labels",
-  "food-labels", "beverage-labels", "wine-spirits-labels",
-  "supplement-labels", "pet-food-labels", "household-labels",
-  "automotive-labels", "industrial-labels", "electronics-labels",
-  "agricultural-labels",
+  "cosmetic-labels", "essential-oil-labels", "peptide-vial-labels",
+  "wet-wipes-personal-care-labels", "food-packaging-labels", "beverage-bottle-labels",
+  "wine-spirits-labels", "supplement-labels", "cold-chain-frozen-food-labels",
+  "household-cleaning-labels", "industrial-chemical-labels", "pet-product-labels",
+  "automotive-lubricant-labels", "electronics-labels", "agricultural-labels",
   // by material
-  "paper-labels", "kraft-labels", "bopp-labels", "clear-labels",
-  "metallic-labels", "pe-film-labels", "pet-film-labels", "thermal-labels",
+  "paper-labels", "kraft-paper-labels", "white-bopp-labels", "clear-bopp-labels",
+  "pe-film-labels", "pet-durable-film-labels", "metallic-specialty-labels",
+  "high-tack-labels", "removable-labels",
   // specialty / function
-  "waterproof-labels", "oil-resistant-labels", "freezer-labels",
-  "chemical-resistant-labels", "high-temp-labels", "high-tack-labels",
-  "removable-labels", "tamper-evident-labels", "resealable-labels",
-  "barcode-labels", "roll-labels", "short-run-labels",
+  "waterproof-condensation-resistant-labels", "oil-resistant-labels", "freezer-labels",
+  "chemical-resistant-labels", "tamper-evident-labels", "resealable-wet-wipes-labels",
+  "variable-data-labels",
+  // roll and delivery format
+  "custom-printed-roll-labels", "blank-roll-labels", "multi-sku-short-run-labels", "sheet-labels",
 ];
 
 const solutionSlugs = [
-  "brand-owners", "startups-dtc", "oem-odm", "co-packers",
-  "packaging-companies", "distributors", "low-moq", "fast-sampling",
-  "private-label", "global-shipping", "quality-assurance", "long-term-supply",
+  "oem-odm-label-supply", "contract-manufacturer-labels", "private-label-brand-labels",
 ];
 
 const capabilitySlugs = [
-  "flexo-printing", "foil-die-cutting", "hot-lamination",
-  "inspection-slitting", "spot-uv", "embossing",
-  "soft-touch-matte", "digital-printing", "die-cutting",
-  "variable-data", "cold-foil", "screen-printing",
+  "printing-finishing", "machine-ready-roll-labels",
 ];
 
 const blogSlugs: Record<string, string[]> = {
@@ -98,6 +95,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE_URL}/products`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE_URL}/products/by-industry`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE_URL}/products/materials`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE_URL}/products/performance`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE_URL}/products/roll-labels`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/capabilities`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
@@ -120,6 +121,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
+  solutionPages.push({
+    url: `${BASE_URL}/trade-label-printing`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  });
 
   const capabilityPages: MetadataRoute.Sitemap = capabilitySlugs.map((slug) => ({
     url: `${BASE_URL}/capabilities/${slug}`,
@@ -145,15 +152,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
 
   // ── Multilingual product pages ───────────────────────────────────────────
-  const multiLangProductPages: MetadataRoute.Sitemap = locales.flatMap((locale) =>
-    productSlugs.map((slug) => ({
-      url: `${BASE_URL}/${locale}/products/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    }))
-  );
-
   // ── Multilingual blog pages ──────────────────────────────────────────────
   const multiLangBlogPages: MetadataRoute.Sitemap = locales.flatMap((locale) =>
     (blogSlugs[locale] || []).map((slug) => ({
@@ -171,7 +169,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...capabilityPages,
     ...blogPages,
     ...multiLangStaticPages,
-    ...multiLangProductPages,
     ...multiLangBlogPages,
   ];
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, CheckCircle2, Award, Clock, Globe, Zap, Truck, Headphones } from "lucide-react";
 import FaqItem from "@/components/FaqItem";
+import RelatedProductsSection from "@/components/RelatedProductsSection";
+import { getProductCardImage } from "@/lib/product-card-images";
 
 // ─── Datos de productos en español ───────────────────────────────────────────
 const products: Record<string, {
@@ -197,6 +199,30 @@ const products: Record<string, {
   },
 };
 
+const relatedProductDescriptions: Record<string, string> = {
+  "cosmetic-labels": "Etiquetas para botellas, frascos y tubos cosmeticos, seleccionadas segun el envase y las condiciones de uso.",
+  "essential-oil-labels": "Etiquetas de formato pequeno para frascos cuentagotas y productos aromaticos con exposicion definida al aceite.",
+  "food-labels": "Etiquetas para tarros, botellas, bolsas y envases alimentarios, revisadas segun superficie, almacenamiento y exposicion.",
+  "beverage-labels": "Etiquetas para botellas y latas refrigeradas, seleccionadas segun condensacion, aplicacion y acabado.",
+  "wine-spirits-labels": "Construcciones de papel y pelicula para botellas premium, con acabados sujetos a prueba fisica.",
+  "supplement-labels": "Etiquetas para frascos con textos detallados, multiples SKU y control de versiones de arte.",
+  "pet-food-labels": "Etiquetas para alimentos, suplementos y productos de cuidado de mascotas en bolsas, frascos y latas.",
+  "paper-labels": "Papeles estucados y no estucados para envases secos y presentaciones tactiles.",
+  "kraft-labels": "Etiquetas de papel kraft para una apariencia natural, revisadas segun humedad, contraste y superficie.",
+  "bopp-labels": "Pelicula BOPP blanca para una base de impresion opaca y aplicaciones de envase definidas.",
+  "clear-labels": "Pelicula transparente para envases claros y efectos no-label-look con planificacion de tinta blanca.",
+  "metallic-labels": "Construcciones metalizadas para efectos visuales controlados y acabados premium.",
+  "waterproof-labels": "Construcciones evaluadas para botellas frias, humedad y ciclos de condensacion especificados.",
+  "freezer-labels": "Etiquetas seleccionadas segun temperatura de aplicacion, almacenamiento congelado, escarcha y tiempo de servicio.",
+  "oil-resistant-labels": "Etiquetas revisadas segun tipo de aceite, metodo de contacto, duracion y superficie del envase.",
+  "chemical-resistant-labels": "Construcciones evaluadas frente a un quimico, concentracion, contacto, tiempo y criterio definidos.",
+  "high-temp-labels": "Proyectos sujetos a revision de temperatura, material, adhesivo, duracion y metodo de validacion.",
+  "tamper-evident-labels": "Soluciones de indicacion de apertura seleccionadas segun envase, superficie y evidencia requerida.",
+  "barcode-labels": "Proyectos de codigos, numeros de serie y datos variables con reglas de origen y verificacion definidas.",
+  "automotive-labels": "Etiquetas revisadas para aceites, quimicos, abrasion y vida util especificada.",
+  "electronics-labels": "Peliculas duraderas y datos de identificacion revisados segun superficie, entorno y lectura.",
+};
+
 // Fallback para slugs no definidos explícitamente
 function getProduct(slug: string) {
   if (products[slug]) return products[slug];
@@ -209,7 +235,11 @@ function getProduct(slug: string) {
     "kraft-labels": "Etiquetas Kraft Personalizadas",
     "waterproof-labels": "Etiquetas Impermeables Personalizadas",
     "freezer-labels": "Etiquetas para Congelador",
+    "oil-resistant-labels": "Etiquetas Resistentes al Aceite",
+    "chemical-resistant-labels": "Etiquetas Resistentes a Quimicos",
     "high-temp-labels": "Etiquetas de Alta Temperatura",
+    "tamper-evident-labels": "Etiquetas con Evidencia de Manipulacion",
+    "barcode-labels": "Etiquetas de Codigo de Barras y Datos Variables",
     "essential-oil-labels": "Etiquetas para Aceites Esenciales",
     "wine-spirits-labels": "Etiquetas para Vinos y Licores",
     "household-labels": "Etiquetas para el Hogar",
@@ -377,23 +407,22 @@ export default function EsProductPage({ params }: { params: { slug: string } }) 
 
       {/* Related Products */}
       {product.related && product.related.length > 0 && (
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-black text-[#0F2744] mb-8" style={{ fontFamily: "var(--font-barlow)" }}>
-              Productos Relacionados
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {product.related.map((slug) => (
-                <Link key={slug} href={`/es/products/${slug}`}
-                  className="group flex flex-col items-center p-4 bg-white hover:bg-[#0F2744] rounded-xl transition-all duration-200 text-center shadow-sm">
-                  <span className="text-sm font-semibold text-[#0F2744] group-hover:text-white transition-colors capitalize">
-                    {slug.replace(/-/g, " ")}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <RelatedProductsSection
+          eyebrow="Continúe comparando"
+          title="Explore otros productos de etiquetas"
+          items={product.related.map((slug) => {
+            const relatedProduct = getProduct(slug);
+            return {
+              href: `/es/products/${slug}`,
+              title: relatedProduct.title,
+              description: relatedProductDescriptions[slug] ?? relatedProduct.subtitle,
+              image: getProductCardImage(slug),
+              imageAlt: `Ejemplo de ${relatedProduct.title.toLowerCase()}`,
+            };
+          })}
+          viewAllHref="/es/products"
+          viewAllLabel="Ver todos los productos"
+        />
       )}
 
       {/* CTA */}

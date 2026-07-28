@@ -7,15 +7,15 @@ import { getTranslations, type Locale } from "@/lib/i18n";
 import {
   Menu, X, ChevronDown, ChevronRight,
   Sparkles, Droplets, FlaskConical, Apple, Wine, Beer, Pill, PawPrint,
-  Home, Car, Factory, Cpu, Leaf, FileText, Layers, Square, Eye, Zap,
-  Film, Shield, Thermometer, Rocket, Settings, Package, Building2,
-  TrendingUp, Printer, Palette, Scissors, Star, Droplet, Snowflake,
-  AlertTriangle, BarChart2, Repeat, MonitorPlay, Flame,
+  Home, Car, Factory, FileText, Layers, Square, Eye, Zap,
+  Shield, Settings, Package, Building2,
+  Palette, Star, Droplet, Snowflake,
+  AlertTriangle, BarChart2, Repeat, Flame,
 } from "lucide-react";
 import { Camera } from "lucide-react";
 
 const languages = [
-  { code: "en", label: "English",   flag: "🇺🇸", region: "Global" },
+  { code: "en", label: "English",   flag: "🇬🇧", region: "Global" },
   { code: "es", label: "Español",   flag: "🇪🇸", region: "Latin America" },
   { code: "fr", label: "Français",  flag: "🇫🇷", region: "Europe" },
   { code: "de", label: "Deutsch",   flag: "🇩🇪", region: "Europe" },
@@ -32,91 +32,72 @@ function getIndustries(ni: TNav["navItems"]): NavItem[] {
   return [
     { label: ni.cosmeticLabels,    href: "/products/cosmetic-labels",    icon: Sparkles },
     { label: ni.essentialOilLabels, href: "/products/essential-oil-labels", icon: Droplets },
-    { label: ni.peptideLabels,     href: "/products/peptide-labels",     icon: FlaskConical },
-    { label: ni.foodLabels,        href: "/products/food-labels",        icon: Apple },
-    { label: ni.beverageLabels,    href: "/products/beverage-labels",    icon: Beer },
+    { label: ni.peptideLabels,     href: "/products/peptide-vial-labels",     icon: FlaskConical },
+    { label: ni.foodLabels,        href: "/products/food-packaging-labels",        icon: Apple },
+    { label: ni.beverageLabels,    href: "/products/beverage-bottle-labels",    icon: Beer },
     { label: ni.wineLabels,        href: "/products/wine-spirits-labels", icon: Wine },
     { label: ni.supplementLabels,  href: "/products/supplement-labels",  icon: Pill },
-    { label: ni.petFoodLabels,     href: "/products/pet-food-labels",    icon: PawPrint },
-    { label: ni.householdLabels,   href: "/products/household-labels",   icon: Home },
-    { label: ni.automotiveLabels,  href: "/products/automotive-labels",  icon: Car },
-    { label: ni.industrialLabels,  href: "/products/industrial-labels",  icon: Factory },
-    { label: ni.electronicsLabels, href: "/products/electronics-labels", icon: Cpu },
-    { label: ni.agriculturalLabels, href: "/products/agricultural-labels", icon: Leaf },
+    { label: ni.petFoodLabels,     href: "/products/pet-product-labels",    icon: PawPrint },
+    { label: ni.householdLabels,   href: "/products/household-cleaning-labels",   icon: Home },
+    { label: ni.automotiveLabels,  href: "/products/automotive-lubricant-labels",  icon: Car },
+    { label: ni.industrialLabels,  href: "/products/industrial-chemical-labels",  icon: Factory },
   ];
 }
 
 function getMaterials(ni: TNav["navItems"]): NavItem[] {
   return [
     { label: ni.paperLabels,   href: "/products/paper-labels",   icon: FileText },
-    { label: ni.kraftLabels,   href: "/products/kraft-labels",   icon: Layers },
-    { label: ni.boppLabels,    href: "/products/bopp-labels",    icon: Square },
-    { label: ni.clearLabels,   href: "/products/clear-labels",   icon: Eye },
-    { label: ni.metallicLabels, href: "/products/metallic-labels", icon: Zap },
-    { label: ni.peFilmLabels,  href: "/products/pe-film-labels", icon: Film },
-    { label: ni.petFilmLabels, href: "/products/pet-film-labels", icon: Shield },
-    { label: ni.thermalLabels, href: "/products/thermal-labels", icon: Thermometer },
+    { label: ni.kraftLabels,   href: "/products/kraft-paper-labels",   icon: Layers },
+    { label: ni.boppLabels,    href: "/products/white-bopp-labels",    icon: Square },
+    { label: ni.clearLabels,   href: "/products/clear-bopp-labels",   icon: Eye },
+    { label: ni.metallicLabels, href: "/products/metallic-specialty-labels", icon: Zap },
+    { label: ni.petFilmLabels, href: "/products/pet-durable-film-labels", icon: Shield },
   ];
 }
 
 function getPerformance(ni: TNav["navItems"]): NavItem[] {
   return [
-    { label: ni.waterprofLabels,    href: "/products/waterproof-labels",        icon: Droplet },
+    { label: ni.waterprofLabels,    href: "/products/waterproof-condensation-resistant-labels",        icon: Droplet },
     { label: ni.oilResistantLabels, href: "/products/oil-resistant-labels",     icon: Flame },
     { label: ni.freezerLabels,      href: "/products/freezer-labels",           icon: Snowflake },
     { label: ni.chemicalLabels,     href: "/products/chemical-resistant-labels", icon: FlaskConical },
-    { label: ni.highTempLabels,     href: "/products/high-temp-labels",         icon: Thermometer },
-    { label: ni.highTackLabels,     href: "/products/high-tack-labels",         icon: Layers },
-    { label: ni.removableLabels,    href: "/products/removable-labels",         icon: Repeat },
     { label: ni.tamperLabels,       href: "/products/tamper-evident-labels",    icon: AlertTriangle },
-    { label: ni.resealableLabels,   href: "/products/resealable-labels",        icon: Package },
-    { label: ni.barcodeLabels,      href: "/products/barcode-labels",           icon: BarChart2 },
+    { label: ni.resealableLabels,   href: "/products/resealable-wet-wipes-labels",        icon: Package },
+    { label: ni.barcodeLabels,      href: "/products/variable-data-labels",           icon: BarChart2 },
     { label: ni.rollLabels,         href: "/products/roll-labels",              icon: Repeat },
-    { label: ni.shortRunLabels,     href: "/products/short-run-labels",         icon: Zap },
+    { label: ni.shortRunLabels,     href: "/products/multi-sku-short-run-labels",         icon: Zap },
   ];
 }
 
 function getSolutionsByBuyer(ni: TNav["navItems"]): NavItem[] {
   return [
-    { label: ni.forBrandOwners,   href: "/solutions/brand-owners",        icon: Star },
-    { label: ni.forStartups,      href: "/solutions/startups-dtc",        icon: Rocket },
-    { label: ni.forOemOdm,        href: "/solutions/oem-odm",             icon: Settings },
-    { label: ni.forCoPackers,     href: "/solutions/co-packers",          icon: Package },
-    { label: ni.forPackagingCo,   href: "/solutions/packaging-companies", icon: Building2 },
-    { label: ni.forDistributors,  href: "/solutions/distributors",        icon: TrendingUp },
+    { label: ni.forBrandOwners,   href: "/solutions/private-label-brand-labels",        icon: Star },
+    { label: ni.forOemOdm,        href: "/solutions/oem-odm-label-supply",             icon: Settings },
+    { label: ni.forCoPackers,     href: "/solutions/contract-manufacturer-labels",          icon: Package },
+    { label: ni.forPackagingCo,   href: "/trade-label-printing", icon: Building2 },
   ];
 }
 
 function getSolutionsBySourcing(ni: TNav["navItems"]): NavItem[] {
   return [
-    { label: ni.lowMoq,          href: "/solutions/low-moq",          icon: Layers },
-    { label: ni.fastSampling,    href: "/solutions/fast-sampling",    icon: Zap },
-    { label: ni.multiSku,        href: "/solutions/multi-sku",        icon: BarChart2 },
-    { label: ni.colorMatching,   href: "/solutions/color-matching",   icon: Palette },
-    { label: ni.privateLabel,    href: "/solutions/private-label",    icon: Shield },
-    { label: ni.longTermSupply,  href: "/solutions/long-term-supply", icon: Repeat },
+    { label: ni.multiSku,        href: "/products/variable-data-labels",        icon: BarChart2 },
+    { label: ni.colorMatching,   href: "/capabilities/printing-finishing",   icon: Palette },
+    { label: ni.privateLabel,    href: "/solutions/private-label-brand-labels",    icon: Shield },
+    { label: ni.longTermSupply,  href: "/solutions/oem-odm-label-supply", icon: Repeat },
   ];
 }
 
 function getPrinting(ni: TNav["navItems"]): NavItem[] {
   return [
-    { label: ni.flexoPrinting,    href: "/capabilities/flexo-printing",   icon: Layers },
-    { label: ni.adhesivePrinting, href: "/capabilities/adhesive-printing", icon: Eye },
-    { label: ni.variableData,     href: "/capabilities/variable-data",    icon: BarChart2 },
-    { label: ni.whiteInk,         href: "/capabilities/white-ink",        icon: Printer },
-    { label: ni.multiColor,       href: "/capabilities/multi-color",      icon: Palette },
+    { label: ni.flexoPrinting,    href: "/capabilities/printing-finishing",   icon: Layers },
+    { label: ni.variableData,     href: "/products/variable-data-labels",    icon: BarChart2 },
   ];
 }
 
 function getFinishing(ni: TNav["navItems"]): NavItem[] {
   return [
-    { label: ni.lamination,          href: "/capabilities/lamination",       icon: Layers },
-    { label: ni.hotLamination,       href: "/capabilities/hot-lamination",   icon: Flame },
-    { label: ni.foilDieCutting,      href: "/capabilities/foil-die-cutting", icon: Zap },
-    { label: ni.dieCutting,          href: "/capabilities/die-cutting",      icon: Scissors },
-    { label: ni.spotUv,              href: "/capabilities/spot-uv",          icon: Sparkles },
-    { label: ni.embossing,           href: "/capabilities/embossing",        icon: Square },
-    { label: ni.inspectionSlitting,  href: "/capabilities/inspection-slitting", icon: Eye },
+    { label: ni.lamination,          href: "/capabilities/printing-finishing",       icon: Layers },
+    { label: ni.inspectionSlitting,  href: "/capabilities/machine-ready-roll-labels", icon: Eye },
   ];
 }
 
@@ -157,13 +138,17 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState<DropKey>(null);
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = /^\/(?:es|fr|pt|de|ru|ja|ar)?$/.test(pathname);
 
   // Detect current locale from pathname
   const currentLocale = ["es","fr","pt","de","ru","ja","ar"].find(l => pathname.startsWith(`/${l}`)) || "en";
   const lang = languages.find(l => l.code === currentLocale) || languages[0];
   const t = getTranslations(currentLocale as Locale);
-  const localePath = (path: string) => currentLocale === "en" ? path : `/${currentLocale}${path === "/" ? "" : path}`;
+  const globalOnlyPaths = ["/capabilities", "/products", "/solutions", "/trade-label-printing", "/privacy", "/terms"];
+  const localePath = (path: string) => {
+    const isGlobalOnly = globalOnlyPaths.some((route) => path === route || path.startsWith(`${route}#`));
+    return currentLocale === "en" || isGlobalOnly ? path : `/${currentLocale}${path === "/" ? "" : path}`;
+  };
 
   // Build translated menu items
   const ni = t.nav.navItems;
@@ -177,6 +162,20 @@ export default function Navbar() {
 
   // Get the path without locale prefix
   const pathWithoutLocale = currentLocale === "en" ? pathname : pathname.replace(`/${currentLocale}`, "") || "/";
+  const productCatalogPaths = new Set([
+    "/products/by-industry",
+    "/products/materials",
+    "/products/performance",
+    "/products/roll-labels",
+  ]);
+  const isProductDetailPath = /^\/products\/[^/]+$/.test(pathWithoutLocale) && !productCatalogPaths.has(pathWithoutLocale);
+  const getLanguageTarget = (locale: string) => {
+    if (locale === "en") return pathWithoutLocale || "/";
+    if (isProductDetailPath) {
+      return locale === "es" ? `/es${pathWithoutLocale}` : `/${locale}/products`;
+    }
+    return `/${locale}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
+  };
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -215,7 +214,7 @@ export default function Navbar() {
 
             {/* Products */}
             <div className="relative">
-              <button onClick={() => toggle("products")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "products" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
+              <button aria-expanded={active === "products"} aria-haspopup="menu" onClick={() => toggle("products")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "products" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
                 {t.nav.products} <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${active === "products" ? "rotate-180" : ""}`} />
               </button>
               <Drop open={active === "products"} width="860px">
@@ -225,7 +224,7 @@ export default function Navbar() {
                   <MenuCol title={t.nav.performanceSpecialty} items={performance} onClose={close} />
                 </div>
                 <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
-                  <span className="text-gray-400 text-xs">{t.nav.labelTypesTagline}</span>
+                  <span className="text-gray-400 text-xs">Application, material, performance and roll paths</span>
                   <Link href={localePath("/products")} onClick={close} className="flex items-center gap-1.5 text-[#0F2744] font-semibold text-sm hover:text-[#E8A020] transition-colors">{t.nav.viewAllProducts} <ChevronRight className="w-3.5 h-3.5" /></Link>
                 </div>
               </Drop>
@@ -233,7 +232,7 @@ export default function Navbar() {
 
             {/* Solutions */}
             <div className="relative">
-              <button onClick={() => toggle("solutions")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "solutions" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
+              <button aria-expanded={active === "solutions"} aria-haspopup="menu" onClick={() => toggle("solutions")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "solutions" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
                 {t.nav.solutions} <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${active === "solutions" ? "rotate-180" : ""}`} />
               </button>
               <Drop open={active === "solutions"} width="580px">
@@ -249,7 +248,7 @@ export default function Navbar() {
 
             {/* Capabilities */}
             <div className="relative">
-              <button onClick={() => toggle("capabilities")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "capabilities" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
+              <button aria-expanded={active === "capabilities"} aria-haspopup="menu" onClick={() => toggle("capabilities")} className={`flex items-center gap-1 text-sm font-medium tracking-wide uppercase transition-colors duration-200 ${active === "capabilities" ? "text-[#E8A020]" : "text-white/80 hover:text-[#E8A020]"}`}>
                 {t.nav.capabilities} <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${active === "capabilities" ? "rotate-180" : ""}`} />
               </button>
               <Drop open={active === "capabilities"} width="500px">
@@ -277,7 +276,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
             {/* Language switcher */}
             <div className="relative">
-              <button onClick={() => toggle("lang")} className="flex items-center gap-1.5 text-white/70 hover:text-white text-sm transition-colors px-2 py-1.5 rounded hover:bg-white/10">
+              <button aria-expanded={active === "lang"} aria-haspopup="menu" onClick={() => toggle("lang")} className="flex items-center gap-1.5 text-white/70 hover:text-white text-sm transition-colors px-2 py-1.5 rounded hover:bg-white/10">
                 <span className="text-base leading-none">{lang.flag}</span>
                 <span className="font-medium tracking-wide">{lang.code.toUpperCase()}</span>
                 <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${active === "lang" ? "rotate-180" : ""}`} />
@@ -286,7 +285,7 @@ export default function Navbar() {
                 <div className="px-3 py-1.5 text-[10px] font-bold text-gray-400 tracking-widest uppercase border-b border-gray-100 mb-1">{t.nav.selectLanguage}</div>
                 {languages.map(l => (
                   <button key={l.code} onClick={() => {
-                    const targetPath = l.code === "en" ? (pathWithoutLocale || "/") : `/${l.code}${pathWithoutLocale === "/" ? "" : pathWithoutLocale}`;
+                    const targetPath = getLanguageTarget(l.code);
                     window.location.href = targetPath;
                     close();
                   }}
@@ -307,7 +306,13 @@ export default function Navbar() {
           </div>
 
           {/* Mobile hamburger */}
-          <button className="lg:hidden text-white p-2" onClick={() => setMobileOpen(!mobileOpen)}>
+          <button
+            className="lg:hidden text-white p-2"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
@@ -315,7 +320,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0F2744] border-t border-white/10 max-h-[80vh] overflow-y-auto">
+        <div id="mobile-menu" className="lg:hidden bg-[#0F2744] border-t border-white/10 max-h-[80vh] overflow-y-auto">
           <div className="px-4 py-4 space-y-1">
             <Link href={localePath("/")} className="block text-white/80 hover:text-[#E8A020] py-3 text-base font-medium border-b border-white/10 transition-colors" onClick={() => setMobileOpen(false)}>{t.nav.home}</Link>
             <div className="text-white/50 text-[10px] uppercase tracking-widest py-2 px-1">{t.nav.productsByIndustry}</div>

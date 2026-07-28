@@ -70,7 +70,7 @@ export default function EsAboutPage() {
               </h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  INKO Custom Labels fue fundada en Xi'an, China, con la misión de proporcionar etiquetas de alta calidad a marcas de todo el mundo. Desde nuestros inicios, nos hemos especializado en la exportación B2B, trabajando con marcas de cosméticos, alimentos, suplementos y productos industriales.
+                  INKO Custom Labels fue fundada en Xi&apos;an, China, con la misión de proporcionar etiquetas de alta calidad a marcas de todo el mundo. Desde nuestros inicios, nos hemos especializado en la exportación B2B, trabajando con marcas de cosméticos, alimentos, suplementos y productos industriales.
                 </p>
                 <p>
                   Con más de 15 años de experiencia, hemos desarrollado una profunda comprensión de las necesidades de los compradores internacionales: calidad consistente, comunicación clara, plazos de entrega confiables y documentación completa para el control de calidad.

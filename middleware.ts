@@ -1,23 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const locales = ["en", "es", "fr", "pt", "de", "ru", "ja", "ar"];
-const defaultLocale = "en";
-
-function getLocale(request: NextRequest): string {
-  const acceptLanguage = request.headers.get("accept-language") || "";
-  const preferred = acceptLanguage.split(",")[0].split("-")[0].toLowerCase();
-  return locales.includes(preferred) ? preferred : defaultLocale;
-}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Skip static files, API routes, and _next
+  // Skip static files, API routes, and _next internals
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/manus-storage") ||
-    pathname.includes(".") // static files
+    pathname.includes(".")
   ) {
     return NextResponse.next();
   }
@@ -29,7 +22,7 @@ export function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) return NextResponse.next();
 
-  // For English (default), no redirect needed — serve as-is
+  // English (default) — serve as-is, no redirect needed
   return NextResponse.next();
 }
 

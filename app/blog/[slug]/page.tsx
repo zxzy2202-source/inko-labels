@@ -71,11 +71,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <aside className="space-y-6">
               {/* CTA Card */}
               <div className="bg-[#0F2744] rounded-2xl p-6 text-center">
-                <div className="text-[#E8A020] text-xs font-bold uppercase tracking-wider mb-2">Get a Free Sample</div>
-                <h3 className="text-white font-black text-lg uppercase mb-3" style={{ fontFamily: "var(--font-barlow)" }}>Ready to Order?</h3>
-                <p className="text-white/60 text-sm mb-4">Quote within 24 hours. No commitment required.</p>
+                <div className="text-[#E8A020] text-xs font-bold uppercase tracking-wider mb-2">Project Review</div>
+                <h3 className="text-white font-black text-lg uppercase mb-3" style={{ fontFamily: "var(--font-barlow)" }}>Apply This to Your Package</h3>
+                <p className="text-white/60 text-sm mb-4">Send the package, environment, artwork and roll requirements.</p>
                 <Link href="/contact" className="block w-full bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold py-3 rounded text-sm uppercase tracking-wide transition-all duration-200 text-center" style={{ fontFamily: "var(--font-barlow)" }}>
-                  Request Sample <ChevronRight className="inline w-4 h-4" />
+                  Review Application <ChevronRight className="inline w-4 h-4" />
                 </Link>
               </div>
 

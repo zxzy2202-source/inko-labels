@@ -11,7 +11,14 @@ const config: Config = {
     extend: {
       colors: {
         navy: { DEFAULT: "#0F2744", light: "#1a3a5c", dark: "#091b30" },
-        amber: { brand: "#E8A020", light: "#f5c060", dark: "#d4911c" },
+        amber: {
+          brand: "#E8A020",  // primary buttons, backgrounds, accents
+          text:  "#B8730C",  // text links, eyebrows, card labels
+          icon:  "#B8730C",  // icons on light backgrounds (consolidated from #C87900)
+          light: "#f5c060",
+          dark:  "#d4911c",
+          hero:  "#F1B94F",  // hero/dark-bg text
+        },
       },
       fontFamily: {
         display: ["var(--font-barlow)", "sans-serif"],

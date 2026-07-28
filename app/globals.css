@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap');
-
 :root {
   --font-barlow: 'Barlow Condensed', sans-serif;
   --font-dm-sans: 'DM Sans', sans-serif;

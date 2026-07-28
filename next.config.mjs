@@ -42,7 +42,6 @@ const nextConfig = {
     };
 
     const capabilityRedirects = {
-      "/capabilities": "/capabilities/printing-finishing",
       "/capabilities/flexo-printing": "/capabilities/printing-finishing",
       "/capabilities/adhesive-printing": "/capabilities/printing-finishing",
       "/capabilities/white-ink": "/capabilities/printing-finishing",

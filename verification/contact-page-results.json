@@ -1,0 +1,745 @@
+﻿{
+  "desktop": {
+    "url": "http://127.0.0.1:3001/contact",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationNot started",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": null,
+    "submit": "Submit for specification review",
+    "summary": "Project summary0 of 3 sections completeRequest focusGeneral label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "",
+      "sourcePage": "",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "",
+      "environment": "",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1425,
+    "navRect": {
+      "left": 104.5,
+      "top": 480,
+      "right": 1320.5,
+      "bottom": 546,
+      "width": 1216,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 1216,
+      "scrollWidth": 1216,
+      "overflowX": "auto",
+      "position": "static"
+    },
+    "clipped": []
+  },
+  "presetCases": [
+    {
+      "expected": {
+        "key": "artwork-ready",
+        "label": "Artwork-ready label project",
+        "submit": "Submit artwork-ready brief"
+      },
+      "actual": {
+        "url": "http://127.0.0.1:3001/contact?preset=artwork-ready&context=artwork-ready&sourcePage=%2F#project-form",
+        "h1": "Tell us about your label project",
+        "fieldsets": 3,
+        "nav": [
+          {
+            "text": "1ContactNot started",
+            "current": "step"
+          },
+          {
+            "text": "2ApplicationIn progress",
+            "current": null
+          },
+          {
+            "text": "3OrderNot started",
+            "current": null
+          }
+        ],
+        "focusTitle": "Artwork-ready label project",
+        "submit": "Submit artwork-ready brief",
+        "summary": "Project summary0 of 3 sections completeRequest focusArtwork-ready label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+        "review": [
+          "ContactReview required details",
+          "ApplicationReview required details",
+          "OrderReview required details"
+        ],
+        "values": {
+          "website": "",
+          "projectContext": "artwork-ready",
+          "sourcePage": "/",
+          "name": "",
+          "company": "",
+          "email": "",
+          "phone": "",
+          "country": "",
+          "businessType": "",
+          "productType": "",
+          "containerMaterial": "",
+          "labelSize": "",
+          "applicationMethod": "Not confirmed",
+          "environment": "",
+          "quantity": "",
+          "artworkStatus": "",
+          "rollRequirements": "",
+          "message": "Artwork file format and version count:\nFinished label dimensions or dieline:\nPackage or container surface:\nOrder quantity and SKU count:\nTarget finish or reference sample:\nManual or machine application:\nCore, max roll OD and unwind (if known):",
+          "privacyConsent": false
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentWidth": 1425,
+        "navRect": {
+          "left": 104.5,
+          "top": -130,
+          "right": 1320.5,
+          "bottom": -64,
+          "width": 1216,
+          "height": 66
+        },
+        "navScroll": {
+          "clientWidth": 1216,
+          "scrollWidth": 1216,
+          "overflowX": "auto",
+          "position": "static"
+        },
+        "clipped": []
+      }
+    },
+    {
+      "expected": {
+        "key": "material-guidance",
+        "label": "Label material guidance",
+        "submit": "Submit material review brief"
+      },
+      "actual": {
+        "url": "http://127.0.0.1:3001/contact?preset=material-guidance&context=material-guidance&sourcePage=%2F#project-form",
+        "h1": "Tell us about your label project",
+        "fieldsets": 3,
+        "nav": [
+          {
+            "text": "1ContactNot started",
+            "current": "step"
+          },
+          {
+            "text": "2ApplicationIn progress",
+            "current": null
+          },
+          {
+            "text": "3OrderNot started",
+            "current": null
+          }
+        ],
+        "focusTitle": "Label material guidance",
+        "submit": "Submit material review brief",
+        "summary": "Project summary0 of 3 sections completeRequest focusLabel material guidanceCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+        "review": [
+          "ContactReview required details",
+          "ApplicationReview required details",
+          "OrderReview required details"
+        ],
+        "values": {
+          "website": "",
+          "projectContext": "material-guidance",
+          "sourcePage": "/",
+          "name": "",
+          "company": "",
+          "email": "",
+          "phone": "",
+          "country": "",
+          "businessType": "",
+          "productType": "",
+          "containerMaterial": "",
+          "labelSize": "",
+          "applicationMethod": "Not confirmed",
+          "environment": "Application temperature, storage range, moisture, oil, chemical, abrasion or outdoor exposure should be described with duration and pass criteria where known.",
+          "quantity": "",
+          "artworkStatus": "",
+          "rollRequirements": "",
+          "message": "Package or container material and surface finish:\nProduct contents and possible label contact:\nLabel dimensions and quantity:\nExpected use and storage environment:\nCurrent label issue or concern:\nTarget appearance or finish:\nManual or machine application:",
+          "privacyConsent": false
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentWidth": 1425,
+        "navRect": {
+          "left": 104.5,
+          "top": -130,
+          "right": 1320.5,
+          "bottom": -64,
+          "width": 1216,
+          "height": 66
+        },
+        "navScroll": {
+          "clientWidth": 1216,
+          "scrollWidth": 1216,
+          "overflowX": "auto",
+          "position": "static"
+        },
+        "clipped": []
+      }
+    },
+    {
+      "expected": {
+        "key": "construction-comparison",
+        "label": "Label construction comparison",
+        "submit": "Submit comparison brief"
+      },
+      "actual": {
+        "url": "http://127.0.0.1:3001/contact?preset=construction-comparison&context=construction-comparison&sourcePage=%2F#project-form",
+        "h1": "Tell us about your label project",
+        "fieldsets": 3,
+        "nav": [
+          {
+            "text": "1ContactNot started",
+            "current": "step"
+          },
+          {
+            "text": "2ApplicationIn progress",
+            "current": null
+          },
+          {
+            "text": "3OrderNot started",
+            "current": null
+          }
+        ],
+        "focusTitle": "Label construction comparison",
+        "submit": "Submit comparison brief",
+        "summary": "Project summary0 of 3 sections completeRequest focusLabel construction comparisonCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+        "review": [
+          "ContactReview required details",
+          "ApplicationReview required details",
+          "OrderReview required details"
+        ],
+        "values": {
+          "website": "",
+          "projectContext": "construction-comparison",
+          "sourcePage": "/",
+          "name": "",
+          "company": "",
+          "email": "",
+          "phone": "",
+          "country": "",
+          "businessType": "",
+          "productType": "",
+          "containerMaterial": "",
+          "labelSize": "",
+          "applicationMethod": "Not confirmed",
+          "environment": "Describe the application and service conditions used to compare the proposed constructions.",
+          "quantity": "",
+          "artworkStatus": "",
+          "rollRequirements": "",
+          "message": "Constructions or samples being compared:\nPackage or container surface:\nProduct contents and exposure route:\nRequired appearance after exposure:\nKnown field failure or concern:\nQuantity, SKU count and target timing:\nSample or test criteria already defined:",
+          "privacyConsent": false
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "documentWidth": 1425,
+        "navRect": {
+          "left": 104.5,
+          "top": -130,
+          "right": 1320.5,
+          "bottom": -64,
+          "width": 1216,
+          "height": 66
+        },
+        "navScroll": {
+          "clientWidth": 1216,
+          "scrollWidth": 1216,
+          "overflowX": "auto",
+          "position": "static"
+        },
+        "clipped": []
+      }
+    }
+  ],
+  "unknownPreset": {
+    "url": "http://127.0.0.1:3001/contact?preset=unknown&context=unknown&sourcePage=%2F#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationNot started",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": null,
+    "submit": "Submit for specification review",
+    "summary": "Project summary0 of 3 sections completeRequest focusGeneral label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "unknown",
+      "sourcePage": "/",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "",
+      "environment": "",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1425,
+    "navRect": {
+      "left": 104.5,
+      "top": -130,
+      "right": 1320.5,
+      "bottom": -64,
+      "width": 1216,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 1216,
+      "scrollWidth": 1216,
+      "overflowX": "auto",
+      "position": "static"
+    },
+    "clipped": []
+  },
+  "initialPresetSnapshot": {
+    "url": "http://127.0.0.1:3001/contact?preset=material-guidance&context=material-guidance&sourcePage=%2F#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationIn progress",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": "Label material guidance",
+    "submit": "Submit material review brief",
+    "summary": "Project summary0 of 3 sections completeRequest focusLabel material guidanceCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "material-guidance",
+      "sourcePage": "/",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "Not confirmed",
+      "environment": "Application temperature, storage range, moisture, oil, chemical, abrasion or outdoor exposure should be described with duration and pass criteria where known.",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "Package or container material and surface finish:\nProduct contents and possible label contact:\nLabel dimensions and quantity:\nExpected use and storage environment:\nCurrent label issue or concern:\nTarget appearance or finish:\nManual or machine application:",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1425,
+    "navRect": {
+      "left": 104.5,
+      "top": -130,
+      "right": 1320.5,
+      "bottom": -64,
+      "width": 1216,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 1216,
+      "scrollWidth": 1216,
+      "overflowX": "auto",
+      "position": "static"
+    },
+    "clipped": []
+  },
+  "completed": {
+    "url": "http://127.0.0.1:3001/contact?preset=material-guidance&context=material-guidance&sourcePage=%2F#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "ContactComplete",
+        "current": "step"
+      },
+      {
+        "text": "ApplicationComplete",
+        "current": null
+      },
+      {
+        "text": "OrderComplete",
+        "current": null
+      }
+    ],
+    "focusTitle": "Label material guidance",
+    "submit": "Submit material review brief",
+    "summary": "Project summary3 of 3 sections completeRequest focusLabel material guidanceCompanyINKO QAApplicationFood & beverageQuantity / SKUs10000 labels / 2 SKUs",
+    "review": [
+      "ContactRequired details complete",
+      "ApplicationRequired details complete",
+      "OrderRequired details complete"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "material-guidance",
+      "sourcePage": "/",
+      "name": "Test User",
+      "company": "INKO QA",
+      "email": "qa@example.com",
+      "phone": "",
+      "country": "China",
+      "businessType": "Brand owner",
+      "productType": "Food & beverage",
+      "containerMaterial": "Glass jar",
+      "labelSize": "",
+      "applicationMethod": "Manual application",
+      "environment": "Indoor dry room temperature",
+      "quantity": "10000 labels / 2 SKUs",
+      "artworkStatus": "Production-ready",
+      "rollRequirements": "",
+      "message": "Package or container material and surface finish:\nProduct contents and possible label contact:\nLabel dimensions and quantity:\nExpected use and storage environment:\nCurrent label issue or concern:\nTarget appearance or finish:\nManual or machine application:",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1425,
+    "navRect": {
+      "left": 104.5,
+      "top": -130,
+      "right": 1320.5,
+      "bottom": -64,
+      "width": 1216,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 1216,
+      "scrollWidth": 1216,
+      "overflowX": "auto",
+      "position": "static"
+    },
+    "clipped": []
+  },
+  "navigationState": {
+    "afterClick": [
+      null,
+      null,
+      "step"
+    ],
+    "afterFocus": [
+      null,
+      "step",
+      null
+    ],
+    "activeName": "productType",
+    "focusEvents": [
+      "productType"
+    ]
+  },
+  "nativeValidation": {
+    "valid": false,
+    "submitted": 0,
+    "activeName": "privacyConsent",
+    "message": "Please check this box if you want to proceed.",
+    "company": "INKO QA"
+  },
+  "apiError": {
+    "alert": "The inquiry service is temporarily unavailable. Your entries are still here. You can try again or email info@inkolabels.com.",
+    "statusText": true,
+    "company": "INKO QA",
+    "quantity": "10000 labels / 2 SKUs"
+  },
+  "mobile": {
+    "url": "http://127.0.0.1:3001/contact?preset=artwork-ready&context=artwork-ready&sourcePage=%2F#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationIn progress",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": "Artwork-ready label project",
+    "submit": "Submit artwork-ready brief",
+    "summary": "Project summary0 of 3 sections completeRequest focusArtwork-ready label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "artwork-ready",
+      "sourcePage": "/",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "Not confirmed",
+      "environment": "",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "Artwork file format and version count:\nFinished label dimensions or dieline:\nPackage or container surface:\nOrder quantity and SKU count:\nTarget finish or reference sample:\nManual or machine application:\nCore, max roll OD and unwind (if known):",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentWidth": 390,
+    "navRect": {
+      "left": 16,
+      "top": 80,
+      "right": 374,
+      "bottom": 146,
+      "width": 358,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 358,
+      "scrollWidth": 540,
+      "overflowX": "auto",
+      "position": "sticky"
+    },
+    "clipped": []
+  },
+  "mobileScrolled": {
+    "url": "http://127.0.0.1:3001/contact?preset=artwork-ready&context=artwork-ready&sourcePage=%2F#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationIn progress",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": "Artwork-ready label project",
+    "submit": "Submit artwork-ready brief",
+    "summary": "Project summary0 of 3 sections completeRequest focusArtwork-ready label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "artwork-ready",
+      "sourcePage": "/",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "Not confirmed",
+      "environment": "",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "Artwork file format and version count:\nFinished label dimensions or dieline:\nPackage or container surface:\nOrder quantity and SKU count:\nTarget finish or reference sample:\nManual or machine application:\nCore, max roll OD and unwind (if known):",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "documentWidth": 390,
+    "navRect": {
+      "left": 16,
+      "top": 80,
+      "right": 374,
+      "bottom": 146,
+      "width": 358,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 358,
+      "scrollWidth": 540,
+      "overflowX": "auto",
+      "position": "sticky"
+    },
+    "clipped": []
+  },
+  "clearedPreset": {
+    "url": "http://127.0.0.1:3001/contact#project-form",
+    "h1": "Tell us about your label project",
+    "fieldsets": 3,
+    "nav": [
+      {
+        "text": "1ContactNot started",
+        "current": "step"
+      },
+      {
+        "text": "2ApplicationNot started",
+        "current": null
+      },
+      {
+        "text": "3OrderNot started",
+        "current": null
+      }
+    ],
+    "focusTitle": null,
+    "submit": "Submit for specification review",
+    "summary": "Project summary0 of 3 sections completeRequest focusGeneral label projectCompanyNot enteredApplicationNot selectedQuantity / SKUsNot entered",
+    "review": [
+      "ContactReview required details",
+      "ApplicationReview required details",
+      "OrderReview required details"
+    ],
+    "values": {
+      "website": "",
+      "projectContext": "",
+      "sourcePage": "",
+      "name": "",
+      "company": "",
+      "email": "",
+      "phone": "",
+      "country": "",
+      "businessType": "",
+      "productType": "",
+      "containerMaterial": "",
+      "labelSize": "",
+      "applicationMethod": "",
+      "environment": "",
+      "quantity": "",
+      "artworkStatus": "",
+      "rollRequirements": "",
+      "message": "",
+      "privacyConsent": false
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "documentWidth": 1440,
+    "navRect": {
+      "left": 112,
+      "top": -130,
+      "right": 1328,
+      "bottom": -64,
+      "width": 1216,
+      "height": 66
+    },
+    "navScroll": {
+      "clientWidth": 1216,
+      "scrollWidth": 1216,
+      "overflowX": "auto",
+      "position": "static"
+    },
+    "clipped": []
+  },
+  "spanish": {
+    "lang": "es",
+    "h1": "Solicitar Presupuesto Gratis",
+    "newModuleCount": 0,
+    "fieldsets": 0,
+    "viewportWidth": 390,
+    "documentWidth": 390
+  },
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "failures": []
+}

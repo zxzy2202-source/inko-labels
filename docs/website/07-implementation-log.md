@@ -188,3 +188,111 @@ Existing local application and production reference images were reused. Captions
 - Independent verification: passed after the breadcrumb correction.
 - Optimization commit: `393706c` (`feat: standardize product pages and inquiry flows`).
 - Repository push and production deployment were not requested.
+
+## 2026-07-28 Optional Product Hero Carousel Pilot
+
+- Extended the shared product-detail template with an optional application-image carousel while preserving the existing static Hero as the default for every page without carousel configuration.
+- Enabled the three-image pilot only on `/products/oil-resistant-labels`, reusing local cosmetic, essential-oil and industrial-label application images with descriptive alt text and exposure-context captions.
+- Removed the oil-resistant page's duplicate Product detail image block because its essential-oil image is now represented in the Hero carousel.
+- Added accessible previous, pause/resume, next and direct-slide controls, plus six-second automatic rotation, reduced-motion handling and automatic pause during hover or keyboard focus.
+- Moved the desktop WeChat/WhatsApp controls above the Hero trust bar so the global contact actions no longer cover product-review prompts.
+- Kept the original static Hero configuration in place as a fallback and verified the waterproof/condensation-resistant page still renders one Hero image without carousel controls.
+
+### Hero Carousel Validation
+
+- `tsc --noEmit`: passed.
+- Production build: passed; 194 static pages generated.
+- Exact desktop viewport `1440x900`: one carousel, six controls and three loaded images; no horizontal overflow or clipped controls.
+- Manual navigation changed image 1 to image 2 and the pause control changed to the resume state; automatic rotation also changed image 1 to image 2 after 6.5 seconds.
+- Hover, keyboard focus and reduced-motion tests each remained on image 1 after 6.5 seconds. The focus test also moved the pointer outside the carousel while a control retained focus, confirming the independent pause states do not clear each other.
+- Desktop geometry confirmed a 90.25 px gap between the floating contact group (`bottom: 740`) and trust bar (`top: 830.25`); rectangle intersection was false.
+- Exact mobile viewport `390x844`: document width matched the 390 px viewport, the 358 px carousel and every control remained inside the viewport, and all three images loaded.
+- The desktop floating contact group remained hidden on mobile, and the oil-resistant page rendered no duplicate Product detail block.
+- Static fallback verification: zero carousels, zero carousel controls and one loaded Hero image on `/products/waterproof-condensation-resistant-labels`.
+- Browser verification reported no blocking console errors; both checked product routes returned HTTP 200.
+- Local production preview: `http://127.0.0.1:3001/products/oil-resistant-labels`.
+- No commit, repository push or production deployment was requested for this pilot.
+
+## 2026-07-28 English Homepage Project-Routing Optimization
+
+- Replaced the English homepage's overlapping supply-route, product-category and packaging-application entry sections with one compact project router while leaving every localized homepage on its existing translated structure.
+- Added a two-mode route selector for label requirements and packaging applications. The interface exposes four substantiated local-image routes in each mode without introducing new product claims or external media dependencies.
+- Added three project-status entry points for artwork-ready projects, material guidance and construction comparison. Each route carries a dedicated contact preset, context and source-page value into the existing inquiry form.
+- Added a buyer-side readiness checklist and a four-step review sequence covering project details, artwork and construction, sample/specification review and production release.
+- Kept the existing navy/amber visual language, Barlow Condensed and DM Sans typography, local product photography, square-edged operational controls and cautious review-based copy.
+- Preserved the existing Hero, project-input trust band, capability evidence, FAQ and final inquiry CTA rather than rebuilding the established homepage system.
+
+### Homepage Validation
+
+- `npx.cmd tsc --noEmit`: passed.
+- Production build: passed; compilation, lint/type validation and generation of 194/194 static pages completed.
+- Exact desktop viewport `1440x900`: document width was 1425 px after scrollbar allocation, the router rendered once, all controls and route content stayed within the viewport, and all visible images loaded.
+- Desktop interaction: switching from `By label need` to `By application` changed all four route titles and images; the selected state changed through `aria-pressed`; the readiness checkbox changed from zero to one selected item.
+- Exact mobile viewport `390x844`: document width matched the viewport, no checked element extended outside the viewport, both route modes rendered in a single-column card layout, and all eight mode-specific images loaded after their sections entered the viewport.
+- All three project-status links preserved the expected `/contact` target, `preset`, `context`, `sourcePage=%2F` and `#project-form` fragment.
+- Contact-flow verification opened all three destinations and confirmed that `artwork-ready`, `material-guidance` and `construction-comparison` each loaded the matching project label, dedicated message scaffold and submit action rather than falling back to the general form.
+- Each verified contact route also retained its expected project context and `/` source-page value, with zero runtime errors and zero `console.error` calls.
+- Spanish homepage regression: the English project router count remained zero while the translated category chooser and packaging-application sections remained present; document width stayed within the desktop viewport.
+- Browser checks recorded zero runtime errors and zero `console.error` calls for the checked English desktop, English mobile and Spanish desktop scenarios.
+- Verification evidence: `verification/homepage-verify.ps1` and `verification/homepage-results.json`.
+- Local production preview: `http://127.0.0.1:3001/`.
+- No commit, repository push or production deployment was requested for this homepage update.
+
+## 2026-07-28 English Contact Inquiry-Flow Optimization
+
+- Reorganized the English `/contact` inquiry into three continuous sections: contact and company, application and package, and order and production. The page remains one native form so buyers can review all fields without a locked multi-step flow.
+- Added persistent section status (`Not started`, `In progress`, `Complete`), active-step navigation, a desktop project summary and a final review panel derived entirely from the existing required fields.
+- Added clear request-focus feedback for the homepage `artwork-ready`, `material-guidance` and `construction-comparison` presets, including their dedicated guidance, default values, message scaffolds and submit labels.
+- Initialized the client summary from the form's actual preset defaults so prefilled application method, environment and message values are represented before the buyer edits the form.
+- Kept all existing field names, `/api/inquiry` payload behavior, Zod validation, honeypot, privacy consent, analytics events and cautious material/performance wording unchanged.
+- Preserved localized Contact pages independently; the new English modules do not render on `/es/contact`.
+- Added an isolated Edge/CDP verification workflow with a temporary profile and browser translation disabled to prevent translated option values or stale browser state from contaminating results.
+- Made the section navigator sticky on mobile while retaining the desktop summary-led layout, so progress remains visible during long-form completion.
+- Keyed the form by the active preset so client-side preset clearing remounts the uncontrolled fields and removes stale default values.
+- Upgraded the verification workflow from observation-only JSON capture to an assertion gate that returns a non-zero exit code for any contract failure.
+
+### Contact Validation
+
+- `npx.cmd tsc --noEmit`: passed.
+- Production build: passed; compilation, lint/type validation and generation of 194/194 static pages completed.
+- External-font scan: no `fonts.googleapis.com`, `fonts.gstatic.com` or external CSS `@import` references found.
+- Final assertion-gate run: passed with exit code 0 and an empty `failures` array.
+- Exact desktop viewport `1440x900`: three fieldsets rendered, the document stayed within the viewport, and no visible form control was clipped.
+- All three homepage presets loaded the expected request focus, submit action, source-page value and preset-specific default content; an unknown preset safely fell back to the general form.
+- Filling the required fields changed all three sections to `Complete`, updated the summary to `3 of 3 sections complete`, and reflected company, application and quantity values in the review interface.
+- Navigation verification confirmed both direct section-button clicks and field focus update `aria-current="step"` to the active section.
+- Native privacy validation blocked submission while unchecked and moved focus to the consent field. With consent accepted and local mail configuration absent, the API error remained visible while the entered company and quantity values were preserved.
+- Exact mobile viewport `390x844`: document width matched the viewport, no checked control was clipped, and the 540 px section track remained intentionally available through horizontal scrolling inside its 358 px navigation container.
+- After scrolling to the final section on mobile, the navigation remained `position: sticky` at 80 px from the viewport top.
+- Client-side `Clear focus` verification restored the general submit action and cleared the preset-owned application method, environment and message defaults.
+- Spanish Contact regression: `/es/contact` retained its Spanish heading, matched the 390 px viewport and rendered none of the new English modules.
+- Browser verification recorded zero runtime exceptions and zero `console.error` calls.
+- Verification evidence: `verification/contact-page-verify.mjs` and `verification/contact-page-results.json`.
+- Local production preview: `http://127.0.0.1:3001/contact`.
+- No commit, repository push or production deployment was requested for this contact update.
+
+## 2026-07-29 English Capabilities Buyer-Path Optimization
+
+- Rebuilt the English `/capabilities` page from an equipment-led promotion page into a buyer-facing production-control map covering print and color, construction and protection, die cutting and matrix removal, inspection, slitting and finished-roll delivery.
+- Added six required project inputs, four documented control routes, eight machine-ready roll inputs, a five-stage project workflow and an explicit evidence boundary for construction, application and acceptance criteria.
+- Reused two existing local production images as process context and stated that the images do not establish throughput, defect rate or application performance.
+- Removed unsupported absolute quality claims, fixed delivery timing, free-sample wording and public video placeholders. No unverified speed, tolerance, capacity or defect-rate number was introduced.
+- Routed both specification-review actions to the existing `material-guidance` Contact preset with the capability context and source page retained in the form.
+- Preserved the dedicated printing/finishing and machine-ready roll detail pages as the next specification layer.
+- Removed the obsolete permanent redirect that previously made the new `/capabilities` owner unreachable, while retaining legacy capability-detail redirects.
+- Set an absolute page title to prevent the root metadata template from duplicating the brand suffix.
+
+### Capabilities Validation
+
+- `npx.cmd tsc --noEmit`: passed.
+- Production build: passed; compilation, lint/type validation and generation of 194/194 static pages completed.
+- Canonical route `/capabilities`: HTTP 200 with one H1, the expected canonical URL and the non-duplicated absolute title.
+- Exact desktop viewport `1440x900`: both production images loaded, document width remained within the viewport, the required-input strip appeared in the first viewport and no checked content was clipped.
+- Exact mobile viewport `390x844`: document width matched the viewport, both production images loaded and no checked content was clipped.
+- Both related capability routes returned HTTP 200.
+- Both specification-review CTAs loaded `Label material guidance`, the `Submit material review brief` action, `Label Production Capability Review` context and `/capabilities` source attribution in Contact.
+- Forbidden-claim and placeholder scan passed; browser verification recorded zero runtime exceptions and zero `console.error` calls.
+- Independent review found two unsupported Tailwind text-opacity classes in the Hero and evidence boundary. They were replaced with generated `80%` and `70%` white treatments, and the assertion gate now verifies their computed colors in both target viewports.
+- Verification evidence: `verification/capabilities-page-verify.mjs` and `verification/capabilities-page-results.json`.
+- Local production preview remains available at `http://127.0.0.1:3001/capabilities`.
+- No commit, repository push or production deployment was requested for this capability update.

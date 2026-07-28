@@ -7,7 +7,7 @@ export default function WhatsAppFloat() {
   const [wechatOpen, setWechatOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 hidden flex-col items-end gap-3 sm:flex">
+    <div className="fixed bottom-40 right-6 z-50 hidden flex-col items-end gap-3 sm:flex">
       {/* WeChat QR modal — desktop only */}
       {wechatOpen && (
         <div className="hidden sm:block bg-white rounded-2xl shadow-2xl p-5 w-64 border border-gray-100 animate-fade-up">

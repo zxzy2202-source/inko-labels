@@ -1,0 +1,624 @@
+﻿{
+    "desktopBefore":  {
+                          "url":  "http://127.0.0.1:3001/",
+                          "viewport":  {
+                                           "width":  1440,
+                                           "height":  900
+                                       },
+                          "documentWidth":  1425,
+                          "routerCount":  1,
+                          "routerRect":  {
+                                             "left":  0,
+                                             "top":  824,
+                                             "right":  1425,
+                                             "bottom":  1908.06,
+                                             "width":  1425,
+                                             "height":  1084.06
+                                         },
+                          "buttons":  [
+                                          {
+                                              "text":  "By label need",
+                                              "pressed":  "true",
+                                              "rect":  {
+                                                           "left":  109.5,
+                                                           "top":  1077,
+                                                           "right":  319.5,
+                                                           "bottom":  1121,
+                                                           "width":  210,
+                                                           "height":  44
+                                                       }
+                                          },
+                                          {
+                                              "text":  "By application",
+                                              "pressed":  "false",
+                                              "rect":  {
+                                                           "left":  319.5,
+                                                           "top":  1077,
+                                                           "right":  529.5,
+                                                           "bottom":  1121,
+                                                           "width":  210,
+                                                           "height":  44
+                                                       }
+                                          }
+                                      ],
+                          "routeTitles":  [
+                                              "Labels by industryStart with the product, package and use conditions your team already knows.",
+                                              "Label materialsCompare paper, BOPP, PET and specialty facestocks as parts of a complete construction.",
+                                              "Performance labelsDefine exposure to moisture, oil, cold, chemicals or tampering before material review.",
+                                              "Roll and print formatsMatch core, unwind, roll diameter and packing to manual or machine application."
+                                          ],
+                          "statusHrefs":  [
+                                              "/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                              "/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                              "/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form"
+                                          ],
+                          "images":  [
+                                         {
+                                             "alt":  "Custom labels across bottles, jars and packaged products",
+                                             "complete":  true,
+                                             "naturalWidth":  359,
+                                             "rect":  {
+                                                          "left":  105.5,
+                                                          "top":  1151,
+                                                          "right":  408.25,
+                                                          "bottom":  1378.06,
+                                                          "width":  302.75,
+                                                          "height":  227.06
+                                                      }
+                                         },
+                                         {
+                                             "alt":  "Printed labels with varied materials and finishes on cosmetic packaging",
+                                             "complete":  true,
+                                             "naturalWidth":  359,
+                                             "rect":  {
+                                                          "left":  409.25,
+                                                          "top":  1151,
+                                                          "right":  712,
+                                                          "bottom":  1378.06,
+                                                          "width":  302.75,
+                                                          "height":  227.06
+                                                      }
+                                         },
+                                         {
+                                             "alt":  "Durable printed labels on industrial containers",
+                                             "complete":  true,
+                                             "naturalWidth":  359,
+                                             "rect":  {
+                                                          "left":  713,
+                                                          "top":  1151,
+                                                          "right":  1015.75,
+                                                          "bottom":  1378.06,
+                                                          "width":  302.75,
+                                                          "height":  227.06
+                                                      }
+                                         },
+                                         {
+                                             "alt":  "Printed roll labels moving through production equipment",
+                                             "complete":  true,
+                                             "naturalWidth":  359,
+                                             "rect":  {
+                                                          "left":  1016.75,
+                                                          "top":  1151,
+                                                          "right":  1319.5,
+                                                          "bottom":  1378.06,
+                                                          "width":  302.75,
+                                                          "height":  227.06
+                                                      }
+                                         }
+                                     ],
+                          "checkboxCount":  5,
+                          "checkedCount":  0,
+                          "outOfViewportCount":  0,
+                          "runtimeErrorCount":  0,
+                          "consoleErrorCount":  0
+                      },
+    "desktopAfterSwitch":  {
+                               "url":  "http://127.0.0.1:3001/",
+                               "viewport":  {
+                                                "width":  1440,
+                                                "height":  900
+                                            },
+                               "documentWidth":  1425,
+                               "routerCount":  1,
+                               "routerRect":  {
+                                                  "left":  0,
+                                                  "top":  824,
+                                                  "right":  1425,
+                                                  "bottom":  1908.06,
+                                                  "width":  1425,
+                                                  "height":  1084.06
+                                              },
+                               "buttons":  [
+                                               {
+                                                   "text":  "By label need",
+                                                   "pressed":  "false",
+                                                   "rect":  {
+                                                                "left":  109.5,
+                                                                "top":  1077,
+                                                                "right":  319.5,
+                                                                "bottom":  1121,
+                                                                "width":  210,
+                                                                "height":  44
+                                                            }
+                                               },
+                                               {
+                                                   "text":  "By application",
+                                                   "pressed":  "true",
+                                                   "rect":  {
+                                                                "left":  319.5,
+                                                                "top":  1077,
+                                                                "right":  529.5,
+                                                                "bottom":  1121,
+                                                                "width":  210,
+                                                                "height":  44
+                                                            }
+                                               }
+                                           ],
+                               "routeTitles":  [
+                                                   "Beverage bottlesReview condensation, container surface, visual finish and application speed.",
+                                                   "Food packagingPlan labels around jars, bottles, pouches, handling and storage conditions.",
+                                                   "SupplementsOrganize detailed copy, SKU versions and finish requirements for bottles and jars.",
+                                                   "Cosmetics and skincareReview small containers, curved surfaces, product contact and premium finishes."
+                                               ],
+                               "statusHrefs":  [
+                                                   "/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                                   "/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                                   "/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form"
+                                               ],
+                               "images":  [
+                                              {
+                                                  "alt":  "Custom labels applied to beverage bottles",
+                                                  "complete":  true,
+                                                  "naturalWidth":  359,
+                                                  "rect":  {
+                                                               "left":  105.5,
+                                                               "top":  1151,
+                                                               "right":  408.25,
+                                                               "bottom":  1378.06,
+                                                               "width":  302.75,
+                                                               "height":  227.06
+                                                           }
+                                              },
+                                              {
+                                                  "alt":  "Custom labels on food packaging",
+                                                  "complete":  true,
+                                                  "naturalWidth":  359,
+                                                  "rect":  {
+                                                               "left":  409.25,
+                                                               "top":  1151,
+                                                               "right":  712,
+                                                               "bottom":  1378.06,
+                                                               "width":  302.75,
+                                                               "height":  227.06
+                                                           }
+                                              },
+                                              {
+                                                  "alt":  "Custom labels on supplement bottles",
+                                                  "complete":  true,
+                                                  "naturalWidth":  359,
+                                                  "rect":  {
+                                                               "left":  713,
+                                                               "top":  1151,
+                                                               "right":  1015.75,
+                                                               "bottom":  1378.06,
+                                                               "width":  302.75,
+                                                               "height":  227.06
+                                                           }
+                                              },
+                                              {
+                                                  "alt":  "Custom labels on cosmetic and skincare packaging",
+                                                  "complete":  true,
+                                                  "naturalWidth":  359,
+                                                  "rect":  {
+                                                               "left":  1016.75,
+                                                               "top":  1151,
+                                                               "right":  1319.5,
+                                                               "bottom":  1378.06,
+                                                               "width":  302.75,
+                                                               "height":  227.06
+                                                           }
+                                              }
+                                          ],
+                               "checkboxCount":  5,
+                               "checkedCount":  0,
+                               "outOfViewportCount":  0,
+                               "runtimeErrorCount":  0,
+                               "consoleErrorCount":  0
+                           },
+    "desktopAfterCheck":  {
+                              "url":  "http://127.0.0.1:3001/",
+                              "viewport":  {
+                                               "width":  1440,
+                                               "height":  900
+                                           },
+                              "documentWidth":  1425,
+                              "routerCount":  1,
+                              "routerRect":  {
+                                                 "left":  0,
+                                                 "top":  824,
+                                                 "right":  1425,
+                                                 "bottom":  1908.06,
+                                                 "width":  1425,
+                                                 "height":  1084.06
+                                             },
+                              "buttons":  [
+                                              {
+                                                  "text":  "By label need",
+                                                  "pressed":  "false",
+                                                  "rect":  {
+                                                               "left":  109.5,
+                                                               "top":  1077,
+                                                               "right":  319.5,
+                                                               "bottom":  1121,
+                                                               "width":  210,
+                                                               "height":  44
+                                                           }
+                                              },
+                                              {
+                                                  "text":  "By application",
+                                                  "pressed":  "true",
+                                                  "rect":  {
+                                                               "left":  319.5,
+                                                               "top":  1077,
+                                                               "right":  529.5,
+                                                               "bottom":  1121,
+                                                               "width":  210,
+                                                               "height":  44
+                                                           }
+                                              }
+                                          ],
+                              "routeTitles":  [
+                                                  "Beverage bottlesReview condensation, container surface, visual finish and application speed.",
+                                                  "Food packagingPlan labels around jars, bottles, pouches, handling and storage conditions.",
+                                                  "SupplementsOrganize detailed copy, SKU versions and finish requirements for bottles and jars.",
+                                                  "Cosmetics and skincareReview small containers, curved surfaces, product contact and premium finishes."
+                                              ],
+                              "statusHrefs":  [
+                                                  "/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                                  "/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                                  "/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form"
+                                              ],
+                              "images":  [
+                                             {
+                                                 "alt":  "Custom labels applied to beverage bottles",
+                                                 "complete":  true,
+                                                 "naturalWidth":  359,
+                                                 "rect":  {
+                                                              "left":  105.5,
+                                                              "top":  1151,
+                                                              "right":  408.25,
+                                                              "bottom":  1378.06,
+                                                              "width":  302.75,
+                                                              "height":  227.06
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on food packaging",
+                                                 "complete":  true,
+                                                 "naturalWidth":  359,
+                                                 "rect":  {
+                                                              "left":  409.25,
+                                                              "top":  1151,
+                                                              "right":  712,
+                                                              "bottom":  1378.06,
+                                                              "width":  302.75,
+                                                              "height":  227.06
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on supplement bottles",
+                                                 "complete":  true,
+                                                 "naturalWidth":  359,
+                                                 "rect":  {
+                                                              "left":  713,
+                                                              "top":  1151,
+                                                              "right":  1015.75,
+                                                              "bottom":  1378.06,
+                                                              "width":  302.75,
+                                                              "height":  227.06
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on cosmetic and skincare packaging",
+                                                 "complete":  true,
+                                                 "naturalWidth":  359,
+                                                 "rect":  {
+                                                              "left":  1016.75,
+                                                              "top":  1151,
+                                                              "right":  1319.5,
+                                                              "bottom":  1378.06,
+                                                              "width":  302.75,
+                                                              "height":  227.06
+                                                          }
+                                             }
+                                         ],
+                              "checkboxCount":  5,
+                              "checkedCount":  1,
+                              "outOfViewportCount":  0,
+                              "runtimeErrorCount":  0,
+                              "consoleErrorCount":  0
+                          },
+    "mobileBefore":  {
+                         "url":  "http://127.0.0.1:3001/",
+                         "viewport":  {
+                                          "width":  390,
+                                          "height":  844
+                                      },
+                         "documentWidth":  390,
+                         "routerCount":  1,
+                         "routerRect":  {
+                                            "left":  0,
+                                            "top":  -1819.91,
+                                            "right":  390,
+                                            "bottom":  1038.09,
+                                            "width":  390,
+                                            "height":  2858
+                                        },
+                         "buttons":  [
+                                         {
+                                             "text":  "By label need",
+                                             "pressed":  "true",
+                                             "rect":  {
+                                                          "left":  21,
+                                                          "top":  -1462.91,
+                                                          "right":  195,
+                                                          "bottom":  -1418.91,
+                                                          "width":  174,
+                                                          "height":  44
+                                                      }
+                                         },
+                                         {
+                                             "text":  "By application",
+                                             "pressed":  "false",
+                                             "rect":  {
+                                                          "left":  195,
+                                                          "top":  -1462.91,
+                                                          "right":  369,
+                                                          "bottom":  -1418.91,
+                                                          "width":  174,
+                                                          "height":  44
+                                                      }
+                                         }
+                                     ],
+                         "routeTitles":  [
+                                             "Labels by industryStart with the product, package and use conditions your team already knows.",
+                                             "Label materialsCompare paper, BOPP, PET and specialty facestocks as parts of a complete construction.",
+                                             "Performance labelsDefine exposure to moisture, oil, cold, chemicals or tampering before material review.",
+                                             "Roll and print formatsMatch core, unwind, roll diameter and packing to manual or machine application."
+                                         ],
+                         "statusHrefs":  [
+                                             "/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                             "/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                             "/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form"
+                                         ],
+                         "images":  [
+                                        {
+                                            "alt":  "Custom labels across bottles, jars and packaged products",
+                                            "complete":  true,
+                                            "naturalWidth":  390,
+                                            "rect":  {
+                                                         "left":  17,
+                                                         "top":  -1388.91,
+                                                         "right":  373,
+                                                         "bottom":  -1121.91,
+                                                         "width":  356,
+                                                         "height":  267
+                                                     }
+                                        },
+                                        {
+                                            "alt":  "Printed labels with varied materials and finishes on cosmetic packaging",
+                                            "complete":  true,
+                                            "naturalWidth":  390,
+                                            "rect":  {
+                                                         "left":  17,
+                                                         "top":  -940.91,
+                                                         "right":  373,
+                                                         "bottom":  -673.91,
+                                                         "width":  356,
+                                                         "height":  267
+                                                     }
+                                        },
+                                        {
+                                            "alt":  "Durable printed labels on industrial containers",
+                                            "complete":  true,
+                                            "naturalWidth":  390,
+                                            "rect":  {
+                                                         "left":  17,
+                                                         "top":  -492.91,
+                                                         "right":  373,
+                                                         "bottom":  -225.91,
+                                                         "width":  356,
+                                                         "height":  267
+                                                     }
+                                        },
+                                        {
+                                            "alt":  "Printed roll labels moving through production equipment",
+                                            "complete":  true,
+                                            "naturalWidth":  390,
+                                            "rect":  {
+                                                         "left":  17,
+                                                         "top":  -44.91,
+                                                         "right":  373,
+                                                         "bottom":  222.09,
+                                                         "width":  356,
+                                                         "height":  267
+                                                     }
+                                        }
+                                    ],
+                         "checkboxCount":  5,
+                         "checkedCount":  0,
+                         "outOfViewportCount":  0,
+                         "runtimeErrorCount":  0,
+                         "consoleErrorCount":  0
+                     },
+    "mobileAfterSwitch":  {
+                              "url":  "http://127.0.0.1:3001/",
+                              "viewport":  {
+                                               "width":  390,
+                                               "height":  844
+                                           },
+                              "documentWidth":  390,
+                              "routerCount":  1,
+                              "routerRect":  {
+                                                 "left":  0,
+                                                 "top":  -1819.91,
+                                                 "right":  390,
+                                                 "bottom":  1038.09,
+                                                 "width":  390,
+                                                 "height":  2858
+                                             },
+                              "buttons":  [
+                                              {
+                                                  "text":  "By label need",
+                                                  "pressed":  "false",
+                                                  "rect":  {
+                                                               "left":  21,
+                                                               "top":  -1462.91,
+                                                               "right":  195,
+                                                               "bottom":  -1418.91,
+                                                               "width":  174,
+                                                               "height":  44
+                                                           }
+                                              },
+                                              {
+                                                  "text":  "By application",
+                                                  "pressed":  "true",
+                                                  "rect":  {
+                                                               "left":  195,
+                                                               "top":  -1462.91,
+                                                               "right":  369,
+                                                               "bottom":  -1418.91,
+                                                               "width":  174,
+                                                               "height":  44
+                                                           }
+                                              }
+                                          ],
+                              "routeTitles":  [
+                                                  "Beverage bottlesReview condensation, container surface, visual finish and application speed.",
+                                                  "Food packagingPlan labels around jars, bottles, pouches, handling and storage conditions.",
+                                                  "SupplementsOrganize detailed copy, SKU versions and finish requirements for bottles and jars.",
+                                                  "Cosmetics and skincareReview small containers, curved surfaces, product contact and premium finishes."
+                                              ],
+                              "statusHrefs":  [
+                                                  "/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                                  "/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                                  "/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form"
+                                              ],
+                              "images":  [
+                                             {
+                                                 "alt":  "Custom labels applied to beverage bottles",
+                                                 "complete":  true,
+                                                 "naturalWidth":  390,
+                                                 "rect":  {
+                                                              "left":  17,
+                                                              "top":  -1388.91,
+                                                              "right":  373,
+                                                              "bottom":  -1121.91,
+                                                              "width":  356,
+                                                              "height":  267
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on food packaging",
+                                                 "complete":  true,
+                                                 "naturalWidth":  390,
+                                                 "rect":  {
+                                                              "left":  17,
+                                                              "top":  -940.91,
+                                                              "right":  373,
+                                                              "bottom":  -673.91,
+                                                              "width":  356,
+                                                              "height":  267
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on supplement bottles",
+                                                 "complete":  true,
+                                                 "naturalWidth":  390,
+                                                 "rect":  {
+                                                              "left":  17,
+                                                              "top":  -492.91,
+                                                              "right":  373,
+                                                              "bottom":  -225.91,
+                                                              "width":  356,
+                                                              "height":  267
+                                                          }
+                                             },
+                                             {
+                                                 "alt":  "Custom labels on cosmetic and skincare packaging",
+                                                 "complete":  true,
+                                                 "naturalWidth":  390,
+                                                 "rect":  {
+                                                              "left":  17,
+                                                              "top":  -44.91,
+                                                              "right":  373,
+                                                              "bottom":  222.09,
+                                                              "width":  356,
+                                                              "height":  267
+                                                          }
+                                             }
+                                         ],
+                              "checkboxCount":  5,
+                              "checkedCount":  0,
+                              "outOfViewportCount":  0,
+                              "runtimeErrorCount":  0,
+                              "consoleErrorCount":  0
+                          },
+    "contactChecks":  [
+                          {
+                              "expectedLabel":  "Artwork-ready label project",
+                              "expectedSubmit":  "Submit artwork-ready brief",
+                              "actual":  {
+                                             "url":  "http://127.0.0.1:3001/contact?preset=artwork-ready\u0026context=Artwork%20Ready%20Label%20Project\u0026sourcePage=%2F#project-form",
+                                             "loadedLabel":  "Artwork-ready label project",
+                                             "submitLabel":  "Submit artwork-ready brief",
+                                             "messageLength":  243,
+                                             "projectContext":  "Artwork Ready Label Project",
+                                             "sourcePage":  "/",
+                                             "runtimeErrorCount":  0,
+                                             "consoleErrorCount":  0
+                                         }
+                          },
+                          {
+                              "expectedLabel":  "Label material guidance",
+                              "expectedSubmit":  "Submit material review brief",
+                              "actual":  {
+                                             "url":  "http://127.0.0.1:3001/contact?preset=material-guidance\u0026context=Label%20Material%20Guidance\u0026sourcePage=%2F#project-form",
+                                             "loadedLabel":  "Label material guidance",
+                                             "submitLabel":  "Submit material review brief",
+                                             "messageLength":  255,
+                                             "projectContext":  "Label Material Guidance",
+                                             "sourcePage":  "/",
+                                             "runtimeErrorCount":  0,
+                                             "consoleErrorCount":  0
+                                         }
+                          },
+                          {
+                              "expectedLabel":  "Label construction comparison",
+                              "expectedSubmit":  "Submit comparison brief",
+                              "actual":  {
+                                             "url":  "http://127.0.0.1:3001/contact?preset=construction-comparison\u0026context=Label%20Construction%20Comparison\u0026sourcePage=%2F#project-form",
+                                             "loadedLabel":  "Label construction comparison",
+                                             "submitLabel":  "Submit comparison brief",
+                                             "messageLength":  255,
+                                             "projectContext":  "Label Construction Comparison",
+                                             "sourcePage":  "/",
+                                             "runtimeErrorCount":  0,
+                                             "consoleErrorCount":  0
+                                         }
+                          }
+                      ],
+    "spanish":  {
+                    "url":  "http://127.0.0.1:3001/es",
+                    "viewport":  {
+                                     "width":  1440,
+                                     "height":  900
+                                 },
+                    "documentWidth":  1425,
+                    "routerCount":  0,
+                    "hasChooser":  true,
+                    "hasApplications":  true,
+                    "runtimeErrorCount":  0,
+                    "consoleErrorCount":  0
+                }
+}

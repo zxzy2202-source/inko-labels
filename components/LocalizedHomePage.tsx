@@ -11,6 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 import FaqItem from "@/components/FaqItem";
+import HomeProjectRouter from "@/components/HomeProjectRouter";
 import { getTranslations, type Locale } from "@/lib/i18n";
 import { getLocalizedHomeCopy } from "@/lib/localized-home";
 
@@ -45,7 +46,6 @@ export default function LocalizedHomePage({ locale }: { locale: Locale }) {
   const t = getTranslations(locale);
   const sourcePath = locale === "en" ? "/" : `/${locale}`;
   const projectReviewHref = `${localizedPageHref(locale, "/contact")}?preset=custom-label-project&context=Custom%20Label%20Project&sourcePage=${encodeURIComponent(sourcePath)}#project-form`;
-  const supplyReviewHref = `/contact?preset=multi-brand-supply-review&context=Multi-Brand%20Machine-Ready%20Label%20Supply&sourcePage=%2F#project-form`;
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -100,8 +100,10 @@ export default function LocalizedHomePage({ locale }: { locale: Locale }) {
         </dl>
       </section>
 
-      {locale === "en" && <SupplyPathSection supplyReviewHref={supplyReviewHref} />}
-
+      {locale === "en" ? (
+        <HomeProjectRouter />
+      ) : (
+        <>
       <section className="bg-[#F4F6F8] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-3xl">
@@ -150,6 +152,8 @@ export default function LocalizedHomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+        </>
+      )}
 
       <section className="relative overflow-hidden bg-[#0F2744] py-20 text-white sm:py-24">
         <div className="absolute inset-y-0 end-0 w-1/3 bg-[linear-gradient(135deg,transparent_0%,rgba(232,160,32,0.08)_100%)]" aria-hidden="true" />
@@ -202,67 +206,6 @@ export default function LocalizedHomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
     </>
-  );
-}
-
-function SupplyPathSection({ supplyReviewHref }: { supplyReviewHref: string }) {
-  return (
-    <section className="bg-white py-20 sm:py-24" aria-labelledby="supply-path-title">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#B8730C]">Supply routes</p>
-          <h2 id="supply-path-title" className="mt-4 font-display text-4xl font-black leading-none text-[#0F2744] sm:text-5xl">Start with the way your team buys labels</h2>
-          <p className="mt-5 max-w-2xl leading-7 text-gray-600">A repeat production program needs different controls from a single packaging project. Choose the route that matches your approval chain, application method and next production decision.</p>
-        </div>
-
-        <div className="mt-12 grid border-y border-[#0F2744]/15 lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="py-9 lg:border-e lg:border-[#0F2744]/15 lg:pe-12">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-gray-200">
-              <Image src="/manus-storage/factory-production-line_3b0322fe.jpg" alt="Label production line supporting multi-brand roll label programs" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 54vw" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2744]/45 via-transparent to-transparent" />
-            </div>
-            <p className="mt-7 text-xs font-bold uppercase tracking-[0.14em] text-[#B8730C]">For OEM, ODM and contract manufacturing</p>
-            <h3 className="mt-3 max-w-xl font-display text-3xl font-black leading-tight text-[#0F2744]">Multi-brand, machine-ready label supply</h3>
-            <p className="mt-4 max-w-xl leading-7 text-gray-600">Organize customer approvals, SKU versions, roll specifications and packing identity around the production schedule. The first review defines the controls and evidence still required for your project.</p>
-            <ul className="mt-6 grid gap-3 text-sm text-[#0F2744] sm:grid-cols-2">
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8730C]" aria-hidden="true" />SKU and artwork version matrix</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8730C]" aria-hidden="true" />Applicator and roll requirements</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8730C]" aria-hidden="true" />Approval and change ownership</li>
-              <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#B8730C]" aria-hidden="true" />Trial-to-production handoff</li>
-            </ul>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Link href={supplyReviewHref} className="inline-flex min-h-12 items-center gap-2 rounded bg-[#0F2744] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#B8730C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2744]">
-                Set up a supply review<ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/solutions/oem-odm-label-supply" className="inline-flex items-center gap-2 font-bold text-[#B8730C] hover:text-[#0F2744]">See the supply program<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#0F2744]/15 lg:ps-12">
-            <SupplyRoute href="/products/custom-printed-roll-labels" image="/manus-storage/hero-labels-showcase_bfe5db00.jpg" alt="Custom printed roll label samples for packaged products" title="Custom printed roll labels" detail="Start here when the package, quantity and artwork are defined and you need the roll construction reviewed." />
-            <SupplyRoute href="/products/by-industry" image="/manus-storage/product-hero-beverage.jpg" alt="Printed labels on beverage bottles" title="Labels for bottles and packaging" detail="Use the application route for beverage, food, supplement, cosmetic and pet-product packaging." />
-            <SupplyRoute href="/products/performance" image="/manus-storage/product-industrial-labels_6294141b.jpg" alt="Performance-focused labels on industrial packaging" title="Performance review projects" detail="Define the medium, temperature, contact time and pass criteria before any durability claim or production quote." />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SupplyRoute({ href, image, alt, title, detail }: { href: string; image: string; alt: string; title: string; detail: string }) {
-  return (
-    <Link href={href} className="group grid gap-5 py-7 outline-none focus-visible:ring-2 focus-visible:ring-[#E8A020] focus-visible:ring-offset-4 sm:grid-cols-[160px_1fr] sm:items-center">
-      <span className="relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-200">
-        <Image src={image} alt={alt} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none" sizes="(max-width: 640px) 100vw, 160px" />
-      </span>
-      <span>
-        <span className="flex items-start justify-between gap-3">
-          <span className="block text-lg font-bold text-[#0F2744] group-hover:text-[#B8730C]">{title}</span>
-          <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#B8730C] transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
-        </span>
-        <span className="mt-2 block text-sm leading-6 text-gray-600">{detail}</span>
-      </span>
-    </Link>
   );
 }
 

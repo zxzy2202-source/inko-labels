@@ -130,6 +130,23 @@ const config: ProductPageConfig = {
   heroImage: "/manus-storage/product-cosmetic-labels_3696937e.jpg",
   heroImageAlt: "Printed labels on cosmetic and personal-care packaging",
   heroImageCaption: "Formula, package surface and contact route reviewed as one application system",
+  heroSlides: [
+    {
+      src: "/manus-storage/product-cosmetic-labels_3696937e.jpg",
+      alt: "Printed labels on cosmetic and personal-care packaging",
+      caption: "Skincare formulas · Package surface · Repeated handling",
+    },
+    {
+      src: "/manus-storage/product-essential-oil-labels_ba7458ab.jpg",
+      alt: "Printed botanical labels on small essential-oil bottles",
+      caption: "Essential-oil blends · Closure leakage · Label-edge contact",
+    },
+    {
+      src: "/manus-storage/product-industrial-labels_6294141b.jpg",
+      alt: "Durable printed labels on industrial oil and lubricant containers",
+      caption: "Lubricants · Container handling · Wipe and residue cycles",
+    },
+  ],
   heroBadgeIcon: Droplets,
   heroSecondaryLabel: "Review the Oil Test Matrix",
   heroSecondaryHref: "#oil-test-matrix",
@@ -141,14 +158,6 @@ const config: ProductPageConfig = {
     { label: "Contact route defined" },
     { label: "Package surface reviewed" },
     { label: "Pass criteria agreed" },
-  ],
-
-  detailImages: [
-    {
-      src: "/manus-storage/product-essential-oil-labels_ba7458ab.jpg",
-      alt: "Printed labels on small essential-oil bottles",
-      caption: "Small-bottle geometry · Oil-contact routes · Edge and finish review",
-    },
   ],
 
   painPointsTitle: "Four Common Oil-Contact Label Failures",

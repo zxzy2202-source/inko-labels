@@ -1,0 +1,1586 @@
+﻿{
+    "desktopInitial":  {
+                           "viewport":  {
+                                            "width":  1440,
+                                            "height":  900
+                                        },
+                           "documentWidth":  1425,
+                           "carouselCount":  1,
+                           "carouselRect":  {
+                                                "left":  736.5,
+                                                "top":  350.25,
+                                                "right":  1320.5,
+                                                "bottom":  830.25,
+                                                "width":  584,
+                                                "height":  480
+                                            },
+                           "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                           "h1Rect":  {
+                                          "left":  104.5,
+                                          "top":  234,
+                                          "right":  688.5,
+                                          "bottom":  414,
+                                          "width":  584,
+                                          "height":  180
+                                      },
+                           "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                           "controls":  [
+                                            {
+                                                "label":  "Show previous image",
+                                                "current":  null,
+                                                "rect":  {
+                                                             "left":  1176.5,
+                                                             "top":  770.25,
+                                                             "right":  1212.5,
+                                                             "bottom":  806.25,
+                                                             "width":  36,
+                                                             "height":  36
+                                                         }
+                                            },
+                                            {
+                                                "label":  "Pause image rotation",
+                                                "current":  null,
+                                                "rect":  {
+                                                             "left":  1218.5,
+                                                             "top":  770.25,
+                                                             "right":  1254.5,
+                                                             "bottom":  806.25,
+                                                             "width":  36,
+                                                             "height":  36
+                                                         }
+                                            },
+                                            {
+                                                "label":  "Show next image",
+                                                "current":  null,
+                                                "rect":  {
+                                                             "left":  1260.5,
+                                                             "top":  770.25,
+                                                             "right":  1296.5,
+                                                             "bottom":  806.25,
+                                                             "width":  36,
+                                                             "height":  36
+                                                         }
+                                            },
+                                            {
+                                                "label":  "Show image 1 of 3",
+                                                "current":  "true",
+                                                "rect":  {
+                                                             "left":  1232.5,
+                                                             "top":  374.25,
+                                                             "right":  1260.5,
+                                                             "bottom":  384.25,
+                                                             "width":  28,
+                                                             "height":  10
+                                                         }
+                                            },
+                                            {
+                                                "label":  "Show image 2 of 3",
+                                                "current":  null,
+                                                "rect":  {
+                                                             "left":  1268.5,
+                                                             "top":  374.25,
+                                                             "right":  1278.5,
+                                                             "bottom":  384.25,
+                                                             "width":  10,
+                                                             "height":  10
+                                                         }
+                                            },
+                                            {
+                                                "label":  "Show image 3 of 3",
+                                                "current":  null,
+                                                "rect":  {
+                                                             "left":  1286.5,
+                                                             "top":  374.25,
+                                                             "right":  1296.5,
+                                                             "bottom":  384.25,
+                                                             "width":  10,
+                                                             "height":  10
+                                                         }
+                                            }
+                                        ],
+                           "current":  "Show image 1 of 3",
+                           "caption":  "Skincare formulas · Package surface · Repeated handling",
+                           "images":  [
+                                          {
+                                              "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                              "complete":  true,
+                                              "naturalWidth":  720,
+                                              "naturalHeight":  480
+                                          },
+                                          {
+                                              "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                              "complete":  true,
+                                              "naturalWidth":  720,
+                                              "naturalHeight":  480
+                                          },
+                                          {
+                                              "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                              "complete":  true,
+                                              "naturalWidth":  720,
+                                              "naturalHeight":  480
+                                          }
+                                      ],
+                           "productDetailCount":  0,
+                           "trustRect":  {
+                                             "left":  0,
+                                             "top":  830.25,
+                                             "right":  1425,
+                                             "bottom":  878.25,
+                                             "width":  1425,
+                                             "height":  48
+                                         },
+                           "floatingRect":  {
+                                                "left":  1345,
+                                                "top":  624,
+                                                "right":  1401,
+                                                "bottom":  740,
+                                                "width":  56,
+                                                "height":  116
+                                            },
+                           "floatTrustOverlap":  false,
+                           "runtimeErrorCount":  0,
+                           "consoleErrorCount":  0
+                       },
+    "desktopAfterClick":  {
+                              "viewport":  {
+                                               "width":  1440,
+                                               "height":  900
+                                           },
+                              "documentWidth":  1425,
+                              "carouselCount":  1,
+                              "carouselRect":  {
+                                                   "left":  736.5,
+                                                   "top":  350.25,
+                                                   "right":  1320.5,
+                                                   "bottom":  830.25,
+                                                   "width":  584,
+                                                   "height":  480
+                                               },
+                              "activeSlideAlt":  "Printed botanical labels on small essential-oil bottles",
+                              "h1Rect":  {
+                                             "left":  104.5,
+                                             "top":  234,
+                                             "right":  688.5,
+                                             "bottom":  414,
+                                             "width":  584,
+                                             "height":  180
+                                         },
+                              "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                              "controls":  [
+                                               {
+                                                   "label":  "Show previous image",
+                                                   "current":  null,
+                                                   "rect":  {
+                                                                "left":  1176.5,
+                                                                "top":  770.25,
+                                                                "right":  1212.5,
+                                                                "bottom":  806.25,
+                                                                "width":  36,
+                                                                "height":  36
+                                                            }
+                                               },
+                                               {
+                                                   "label":  "Resume image rotation",
+                                                   "current":  null,
+                                                   "rect":  {
+                                                                "left":  1218.5,
+                                                                "top":  770.25,
+                                                                "right":  1254.5,
+                                                                "bottom":  806.25,
+                                                                "width":  36,
+                                                                "height":  36
+                                                            }
+                                               },
+                                               {
+                                                   "label":  "Show next image",
+                                                   "current":  null,
+                                                   "rect":  {
+                                                                "left":  1260.5,
+                                                                "top":  770.25,
+                                                                "right":  1296.5,
+                                                                "bottom":  806.25,
+                                                                "width":  36,
+                                                                "height":  36
+                                                            }
+                                               },
+                                               {
+                                                   "label":  "Show image 1 of 3",
+                                                   "current":  null,
+                                                   "rect":  {
+                                                                "left":  1232.5,
+                                                                "top":  374.25,
+                                                                "right":  1242.5,
+                                                                "bottom":  384.25,
+                                                                "width":  10,
+                                                                "height":  10
+                                                            }
+                                               },
+                                               {
+                                                   "label":  "Show image 2 of 3",
+                                                   "current":  "true",
+                                                   "rect":  {
+                                                                "left":  1250.5,
+                                                                "top":  374.25,
+                                                                "right":  1278.5,
+                                                                "bottom":  384.25,
+                                                                "width":  28,
+                                                                "height":  10
+                                                            }
+                                               },
+                                               {
+                                                   "label":  "Show image 3 of 3",
+                                                   "current":  null,
+                                                   "rect":  {
+                                                                "left":  1286.5,
+                                                                "top":  374.25,
+                                                                "right":  1296.5,
+                                                                "bottom":  384.25,
+                                                                "width":  10,
+                                                                "height":  10
+                                                            }
+                                               }
+                                           ],
+                              "current":  "Show image 2 of 3",
+                              "caption":  "Essential-oil blends · Closure leakage · Label-edge contact",
+                              "images":  [
+                                             {
+                                                 "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                                 "complete":  true,
+                                                 "naturalWidth":  720,
+                                                 "naturalHeight":  480
+                                             },
+                                             {
+                                                 "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                                 "complete":  true,
+                                                 "naturalWidth":  720,
+                                                 "naturalHeight":  480
+                                             },
+                                             {
+                                                 "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                                 "complete":  true,
+                                                 "naturalWidth":  720,
+                                                 "naturalHeight":  480
+                                             }
+                                         ],
+                              "productDetailCount":  0,
+                              "trustRect":  {
+                                                "left":  0,
+                                                "top":  830.25,
+                                                "right":  1425,
+                                                "bottom":  878.25,
+                                                "width":  1425,
+                                                "height":  48
+                                            },
+                              "floatingRect":  {
+                                                   "left":  1345,
+                                                   "top":  624,
+                                                   "right":  1401,
+                                                   "bottom":  740,
+                                                   "width":  56,
+                                                   "height":  116
+                                               },
+                              "floatTrustOverlap":  false,
+                              "runtimeErrorCount":  0,
+                              "consoleErrorCount":  0
+                          },
+    "autoBefore":  {
+                       "viewport":  {
+                                        "width":  1440,
+                                        "height":  900
+                                    },
+                       "documentWidth":  1425,
+                       "carouselCount":  1,
+                       "carouselRect":  {
+                                            "left":  736.5,
+                                            "top":  350.25,
+                                            "right":  1320.5,
+                                            "bottom":  830.25,
+                                            "width":  584,
+                                            "height":  480
+                                        },
+                       "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                       "h1Rect":  {
+                                      "left":  104.5,
+                                      "top":  234,
+                                      "right":  688.5,
+                                      "bottom":  414,
+                                      "width":  584,
+                                      "height":  180
+                                  },
+                       "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                       "controls":  [
+                                        {
+                                            "label":  "Show previous image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1176.5,
+                                                         "top":  770.25,
+                                                         "right":  1212.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Pause image rotation",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1218.5,
+                                                         "top":  770.25,
+                                                         "right":  1254.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show next image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1260.5,
+                                                         "top":  770.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 1 of 3",
+                                            "current":  "true",
+                                            "rect":  {
+                                                         "left":  1232.5,
+                                                         "top":  374.25,
+                                                         "right":  1260.5,
+                                                         "bottom":  384.25,
+                                                         "width":  28,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 2 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1268.5,
+                                                         "top":  374.25,
+                                                         "right":  1278.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 3 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1286.5,
+                                                         "top":  374.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        }
+                                    ],
+                       "current":  "Show image 1 of 3",
+                       "caption":  "Skincare formulas · Package surface · Repeated handling",
+                       "images":  [
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      }
+                                  ],
+                       "productDetailCount":  0,
+                       "trustRect":  {
+                                         "left":  0,
+                                         "top":  830.25,
+                                         "right":  1425,
+                                         "bottom":  878.25,
+                                         "width":  1425,
+                                         "height":  48
+                                     },
+                       "floatingRect":  {
+                                            "left":  1345,
+                                            "top":  624,
+                                            "right":  1401,
+                                            "bottom":  740,
+                                            "width":  56,
+                                            "height":  116
+                                        },
+                       "floatTrustOverlap":  false,
+                       "runtimeErrorCount":  0,
+                       "consoleErrorCount":  0
+                   },
+    "autoAfter":  {
+                      "viewport":  {
+                                       "width":  1440,
+                                       "height":  900
+                                   },
+                      "documentWidth":  1425,
+                      "carouselCount":  1,
+                      "carouselRect":  {
+                                           "left":  736.5,
+                                           "top":  350.25,
+                                           "right":  1320.5,
+                                           "bottom":  830.25,
+                                           "width":  584,
+                                           "height":  480
+                                       },
+                      "activeSlideAlt":  "Printed botanical labels on small essential-oil bottles",
+                      "h1Rect":  {
+                                     "left":  104.5,
+                                     "top":  234,
+                                     "right":  688.5,
+                                     "bottom":  414,
+                                     "width":  584,
+                                     "height":  180
+                                 },
+                      "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                      "controls":  [
+                                       {
+                                           "label":  "Show previous image",
+                                           "current":  null,
+                                           "rect":  {
+                                                        "left":  1176.5,
+                                                        "top":  770.25,
+                                                        "right":  1212.5,
+                                                        "bottom":  806.25,
+                                                        "width":  36,
+                                                        "height":  36
+                                                    }
+                                       },
+                                       {
+                                           "label":  "Pause image rotation",
+                                           "current":  null,
+                                           "rect":  {
+                                                        "left":  1218.5,
+                                                        "top":  770.25,
+                                                        "right":  1254.5,
+                                                        "bottom":  806.25,
+                                                        "width":  36,
+                                                        "height":  36
+                                                    }
+                                       },
+                                       {
+                                           "label":  "Show next image",
+                                           "current":  null,
+                                           "rect":  {
+                                                        "left":  1260.5,
+                                                        "top":  770.25,
+                                                        "right":  1296.5,
+                                                        "bottom":  806.25,
+                                                        "width":  36,
+                                                        "height":  36
+                                                    }
+                                       },
+                                       {
+                                           "label":  "Show image 1 of 3",
+                                           "current":  null,
+                                           "rect":  {
+                                                        "left":  1232.5,
+                                                        "top":  374.25,
+                                                        "right":  1242.5,
+                                                        "bottom":  384.25,
+                                                        "width":  10,
+                                                        "height":  10
+                                                    }
+                                       },
+                                       {
+                                           "label":  "Show image 2 of 3",
+                                           "current":  "true",
+                                           "rect":  {
+                                                        "left":  1250.5,
+                                                        "top":  374.25,
+                                                        "right":  1278.5,
+                                                        "bottom":  384.25,
+                                                        "width":  28,
+                                                        "height":  10
+                                                    }
+                                       },
+                                       {
+                                           "label":  "Show image 3 of 3",
+                                           "current":  null,
+                                           "rect":  {
+                                                        "left":  1286.5,
+                                                        "top":  374.25,
+                                                        "right":  1296.5,
+                                                        "bottom":  384.25,
+                                                        "width":  10,
+                                                        "height":  10
+                                                    }
+                                       }
+                                   ],
+                      "current":  "Show image 2 of 3",
+                      "caption":  "Essential-oil blends · Closure leakage · Label-edge contact",
+                      "images":  [
+                                     {
+                                         "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                         "complete":  true,
+                                         "naturalWidth":  720,
+                                         "naturalHeight":  480
+                                     },
+                                     {
+                                         "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                         "complete":  true,
+                                         "naturalWidth":  720,
+                                         "naturalHeight":  480
+                                     },
+                                     {
+                                         "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                         "complete":  true,
+                                         "naturalWidth":  720,
+                                         "naturalHeight":  480
+                                     }
+                                 ],
+                      "productDetailCount":  0,
+                      "trustRect":  {
+                                        "left":  0,
+                                        "top":  830.25,
+                                        "right":  1425,
+                                        "bottom":  878.25,
+                                        "width":  1425,
+                                        "height":  48
+                                    },
+                      "floatingRect":  {
+                                           "left":  1345,
+                                           "top":  624,
+                                           "right":  1401,
+                                           "bottom":  740,
+                                           "width":  56,
+                                           "height":  116
+                                       },
+                      "floatTrustOverlap":  false,
+                      "runtimeErrorCount":  0,
+                      "consoleErrorCount":  0
+                  },
+    "hoverBefore":  {
+                        "viewport":  {
+                                         "width":  1440,
+                                         "height":  900
+                                     },
+                        "documentWidth":  1425,
+                        "carouselCount":  1,
+                        "carouselRect":  {
+                                             "left":  736.5,
+                                             "top":  350.25,
+                                             "right":  1320.5,
+                                             "bottom":  830.25,
+                                             "width":  584,
+                                             "height":  480
+                                         },
+                        "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                        "h1Rect":  {
+                                       "left":  104.5,
+                                       "top":  234,
+                                       "right":  688.5,
+                                       "bottom":  414,
+                                       "width":  584,
+                                       "height":  180
+                                   },
+                        "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                        "controls":  [
+                                         {
+                                             "label":  "Show previous image",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1176.5,
+                                                          "top":  770.25,
+                                                          "right":  1212.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Pause image rotation",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1218.5,
+                                                          "top":  770.25,
+                                                          "right":  1254.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show next image",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1260.5,
+                                                          "top":  770.25,
+                                                          "right":  1296.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 1 of 3",
+                                             "current":  "true",
+                                             "rect":  {
+                                                          "left":  1232.5,
+                                                          "top":  374.25,
+                                                          "right":  1260.5,
+                                                          "bottom":  384.25,
+                                                          "width":  28,
+                                                          "height":  10
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 2 of 3",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1268.5,
+                                                          "top":  374.25,
+                                                          "right":  1278.5,
+                                                          "bottom":  384.25,
+                                                          "width":  10,
+                                                          "height":  10
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 3 of 3",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1286.5,
+                                                          "top":  374.25,
+                                                          "right":  1296.5,
+                                                          "bottom":  384.25,
+                                                          "width":  10,
+                                                          "height":  10
+                                                      }
+                                         }
+                                     ],
+                        "current":  "Show image 1 of 3",
+                        "caption":  "Skincare formulas · Package surface · Repeated handling",
+                        "images":  [
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       },
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       },
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       }
+                                   ],
+                        "productDetailCount":  0,
+                        "trustRect":  {
+                                          "left":  0,
+                                          "top":  830.25,
+                                          "right":  1425,
+                                          "bottom":  878.25,
+                                          "width":  1425,
+                                          "height":  48
+                                      },
+                        "floatingRect":  {
+                                             "left":  1345,
+                                             "top":  624,
+                                             "right":  1401,
+                                             "bottom":  740,
+                                             "width":  56,
+                                             "height":  116
+                                         },
+                        "floatTrustOverlap":  false,
+                        "runtimeErrorCount":  0,
+                        "consoleErrorCount":  0
+                    },
+    "hoverAfter":  {
+                       "viewport":  {
+                                        "width":  1440,
+                                        "height":  900
+                                    },
+                       "documentWidth":  1425,
+                       "carouselCount":  1,
+                       "carouselRect":  {
+                                            "left":  736.5,
+                                            "top":  350.25,
+                                            "right":  1320.5,
+                                            "bottom":  830.25,
+                                            "width":  584,
+                                            "height":  480
+                                        },
+                       "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                       "h1Rect":  {
+                                      "left":  104.5,
+                                      "top":  234,
+                                      "right":  688.5,
+                                      "bottom":  414,
+                                      "width":  584,
+                                      "height":  180
+                                  },
+                       "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                       "controls":  [
+                                        {
+                                            "label":  "Show previous image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1176.5,
+                                                         "top":  770.25,
+                                                         "right":  1212.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Pause image rotation",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1218.5,
+                                                         "top":  770.25,
+                                                         "right":  1254.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show next image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1260.5,
+                                                         "top":  770.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 1 of 3",
+                                            "current":  "true",
+                                            "rect":  {
+                                                         "left":  1232.5,
+                                                         "top":  374.25,
+                                                         "right":  1260.5,
+                                                         "bottom":  384.25,
+                                                         "width":  28,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 2 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1268.5,
+                                                         "top":  374.25,
+                                                         "right":  1278.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 3 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1286.5,
+                                                         "top":  374.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        }
+                                    ],
+                       "current":  "Show image 1 of 3",
+                       "caption":  "Skincare formulas · Package surface · Repeated handling",
+                       "images":  [
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      }
+                                  ],
+                       "productDetailCount":  0,
+                       "trustRect":  {
+                                         "left":  0,
+                                         "top":  830.25,
+                                         "right":  1425,
+                                         "bottom":  878.25,
+                                         "width":  1425,
+                                         "height":  48
+                                     },
+                       "floatingRect":  {
+                                            "left":  1345,
+                                            "top":  624,
+                                            "right":  1401,
+                                            "bottom":  740,
+                                            "width":  56,
+                                            "height":  116
+                                        },
+                       "floatTrustOverlap":  false,
+                       "runtimeErrorCount":  0,
+                       "consoleErrorCount":  0
+                   },
+    "focusBefore":  {
+                        "viewport":  {
+                                         "width":  1440,
+                                         "height":  900
+                                     },
+                        "documentWidth":  1425,
+                        "carouselCount":  1,
+                        "carouselRect":  {
+                                             "left":  736.5,
+                                             "top":  350.25,
+                                             "right":  1320.5,
+                                             "bottom":  830.25,
+                                             "width":  584,
+                                             "height":  480
+                                         },
+                        "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                        "h1Rect":  {
+                                       "left":  104.5,
+                                       "top":  234,
+                                       "right":  688.5,
+                                       "bottom":  414,
+                                       "width":  584,
+                                       "height":  180
+                                   },
+                        "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                        "controls":  [
+                                         {
+                                             "label":  "Show previous image",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1176.5,
+                                                          "top":  770.25,
+                                                          "right":  1212.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Pause image rotation",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1218.5,
+                                                          "top":  770.25,
+                                                          "right":  1254.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show next image",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1260.5,
+                                                          "top":  770.25,
+                                                          "right":  1296.5,
+                                                          "bottom":  806.25,
+                                                          "width":  36,
+                                                          "height":  36
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 1 of 3",
+                                             "current":  "true",
+                                             "rect":  {
+                                                          "left":  1232.5,
+                                                          "top":  374.25,
+                                                          "right":  1260.5,
+                                                          "bottom":  384.25,
+                                                          "width":  28,
+                                                          "height":  10
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 2 of 3",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1268.5,
+                                                          "top":  374.25,
+                                                          "right":  1278.5,
+                                                          "bottom":  384.25,
+                                                          "width":  10,
+                                                          "height":  10
+                                                      }
+                                         },
+                                         {
+                                             "label":  "Show image 3 of 3",
+                                             "current":  null,
+                                             "rect":  {
+                                                          "left":  1286.5,
+                                                          "top":  374.25,
+                                                          "right":  1296.5,
+                                                          "bottom":  384.25,
+                                                          "width":  10,
+                                                          "height":  10
+                                                      }
+                                         }
+                                     ],
+                        "current":  "Show image 1 of 3",
+                        "caption":  "Skincare formulas · Package surface · Repeated handling",
+                        "images":  [
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       },
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       },
+                                       {
+                                           "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                           "complete":  true,
+                                           "naturalWidth":  720,
+                                           "naturalHeight":  480
+                                       }
+                                   ],
+                        "productDetailCount":  0,
+                        "trustRect":  {
+                                          "left":  0,
+                                          "top":  830.25,
+                                          "right":  1425,
+                                          "bottom":  878.25,
+                                          "width":  1425,
+                                          "height":  48
+                                      },
+                        "floatingRect":  {
+                                             "left":  1345,
+                                             "top":  624,
+                                             "right":  1401,
+                                             "bottom":  740,
+                                             "width":  56,
+                                             "height":  116
+                                         },
+                        "floatTrustOverlap":  false,
+                        "runtimeErrorCount":  0,
+                        "consoleErrorCount":  0
+                    },
+    "focusAfter":  {
+                       "viewport":  {
+                                        "width":  1440,
+                                        "height":  900
+                                    },
+                       "documentWidth":  1425,
+                       "carouselCount":  1,
+                       "carouselRect":  {
+                                            "left":  736.5,
+                                            "top":  350.25,
+                                            "right":  1320.5,
+                                            "bottom":  830.25,
+                                            "width":  584,
+                                            "height":  480
+                                        },
+                       "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                       "h1Rect":  {
+                                      "left":  104.5,
+                                      "top":  234,
+                                      "right":  688.5,
+                                      "bottom":  414,
+                                      "width":  584,
+                                      "height":  180
+                                  },
+                       "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                       "controls":  [
+                                        {
+                                            "label":  "Show previous image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1176.5,
+                                                         "top":  770.25,
+                                                         "right":  1212.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Pause image rotation",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1218.5,
+                                                         "top":  770.25,
+                                                         "right":  1254.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show next image",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1260.5,
+                                                         "top":  770.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  806.25,
+                                                         "width":  36,
+                                                         "height":  36
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 1 of 3",
+                                            "current":  "true",
+                                            "rect":  {
+                                                         "left":  1232.5,
+                                                         "top":  374.25,
+                                                         "right":  1260.5,
+                                                         "bottom":  384.25,
+                                                         "width":  28,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 2 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1268.5,
+                                                         "top":  374.25,
+                                                         "right":  1278.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        },
+                                        {
+                                            "label":  "Show image 3 of 3",
+                                            "current":  null,
+                                            "rect":  {
+                                                         "left":  1286.5,
+                                                         "top":  374.25,
+                                                         "right":  1296.5,
+                                                         "bottom":  384.25,
+                                                         "width":  10,
+                                                         "height":  10
+                                                     }
+                                        }
+                                    ],
+                       "current":  "Show image 1 of 3",
+                       "caption":  "Skincare formulas · Package surface · Repeated handling",
+                       "images":  [
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      },
+                                      {
+                                          "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                          "complete":  true,
+                                          "naturalWidth":  720,
+                                          "naturalHeight":  480
+                                      }
+                                  ],
+                       "productDetailCount":  0,
+                       "trustRect":  {
+                                         "left":  0,
+                                         "top":  830.25,
+                                         "right":  1425,
+                                         "bottom":  878.25,
+                                         "width":  1425,
+                                         "height":  48
+                                     },
+                       "floatingRect":  {
+                                            "left":  1345,
+                                            "top":  624,
+                                            "right":  1401,
+                                            "bottom":  740,
+                                            "width":  56,
+                                            "height":  116
+                                        },
+                       "floatTrustOverlap":  false,
+                       "runtimeErrorCount":  0,
+                       "consoleErrorCount":  0
+                   },
+    "reducedMotionBefore":  {
+                                "viewport":  {
+                                                 "width":  1440,
+                                                 "height":  900
+                                             },
+                                "documentWidth":  1425,
+                                "carouselCount":  1,
+                                "carouselRect":  {
+                                                     "left":  736.5,
+                                                     "top":  350.25,
+                                                     "right":  1320.5,
+                                                     "bottom":  830.25,
+                                                     "width":  584,
+                                                     "height":  480
+                                                 },
+                                "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                                "h1Rect":  {
+                                               "left":  104.5,
+                                               "top":  234,
+                                               "right":  688.5,
+                                               "bottom":  414,
+                                               "width":  584,
+                                               "height":  180
+                                           },
+                                "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                                "controls":  [
+                                                 {
+                                                     "label":  "Show previous image",
+                                                     "current":  null,
+                                                     "rect":  {
+                                                                  "left":  1176.5,
+                                                                  "top":  770.25,
+                                                                  "right":  1212.5,
+                                                                  "bottom":  806.25,
+                                                                  "width":  36,
+                                                                  "height":  36
+                                                              }
+                                                 },
+                                                 {
+                                                     "label":  "Pause image rotation",
+                                                     "current":  null,
+                                                     "rect":  {
+                                                                  "left":  1218.5,
+                                                                  "top":  770.25,
+                                                                  "right":  1254.5,
+                                                                  "bottom":  806.25,
+                                                                  "width":  36,
+                                                                  "height":  36
+                                                              }
+                                                 },
+                                                 {
+                                                     "label":  "Show next image",
+                                                     "current":  null,
+                                                     "rect":  {
+                                                                  "left":  1260.5,
+                                                                  "top":  770.25,
+                                                                  "right":  1296.5,
+                                                                  "bottom":  806.25,
+                                                                  "width":  36,
+                                                                  "height":  36
+                                                              }
+                                                 },
+                                                 {
+                                                     "label":  "Show image 1 of 3",
+                                                     "current":  "true",
+                                                     "rect":  {
+                                                                  "left":  1232.5,
+                                                                  "top":  374.25,
+                                                                  "right":  1260.5,
+                                                                  "bottom":  384.25,
+                                                                  "width":  28,
+                                                                  "height":  10
+                                                              }
+                                                 },
+                                                 {
+                                                     "label":  "Show image 2 of 3",
+                                                     "current":  null,
+                                                     "rect":  {
+                                                                  "left":  1268.5,
+                                                                  "top":  374.25,
+                                                                  "right":  1278.5,
+                                                                  "bottom":  384.25,
+                                                                  "width":  10,
+                                                                  "height":  10
+                                                              }
+                                                 },
+                                                 {
+                                                     "label":  "Show image 3 of 3",
+                                                     "current":  null,
+                                                     "rect":  {
+                                                                  "left":  1286.5,
+                                                                  "top":  374.25,
+                                                                  "right":  1296.5,
+                                                                  "bottom":  384.25,
+                                                                  "width":  10,
+                                                                  "height":  10
+                                                              }
+                                                 }
+                                             ],
+                                "current":  "Show image 1 of 3",
+                                "caption":  "Skincare formulas · Package surface · Repeated handling",
+                                "images":  [
+                                               {
+                                                   "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                                   "complete":  true,
+                                                   "naturalWidth":  720,
+                                                   "naturalHeight":  480
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                                   "complete":  true,
+                                                   "naturalWidth":  720,
+                                                   "naturalHeight":  480
+                                               },
+                                               {
+                                                   "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                                   "complete":  true,
+                                                   "naturalWidth":  720,
+                                                   "naturalHeight":  480
+                                               }
+                                           ],
+                                "productDetailCount":  0,
+                                "trustRect":  {
+                                                  "left":  0,
+                                                  "top":  830.25,
+                                                  "right":  1425,
+                                                  "bottom":  878.25,
+                                                  "width":  1425,
+                                                  "height":  48
+                                              },
+                                "floatingRect":  {
+                                                     "left":  1345,
+                                                     "top":  624,
+                                                     "right":  1401,
+                                                     "bottom":  740,
+                                                     "width":  56,
+                                                     "height":  116
+                                                 },
+                                "floatTrustOverlap":  false,
+                                "runtimeErrorCount":  0,
+                                "consoleErrorCount":  0
+                            },
+    "reducedMotionAfter":  {
+                               "viewport":  {
+                                                "width":  1440,
+                                                "height":  900
+                                            },
+                               "documentWidth":  1425,
+                               "carouselCount":  1,
+                               "carouselRect":  {
+                                                    "left":  736.5,
+                                                    "top":  350.25,
+                                                    "right":  1320.5,
+                                                    "bottom":  830.25,
+                                                    "width":  584,
+                                                    "height":  480
+                                                },
+                               "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                               "h1Rect":  {
+                                              "left":  104.5,
+                                              "top":  234,
+                                              "right":  688.5,
+                                              "bottom":  414,
+                                              "width":  584,
+                                              "height":  180
+                                          },
+                               "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                               "controls":  [
+                                                {
+                                                    "label":  "Show previous image",
+                                                    "current":  null,
+                                                    "rect":  {
+                                                                 "left":  1176.5,
+                                                                 "top":  770.25,
+                                                                 "right":  1212.5,
+                                                                 "bottom":  806.25,
+                                                                 "width":  36,
+                                                                 "height":  36
+                                                             }
+                                                },
+                                                {
+                                                    "label":  "Pause image rotation",
+                                                    "current":  null,
+                                                    "rect":  {
+                                                                 "left":  1218.5,
+                                                                 "top":  770.25,
+                                                                 "right":  1254.5,
+                                                                 "bottom":  806.25,
+                                                                 "width":  36,
+                                                                 "height":  36
+                                                             }
+                                                },
+                                                {
+                                                    "label":  "Show next image",
+                                                    "current":  null,
+                                                    "rect":  {
+                                                                 "left":  1260.5,
+                                                                 "top":  770.25,
+                                                                 "right":  1296.5,
+                                                                 "bottom":  806.25,
+                                                                 "width":  36,
+                                                                 "height":  36
+                                                             }
+                                                },
+                                                {
+                                                    "label":  "Show image 1 of 3",
+                                                    "current":  "true",
+                                                    "rect":  {
+                                                                 "left":  1232.5,
+                                                                 "top":  374.25,
+                                                                 "right":  1260.5,
+                                                                 "bottom":  384.25,
+                                                                 "width":  28,
+                                                                 "height":  10
+                                                             }
+                                                },
+                                                {
+                                                    "label":  "Show image 2 of 3",
+                                                    "current":  null,
+                                                    "rect":  {
+                                                                 "left":  1268.5,
+                                                                 "top":  374.25,
+                                                                 "right":  1278.5,
+                                                                 "bottom":  384.25,
+                                                                 "width":  10,
+                                                                 "height":  10
+                                                             }
+                                                },
+                                                {
+                                                    "label":  "Show image 3 of 3",
+                                                    "current":  null,
+                                                    "rect":  {
+                                                                 "left":  1286.5,
+                                                                 "top":  374.25,
+                                                                 "right":  1296.5,
+                                                                 "bottom":  384.25,
+                                                                 "width":  10,
+                                                                 "height":  10
+                                                             }
+                                                }
+                                            ],
+                               "current":  "Show image 1 of 3",
+                               "caption":  "Skincare formulas · Package surface · Repeated handling",
+                               "images":  [
+                                              {
+                                                  "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                                  "complete":  true,
+                                                  "naturalWidth":  720,
+                                                  "naturalHeight":  480
+                                              },
+                                              {
+                                                  "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                                  "complete":  true,
+                                                  "naturalWidth":  720,
+                                                  "naturalHeight":  480
+                                              },
+                                              {
+                                                  "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                                  "complete":  true,
+                                                  "naturalWidth":  720,
+                                                  "naturalHeight":  480
+                                              }
+                                          ],
+                               "productDetailCount":  0,
+                               "trustRect":  {
+                                                 "left":  0,
+                                                 "top":  830.25,
+                                                 "right":  1425,
+                                                 "bottom":  878.25,
+                                                 "width":  1425,
+                                                 "height":  48
+                                             },
+                               "floatingRect":  {
+                                                    "left":  1345,
+                                                    "top":  624,
+                                                    "right":  1401,
+                                                    "bottom":  740,
+                                                    "width":  56,
+                                                    "height":  116
+                                                },
+                               "floatTrustOverlap":  false,
+                               "runtimeErrorCount":  0,
+                               "consoleErrorCount":  0
+                           },
+    "mobile":  {
+                   "viewport":  {
+                                    "width":  390,
+                                    "height":  844
+                                },
+                   "documentWidth":  390,
+                   "carouselCount":  1,
+                   "carouselRect":  {
+                                        "left":  16,
+                                        "top":  1182,
+                                        "right":  374,
+                                        "bottom":  1602,
+                                        "width":  358,
+                                        "height":  420
+                                    },
+                   "activeSlideAlt":  "Printed labels on cosmetic and personal-care packaging",
+                   "h1Rect":  {
+                                  "left":  16,
+                                  "top":  262,
+                                  "right":  374,
+                                  "bottom":  502,
+                                  "width":  358,
+                                  "height":  240
+                              },
+                   "h1Text":  "Oil-Resistant Labels for Defined Product Contact",
+                   "controls":  [
+                                    {
+                                        "label":  "Show previous image",
+                                        "current":  null,
+                                        "rect":  {
+                                                     "left":  230,
+                                                     "top":  1542,
+                                                     "right":  266,
+                                                     "bottom":  1578,
+                                                     "width":  36,
+                                                     "height":  36
+                                                 }
+                                    },
+                                    {
+                                        "label":  "Pause image rotation",
+                                        "current":  null,
+                                        "rect":  {
+                                                     "left":  272,
+                                                     "top":  1542,
+                                                     "right":  308,
+                                                     "bottom":  1578,
+                                                     "width":  36,
+                                                     "height":  36
+                                                 }
+                                    },
+                                    {
+                                        "label":  "Show next image",
+                                        "current":  null,
+                                        "rect":  {
+                                                     "left":  314,
+                                                     "top":  1542,
+                                                     "right":  350,
+                                                     "bottom":  1578,
+                                                     "width":  36,
+                                                     "height":  36
+                                                 }
+                                    },
+                                    {
+                                        "label":  "Show image 1 of 3",
+                                        "current":  "true",
+                                        "rect":  {
+                                                     "left":  286,
+                                                     "top":  1206,
+                                                     "right":  314,
+                                                     "bottom":  1216,
+                                                     "width":  28,
+                                                     "height":  10
+                                                 }
+                                    },
+                                    {
+                                        "label":  "Show image 2 of 3",
+                                        "current":  null,
+                                        "rect":  {
+                                                     "left":  322,
+                                                     "top":  1206,
+                                                     "right":  332,
+                                                     "bottom":  1216,
+                                                     "width":  10,
+                                                     "height":  10
+                                                 }
+                                    },
+                                    {
+                                        "label":  "Show image 3 of 3",
+                                        "current":  null,
+                                        "rect":  {
+                                                     "left":  340,
+                                                     "top":  1206,
+                                                     "right":  350,
+                                                     "bottom":  1216,
+                                                     "width":  10,
+                                                     "height":  10
+                                                 }
+                                    }
+                                ],
+                   "current":  "Show image 1 of 3",
+                   "caption":  "Skincare formulas · Package surface · Repeated handling",
+                   "images":  [
+                                  {
+                                      "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-cosmetic-labels_3696937e.jpg\u0026w=750\u0026q=75",
+                                      "complete":  true,
+                                      "naturalWidth":  390,
+                                      "naturalHeight":  260
+                                  },
+                                  {
+                                      "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-essential-oil-labels_ba7458ab.jpg\u0026w=750\u0026q=75",
+                                      "complete":  true,
+                                      "naturalWidth":  390,
+                                      "naturalHeight":  260
+                                  },
+                                  {
+                                      "src":  "http://127.0.0.1:3001/_next/image?url=%2Fmanus-storage%2Fproduct-industrial-labels_6294141b.jpg\u0026w=750\u0026q=75",
+                                      "complete":  true,
+                                      "naturalWidth":  390,
+                                      "naturalHeight":  260
+                                  }
+                              ],
+                   "productDetailCount":  0,
+                   "trustRect":  {
+                                     "left":  0,
+                                     "top":  1602,
+                                     "right":  390,
+                                     "bottom":  1714,
+                                     "width":  390,
+                                     "height":  112
+                                 },
+                   "floatingRect":  {
+                                        "left":  0,
+                                        "top":  0,
+                                        "right":  0,
+                                        "bottom":  0,
+                                        "width":  0,
+                                        "height":  0
+                                    },
+                   "floatTrustOverlap":  false,
+                   "runtimeErrorCount":  0,
+                   "consoleErrorCount":  0
+               },
+    "fallback":  {
+                     "viewport":  {
+                                      "width":  1440,
+                                      "height":  900
+                                  },
+                     "documentWidth":  1425,
+                     "carouselCount":  0,
+                     "carouselControlCount":  0,
+                     "heroImageCount":  1,
+                     "heroImageLoaded":  [
+                                             {
+                                                 "complete":  true,
+                                                 "naturalWidth":  720
+                                             }
+                                         ],
+                     "runtimeErrorCount":  0,
+                     "consoleErrorCount":  0
+                 },
+    "runtimeErrorCounts":  {
+                               "target":  0,
+                               "fallback":  0
+                           }
+}

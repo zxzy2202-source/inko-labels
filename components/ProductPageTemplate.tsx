@@ -35,6 +35,7 @@ import {
   Users,
 } from "lucide-react";
 import FaqItem from "@/components/FaqItem";
+import ProductHeroCarousel, { type ProductHeroSlide } from "@/components/ProductHeroCarousel";
 import RelatedProductsSection from "@/components/RelatedProductsSection";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -129,6 +130,8 @@ export interface ProductPageConfig {
   heroImage: string;
   heroImageAlt: string;
   heroImageCaption: string;
+  /** Optional rotating application images. Static hero fields remain the fallback. */
+  heroSlides?: readonly ProductHeroSlide[];
   /** Lucide icon component for the hero badge. Defaults to Snowflake if omitted. */
   heroBadgeIcon?: React.ComponentType<{ className?: string }>;
   /** Label for the secondary hero button. Defaults to "All Performance Labels". */
@@ -320,24 +323,28 @@ export default function ProductPageTemplate({ config }: { config: ProductPageCon
               </div>
             </div>
 
-            {/* Right: image */}
-            <div className="relative h-[420px] lg:h-[480px] rounded-t-2xl overflow-hidden">
-              <Image
-                src={config.heroImage}
-                alt={config.heroImageAlt}
-                fill
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-[center_30%]"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2744]/50 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <div className="inline-flex items-center gap-2 bg-[#0F2744]/80 backdrop-blur-sm border border-white/10 rounded-lg px-4 py-2.5">
-                  <Shield className="w-4 h-4 text-[#93C5FD]" />
-                  <span className="text-white text-xs font-semibold">{config.heroImageCaption}</span>
+            {/* Right: static image or optional application carousel */}
+            {config.heroSlides && config.heroSlides.length > 0 ? (
+              <ProductHeroCarousel slides={config.heroSlides} />
+            ) : (
+              <div className="relative h-[420px] lg:h-[480px] rounded-t-2xl overflow-hidden">
+                <Image
+                  src={config.heroImage}
+                  alt={config.heroImageAlt}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  className="object-cover object-[center_30%]"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2744]/50 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="inline-flex items-center gap-2 bg-[#0F2744]/80 backdrop-blur-sm border border-white/10 rounded-lg px-4 py-2.5">
+                    <Shield className="w-4 h-4 text-[#93C5FD]" />
+                    <span className="text-white text-xs font-semibold">{config.heroImageCaption}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

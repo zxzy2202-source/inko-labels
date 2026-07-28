@@ -1,314 +1,204 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight, Sparkles, Droplets, FlaskConical, Apple, Wine, Beer, Pill, PawPrint, Home, Car, Factory, Cpu, Leaf, Award, Clock, Truck, Headphones, FileText, Layers, Zap, Shield, Thermometer, Tag } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Box, CheckCircle2 } from "lucide-react";
+import CatalogGeoSections from "@/components/CatalogGeoSections";
+import { productsGeoContent } from "@/lib/catalog-geo-content";
+import { catalogPaths, priorityApplications } from "@/lib/label-catalog";
+import { getProductCardImage, getProductCardImageAlt } from "@/lib/product-card-images";
 
 export const metadata: Metadata = {
-  title: "Custom Label Products - 40+ Types",
-  description: "Browse 40+ custom label types for B2B buyers: cosmetic, food, beverage, pet food, supplement, industrial labels. Low MOQ from 500 rolls, worldwide shipping from China.",
-  alternates: {
-    canonical: "https://inkolabels.com/products",
-    languages: {
-      "en": "https://inkolabels.com/products",
-      "es": "https://inkolabels.com/es/products",
-      "fr": "https://inkolabels.com/fr/products",
-      "pt": "https://inkolabels.com/pt/products",
-      "de": "https://inkolabels.com/de/products",
-      "ru": "https://inkolabels.com/ru/products",
-      "ja": "https://inkolabels.com/ja/products",
-      "ar": "https://inkolabels.com/ar/products",
-      "x-default": "https://inkolabels.com/products",
-    },
-  },
-  openGraph: {
-    title: "Custom Label Products - 40+ Types | INKO Custom Labels",
-    description: "Browse 40+ custom label types for B2B buyers: cosmetic, food, beverage, pet food, supplement, industrial labels. Low MOQ from 500 rolls, worldwide shipping from China.",
-    url: "https://inkolabels.com/products",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "INKO Custom Labels - 40+ Custom Label Types for B2B Buyers",
-      },
-    ],
-  },
+  title: "Custom Labels by Industry, Material, Performance and Roll Format",
+  description: "Find custom labels by packaging industry, facestock, exposure condition or roll format, then confirm the construction against your actual application.",
+  keywords: ["custom labels", "product labels", "label materials", "performance labels", "custom roll labels"],
+  alternates: { canonical: "https://inkolabels.com/products" },
 };
 
-const breadcrumbSchema = {
+const selectionRows = [
+  ["You know the packaged product", "Start by industry", "Package, contents, storage and application method", "/products/by-industry"],
+  ["You are comparing facestocks", "Start by material", "Container surface, moisture, appearance and finish", "/products/materials"],
+  ["You are solving a failure risk", "Start by performance", "Exposure medium, temperature, time and pass criteria", "/products/performance"],
+  ["You need labels for a line or printer", "Start by roll format", "Core, OD, unwind, liner, gap, sensor and line speed", "/products/roll-labels"],
+];
+
+const productsUrl = "https://inkolabels.com/products";
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inkolabels.com" },
-    { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://inkolabels.com/products" },
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://inkolabels.com" },
+        { "@type": "ListItem", position: 2, name: "Products", item: productsUrl },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": `${productsUrl}#collection`,
+      url: productsUrl,
+      name: "Custom Labels by Industry, Material, Performance and Roll Format",
+      description: "Find custom labels by packaging industry, facestock, exposure condition or roll format, then confirm the construction against the actual application.",
+      mainEntity: { "@id": `${productsUrl}#item-list` },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${productsUrl}#item-list`,
+      name: "Custom label catalog paths",
+      numberOfItems: catalogPaths.length,
+      itemListElement: catalogPaths.map((path, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: path.title,
+        url: `https://inkolabels.com${path.href}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: productsGeoContent.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
   ],
 };
-
-const byIndustry = [
-  { icon: Sparkles, title: "Cosmetic & Skincare", desc: "Foil stamping, soft-touch matte, embossed, spot UV", tags: ["FOIL STAMPING","SOFT TOUCH","EMBOSSED"], href: "/products/cosmetic-labels", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" },
-  { icon: Droplets, title: "Essential Oil Labels", desc: "Oil-resistant, solvent-resistant, luxury finishes", tags: ["OIL-RESISTANT","SOLVENT-RESISTANT","LUXURY"], href: "/products/essential-oil-labels", img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80" },
-  { icon: FlaskConical, title: "Peptide & Small Vial", desc: "Precision labels for small vials and pharma packaging", tags: ["SMALL FORMAT","PRECISE","PHARMA"], href: "/products/peptide-labels", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80" },
-  { icon: Apple, title: "Food Packaging Labels", desc: "FDA-compliant, waterproof, freezer-safe", tags: ["FDA COMPLIANT","WATERPROOF","FREEZER-SAFE"], href: "/products/food-labels", img: "https://images.unsplash.com/photo-1606914501449-5a96b6ce24ca?w=600&q=80" },
-  { icon: Beer, title: "Beverage Bottle Labels", desc: "Wet-strength, ice bucket, condensation-resistant", tags: ["WET-STRENGTH","ICE BUCKET","CONDENSATION-RESISTANT"], href: "/products/beverage-labels", img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" },
-  { icon: Wine, title: "Wine & Spirits Labels", desc: "Luxury finishes, custom shapes, premium aesthetics", tags: ["LUXURY","CUSTOM SHAPE","PREMIUM FINISH"], href: "/products/wine-spirits-labels", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" },
-  { icon: Pill, title: "Supplement Labels", desc: "GMP-compliant, high-tack, variable data printing", tags: ["GMP COMPLIANT","HIGH-TACK","VARIABLE DATA"], href: "/products/supplement-labels", img: "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&q=80" },
-  { icon: PawPrint, title: "Pet Food & Pet Care", desc: "Moisture-resistant, high-tack, BOPP film", tags: ["MOISTURE-RESISTANT","HIGH-TACK","BOPP FILM"], href: "/products/pet-food-labels", img: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80" },
-  { icon: Home, title: "Household & Cleaning", desc: "Chemical-resistant, waterproof, high-tack", tags: ["CHEMICAL-RESISTANT","WATERPROOF","HIGH-TACK"], href: "/products/household-labels", img: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600&q=80" },
-  { icon: Car, title: "Automotive & Lubricant", desc: "Oil and solvent-resistant, durable", tags: ["OIL-RESISTANT","SOLVENT-RESISTANT","DURABLE"], href: "/products/automotive-labels", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" },
-  { icon: Factory, title: "Industrial & Chemical", desc: "Chemical-resistant, high-temperature, durable", tags: ["CHEMICAL-RESISTANT","HIGH-TEMP","DURABLE"], href: "/products/industrial-labels", img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" },
-  { icon: Cpu, title: "Electronics & Battery", desc: "ESD-safe, high-temperature, small format", tags: ["ESD-SAFE","HIGH-TEMP","SMALL FORMAT"], href: "/products/electronics-labels", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" },
-  { icon: Leaf, title: "Agricultural Product", desc: "UV-resistant, weatherproof, outdoor-rated", tags: ["UV-RESISTANT","WEATHERPROOF","OUTDOOR"], href: "/products/agricultural-labels", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80" },
-];
-
-const itemListSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Custom Label Products - INKO Custom Labels",
-  "url": "https://inkolabels.com/products",
-  "numberOfItems": byIndustry.length,
-  "itemListElement": byIndustry.map((p, i) => ({
-    "@type": "ListItem",
-    "position": i + 1,
-    "name": p.title,
-    "description": p.desc,
-    "url": `https://inkolabels.com${p.href}`,
-  })),
-};
-
-const faqItems = [
-  {
-    q: "What is the minimum order quantity (MOQ) for custom labels?",
-    a: "INKO Custom Labels offers a low MOQ starting from 500 rolls per design. This makes us ideal for startups, DTC brands, and B2B buyers who need flexibility without large upfront commitments.",
-  },
-  {
-    q: "How long does it take to produce custom labels?",
-    a: "Standard production lead time is 7-10 business days after artwork approval. Rush orders and samples can be arranged in 3-5 days. DHL/FedEx worldwide shipping is available.",
-  },
-  {
-    q: "What label materials does INKO offer?",
-    a: "We offer 8+ label materials including paper, kraft, white BOPP, clear BOPP, metallic BOPP, PE film, PET film, and thermal transfer labels - covering all major B2B packaging needs.",
-  },
-  {
-    q: "Are INKO labels suitable for food and cosmetic products?",
-    a: "Yes. Our food labels are FDA-compliant and our cosmetic labels meet EU/US cosmetic packaging standards. We are ISO 9001:2015 certified with 15+ years of export experience.",
-  },
-];
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map(f => ({
-    "@type": "Question",
-    "name": f.q,
-    "acceptedAnswer": { "@type": "Answer", "text": f.a },
-  })),
-};
-
-const byMaterial = [
-  { icon: FileText, title: "Paper Labels", href: "/products/paper-labels", desc: "Standard & premium paper" },
-  { icon: Layers, title: "Kraft & Textured Paper", href: "/products/kraft-labels", desc: "Natural & eco-friendly look" },
-  { icon: Sparkles, title: "White BOPP Labels", href: "/products/bopp-labels", desc: "Durable polypropylene film" },
-  { icon: Droplets, title: "Clear BOPP Labels", href: "/products/clear-labels", desc: "No-label look effect" },
-  { icon: Zap, title: "Metallic BOPP Labels", href: "/products/metallic-labels", desc: "Silver & gold metallic film" },
-  { icon: Layers, title: "PE Film Labels", href: "/products/pe-film-labels", desc: "Flexible squeeze containers" },
-  { icon: Shield, title: "PET & Durable Film", href: "/products/pet-film-labels", desc: "High-performance film" },
-  { icon: Tag, title: "Thermal & Transfer", href: "/products/thermal-labels", desc: "Direct thermal & ribbon" },
-];
-
-const specialty = [
-  { icon: Droplets, title: "Waterproof Labels", href: "/products/waterproof-labels" },
-  { icon: FlaskConical, title: "Oil-Resistant Labels", href: "/products/oil-resistant-labels" },
-  { icon: Thermometer, title: "Freezer & Low-Temp", href: "/products/freezer-labels" },
-  { icon: Shield, title: "Chemical-Resistant", href: "/products/chemical-resistant-labels" },
-  { icon: Zap, title: "High-Temperature", href: "/products/high-temp-labels" },
-  { icon: Tag, title: "High-Tack Labels", href: "/products/high-tack-labels" },
-  { icon: Layers, title: "Removable Labels", href: "/products/removable-labels" },
-  { icon: Shield, title: "Tamper-Evident", href: "/products/tamper-evident-labels" },
-  { icon: Droplets, title: "Resealable Wet Wipes", href: "/products/resealable-labels" },
-  { icon: Cpu, title: "Barcode & Variable Data", href: "/products/barcode-labels" },
-  { icon: Tag, title: "Custom Roll Labels", href: "/products/roll-labels" },
-  { icon: Sparkles, title: "Digital Short-Run", href: "/products/short-run-labels" },
-];
 
 export default function ProductsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      {/* Hero */}
-      <section className="bg-[#0F2744] pt-32 pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/50 text-xs mb-6">
-            <Link href="/" className="hover:text-[#E8A020] transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-white/80">Products</span>
+      <section className="bg-[#0F2744] pt-32 pb-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/55">
+            <Link href="/" className="hover:text-[#E8A020]">Home</Link> <span className="px-2">/</span> <span className="text-white">Products</span>
           </nav>
-          <div className="text-[#E8A020] text-xs font-bold tracking-widest uppercase mb-3">Product Catalog</div>
-          <h1 className="font-display text-5xl lg:text-6xl font-black text-white uppercase leading-tight mb-4" style={{ fontFamily: "var(--font-barlow)" }}>
-            Custom Labels<br /><span className="text-[#E8A020]">For Every Industry</span>
-          </h1>
-          <p className="text-white/70 max-w-2xl text-lg mb-8">
-            From cosmetics and food to pet food and industrial - INKO Custom Labels manufactures precision labels for 13+ industries. Low MOQ from 500 rolls, fast turnaround, worldwide B2B shipping.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200 hover:scale-[1.02]" style={{ fontFamily: "var(--font-barlow)" }}>
-              GET A QUOTE <ChevronRight className="w-4 h-4" />
-            </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200">
-              REQUEST FREE SAMPLE
+          <div className="grid items-end gap-10 lg:grid-cols-[1fr_360px]">
+            <div>
+              <h1 className="max-w-5xl font-display text-5xl font-black uppercase leading-[0.95] text-white sm:text-7xl">
+                Find the Right Custom Label Path
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
+                Start with your industry, material question, performance risk or roll requirement. The final facestock, adhesive and process are confirmed against the real package and use conditions.
+              </p>
+            </div>
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 bg-[#E8A020] px-6 py-4 font-bold text-[#0F2744] transition-colors hover:bg-white">
+              Review my application <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Trust Bar */}
-      <section className="bg-[#E8A020] py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            {[
-              { icon: Award, label: "ISO 9001 Certified" },
-              { icon: Clock, label: "MOQ from 500 Rolls" },
-              { icon: Truck, label: "DHL / FedEx Worldwide" },
-              { icon: Headphones, label: "24h Quote Response" },
-            ].map(({ icon: TrustIcon, label }) => (
-              <div key={label} className="flex items-center justify-center gap-2">
-                <TrustIcon className="w-4 h-4 text-[#0F2744]" />
-                <span className="text-[#0F2744] text-xs font-bold uppercase tracking-wide">{label}</span>
-              </div>
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 max-w-3xl">
+            <h2 className="font-display text-4xl font-black uppercase text-[#0F2744]">Four ways to enter the catalog</h2>
+            <p className="mt-3 text-gray-600">Each hub owns one buying intent and routes to focused application pages without duplicating the same generic product copy.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {catalogPaths.map((path) => (
+              <Link key={path.key} href={path.href} className="group grid overflow-hidden rounded-lg border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:border-[#E8A020] hover:shadow-[0_18px_44px_rgba(15,39,68,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8A020] motion-reduce:transform-none sm:grid-cols-[0.82fr_1.18fr]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-gray-100 sm:aspect-auto">
+                  <Image src={getProductCardImage(path.href)} alt={getProductCardImageAlt(path.href)} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none" sizes="(max-width: 640px) 100vw, 40vw" />
+                </div>
+                <div className="flex min-h-[250px] flex-col p-6">
+                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#B8730C]">{path.items.length} routes</span>
+                  <h2 className="mt-4 font-display text-3xl font-black uppercase text-[#0F2744] group-hover:text-[#B8730C]">{path.title}</h2>
+                  <p className="mt-3 text-sm leading-6 text-gray-600">{path.description}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-[#0F2744]">Open this path <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* By Industry */}
-      <section className="py-20 bg-white" aria-labelledby="by-industry-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <div className="text-[#E8A020] text-xs font-bold tracking-widest uppercase mb-2">By Industry</div>
-            <h2 id="by-industry-heading" className="font-display text-3xl font-black text-[#0F2744] uppercase" style={{ fontFamily: "var(--font-barlow)" }}>
-              Industry-Specific Label Solutions
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {byIndustry.map(p => {
-              const Icon = p.icon;
-              return (
-                <Link key={p.href} href={p.href} className="group bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-navy/10 hover:-translate-y-1 transition-all duration-300">
-                  <div className="relative h-44 overflow-hidden">
-                    <Image src={p.img} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0F2744]/60 to-transparent" />
-                    <div className="absolute top-3 left-3 w-8 h-8 rounded-lg bg-[#E8A020] flex items-center justify-center">
-                      <Icon className="w-4 h-4 text-[#0F2744]" />
-                    </div>
+      <section className="bg-[#F4F6F8] py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div>
+            <div className="max-w-3xl">
+              <h2 className="font-display text-4xl font-black uppercase leading-none text-[#0F2744]">Common high-intent starting points</h2>
+              <p className="mt-5 leading-7 text-gray-600">Use these routes when the buyer already knows the application or the production issue that needs to be solved.</p>
+            </div>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {priorityApplications.map((item, index) => (
+                <Link key={item.href} href={item.href} className="group overflow-hidden rounded-lg border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:border-[#E8A020] hover:shadow-[0_18px_44px_rgba(15,39,68,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8A020] motion-reduce:transform-none">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+                    <Image src={getProductCardImage(item.href)} alt={getProductCardImageAlt(item.href)} fill className="object-cover transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transform-none" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw" />
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-bold text-[#0F2744] text-sm mb-1.5 group-hover:text-[#E8A020] transition-colors">{p.title}</h3>
-                    <p className="text-gray-500 text-xs leading-relaxed mb-3">{p.desc}</p>
-                    <div className="flex flex-wrap gap-1">
-                      {p.tags.map(t => <span key={t} className="text-[9px] font-bold tracking-wider text-[#0F2744]/60 bg-gray-100 px-1.5 py-0.5 rounded">{t}</span>)}
+                  <div className="flex min-h-[230px] flex-col p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="font-display text-xl font-black text-[#E8A020]">{String(index + 1).padStart(2, "0")}</span>
+                      <ArrowRight className="mt-1 h-5 w-5 text-[#0F2744] transition-transform group-hover:translate-x-1" />
+                    </div>
+                    <h3 className="mt-4 font-bold text-[#0F2744] group-hover:text-[#B8730C]">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-gray-600">{item.summary}</p>
+                    <div className="mt-auto flex items-start gap-2 border-t border-gray-200 pt-4 text-xs leading-5 text-gray-500">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E8A020]" aria-hidden="true" />
+                      <span>{item.review}</span>
                     </div>
                   </div>
                 </Link>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* By Material */}
-      <section className="py-16 bg-gray-50 border-t border-gray-100" aria-labelledby="by-material-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <div className="text-[#E8A020] text-xs font-bold tracking-widest uppercase mb-2">By Material</div>
-            <h2 id="by-material-heading" className="font-display text-3xl font-black text-[#0F2744] uppercase" style={{ fontFamily: "var(--font-barlow)" }}>
-              Label Materials We Work With
-            </h2>
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex items-start gap-4">
+            <Box className="mt-1 h-8 w-8 shrink-0 text-[#E8A020]" />
+            <div>
+              <h2 className="font-display text-4xl font-black uppercase text-[#0F2744]">Which route should I use?</h2>
+              <p className="mt-2 text-gray-600">Choose the row that best describes what your team already knows.</p>
+            </div>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-            {byMaterial.map(m => {
-              const Icon = m.icon;
-              return (
-                <Link key={m.href} href={m.href} className="group bg-white rounded-xl p-4 border border-gray-200 hover:border-[#E8A020] hover:shadow-md transition-all duration-200 flex flex-col items-center text-center gap-3">
-                  <div className="w-10 h-10 bg-[#0F2744]/5 group-hover:bg-[#E8A020]/10 rounded-full flex items-center justify-center transition-colors">
-                    <Icon className="w-5 h-5 text-[#0F2744] group-hover:text-[#E8A020] transition-colors" />
-                  </div>
-                  <div>
-                    <div className="text-[#0F2744] text-xs font-semibold leading-tight mb-1">{m.title}</div>
-                    <div className="text-gray-400 text-[10px]">{m.desc}</div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Specialty */}
-      <section className="py-16 bg-white border-t border-gray-100" aria-labelledby="specialty-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <div className="text-[#E8A020] text-xs font-bold tracking-widest uppercase mb-2">Performance &amp; Specialty</div>
-            <h2 id="specialty-heading" className="font-display text-3xl font-black text-[#0F2744] uppercase" style={{ fontFamily: "var(--font-barlow)" }}>
-              Specialty Label Solutions
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {specialty.map(s => {
-              const Icon = s.icon;
-              return (
-                <Link key={s.href} href={s.href} className="group bg-gray-50 rounded-xl p-4 border border-gray-200 hover:border-[#E8A020] hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col items-center text-center gap-2">
-                  <div className="w-9 h-9 bg-[#0F2744]/5 group-hover:bg-[#E8A020]/10 rounded-full flex items-center justify-center transition-colors">
-                    <Icon className="w-4 h-4 text-[#0F2744] group-hover:text-[#E8A020] transition-colors" />
-                  </div>
-                  <span className="text-[#0F2744] text-xs font-semibold leading-tight">{s.title}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 bg-gray-50" aria-labelledby="faq-heading">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-[#E8A020] text-xs font-bold tracking-widest uppercase mb-2">FAQ</div>
-          <h2 id="faq-heading" className="font-display text-3xl font-black text-[#0F2744] uppercase mb-8" style={{ fontFamily: "var(--font-barlow)" }}>
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {faqItems.map((faq, i) => (
-              <details key={i} className="bg-white rounded-xl border border-gray-100 overflow-hidden group">
-                <summary className="flex items-center justify-between px-6 py-4 cursor-pointer font-semibold text-[#0F2744] text-sm hover:text-[#E8A020] transition-colors list-none">
-                  {faq.q}
-                  <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-open:rotate-90" />
-                </summary>
-                <div className="px-6 pb-4 text-gray-600 text-sm leading-relaxed">{faq.a}</div>
-              </details>
+          <div className="divide-y divide-gray-200 border-y border-gray-200 sm:hidden">
+            {selectionRows.map(([known, route, prepare, href]) => (
+              <Link key={route} href={href} className="block py-5">
+                <p className="text-xs font-bold uppercase text-[#B8730C]">{route}</p>
+                <h3 className="mt-2 font-bold text-[#0F2744]">{known}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">Prepare: {prepare}</p>
+              </Link>
             ))}
           </div>
+          <div className="hidden overflow-x-auto border-y border-gray-200 sm:block">
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="bg-[#0F2744] text-white">
+                <tr>
+                  <th className="px-5 py-4 font-semibold">What you know</th>
+                  <th className="px-5 py-4 font-semibold">Best route</th>
+                  <th className="px-5 py-4 font-semibold">Information to prepare</th>
+                  <th className="px-5 py-4"><span className="sr-only">Open</span></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {selectionRows.map(([known, route, prepare, href]) => (
+                  <tr key={route} className="hover:bg-gray-50">
+                    <td className="px-5 py-5 font-medium text-[#0F2744]">{known}</td>
+                    <td className="px-5 py-5 text-gray-700">{route}</td>
+                    <td className="px-5 py-5 text-gray-600">{prepare}</td>
+                    <td className="px-5 py-5 text-right"><Link href={href} aria-label={`Open ${route}`} className="inline-flex text-[#B8730C] hover:text-[#0F2744]"><ArrowRight className="h-5 w-5" /></Link></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-[#0F2744]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-display text-4xl font-black text-white uppercase mb-4" style={{ fontFamily: "var(--font-barlow)" }}>
-            Can&apos;t Find What You Need?
-          </h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            We manufacture custom labels for any industry and application. Tell us your requirements and we&apos;ll create the perfect solution.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/contact" className="inline-flex items-center gap-2 bg-[#E8A020] hover:bg-[#d4911c] text-[#0F2744] font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200 hover:scale-[1.02]" style={{ fontFamily: "var(--font-barlow)" }}>
-              REQUEST CUSTOM QUOTE <ChevronRight className="w-4 h-4" />
-            </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-bold px-8 py-4 rounded text-sm uppercase tracking-wide transition-all duration-200">
-              REQUEST FREE SAMPLE
-            </Link>
+      <CatalogGeoSections content={productsGeoContent} />
+
+      <section className="bg-[#E8A020] py-16">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+          <div>
+            <h2 className="font-display text-3xl font-black uppercase text-[#0F2744]">Need a construction recommendation?</h2>
+            <p className="mt-2 max-w-2xl text-[#0F2744]/75">Send the package, contents, environment, quantity, artwork status and roll requirements. Critical performance should be confirmed under defined conditions.</p>
           </div>
+          <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 bg-[#0F2744] px-6 py-3.5 font-bold text-white transition-colors hover:bg-white hover:text-[#0F2744]">
+            Start the review <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
     </>

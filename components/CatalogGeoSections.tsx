@@ -8,11 +8,11 @@ import {
 export default function CatalogGeoSections({ content }: { content: HubGeoContent }) {
   return (
     <>
-      <section className="bg-[#F4F6F8] py-16 sm:py-20">
+      <section id="category-answer" className="scroll-mt-24 bg-[#F4F6F8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#B8730C]">Selection answer</p>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8A5508]">Selection answer</p>
               <h2 className="mt-3 font-display text-3xl font-black uppercase leading-tight text-[#0F2744] sm:text-4xl">
                 {content.answerTitle}
               </h2>
@@ -20,7 +20,7 @@ export default function CatalogGeoSections({ content }: { content: HubGeoContent
             </div>
             <aside className="border-l-4 border-[#E8A020] bg-white p-6" aria-label="Content review information">
               <div className="flex items-center gap-3">
-                <ClipboardCheck className="h-5 w-5 text-[#B8730C]" aria-hidden="true" />
+                <ClipboardCheck className="h-5 w-5 text-[#8A5508]" aria-hidden="true" />
                 <h3 className="font-bold text-[#0F2744]">Content review scope</h3>
               </div>
               <p className="mt-4 text-sm leading-6 text-gray-600">{content.reviewScope}</p>
@@ -43,7 +43,7 @@ export default function CatalogGeoSections({ content }: { content: HubGeoContent
         <section className="bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#B8730C]">Decision guide</p>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8A5508]">Decision guide</p>
               <h2 className="mt-3 font-display text-3xl font-black uppercase leading-tight text-[#0F2744] sm:text-4xl">
                 {content.comparison.title}
               </h2>
@@ -89,12 +89,12 @@ export default function CatalogGeoSections({ content }: { content: HubGeoContent
         </section>
       )}
 
-      <section className="bg-[#F4F6F8] py-16 sm:py-20">
+      <section id="category-faqs" className="scroll-mt-24 bg-[#F4F6F8] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-start gap-4">
-            <HelpCircle className="mt-1 h-7 w-7 shrink-0 text-[#B8730C]" aria-hidden="true" />
+            <HelpCircle className="mt-1 h-7 w-7 shrink-0 text-[#8A5508]" aria-hidden="true" />
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#B8730C]">Buyer questions</p>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8A5508]">Buyer questions</p>
               <h2 className="mt-3 font-display text-3xl font-black uppercase leading-tight text-[#0F2744] sm:text-4xl">Frequently asked questions</h2>
             </div>
           </div>

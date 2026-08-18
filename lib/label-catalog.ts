@@ -11,6 +11,7 @@ export type CatalogPath = {
   shortTitle: string;
   href: string;
   description: string;
+  coreValue: string;
   prompt: string;
   items: CatalogItem[];
 };
@@ -60,17 +61,24 @@ const rolls: CatalogItem[] = [
   { title: "Direct Thermal Labels", href: "/products/thermal-labels", summary: "Heat-sensitive labels for on-demand variable information without a ribbon.", review: "Printer model, heat sensitivity, storage, abrasion, moisture, top coating, core and sensing." },
   { title: "Multi-SKU Short-Run Labels", href: "/products/multi-sku-short-run-labels", summary: "Version-controlled label supply for multiple products and languages.", review: "SKU matrix, artwork status, quantities, change control and packing identity." },
   { title: "Custom Printed Roll Labels", href: "/products/custom-printed-roll-labels", summary: "Printed pressure-sensitive labels supplied in rolls.", review: "Label size, material, quantity, core, roll diameter, unwind and packing." },
-  { title: "Machine-Ready Roll Labels", href: "/capabilities/machine-ready-roll-labels", summary: "Roll specifications prepared around automatic applicator requirements.", review: "Applicator, line speed, core, OD, unwind, liner, gap, sensor and container." },
   { title: "Blank Roll Labels", href: "/products/blank-roll-labels", summary: "Blank labels for thermal transfer, barcode and on-demand printing.", review: "Printer, ribbon, facestock, liner, sensing, core and roll diameter." },
   { title: "Sheet Labels", href: "/products/sheet-labels", summary: "Sheet-format labels for manual application, trials and project-specific use.", review: "Sheet size, printer or hand application, die shape, material and quantity." },
 ];
 
 export const catalogPaths: CatalogPath[] = [
-  { key: "industry", title: "Custom Labels by Industry", shortTitle: "By Industry", href: "/products/by-industry", description: "Start with the product, package and failure risks your team already understands.", prompt: "Tell us what you package and where the label must perform.", items: industries },
-  { key: "materials", title: "Label Materials", shortTitle: "By Material", href: "/products/materials", description: "Compare paper, BOPP, PET and specialty facestocks without treating material names as performance guarantees.", prompt: "Share the container, surface and visual direction before choosing a facestock.", items: materials },
-  { key: "performance", title: "Performance & Specialty Labels", shortTitle: "By Performance", href: "/products/performance", description: "Define the exposure conditions behind water, oil, freezer, chemical and security requirements.", prompt: "Specify the medium, temperature, contact method, time and pass criteria.", items: performance },
-  { key: "rolls", title: "Roll Labels & Printing Format", shortTitle: "By Roll Format", href: "/products/roll-labels", description: "Match roll construction and packing to manual use, on-demand printing or an automatic applicator.", prompt: "Send core, roll diameter, unwind, gap, liner, sensor and line information.", items: rolls },
-];
+ { key: "industry", title: "Custom Labels by Industry", shortTitle: "By Industry", href: "/products/by-industry", description: "Start with the product, package and failure risks your team already understands.", coreValue: "Choose a label route around the package, contents and production environment you already know.", prompt: "Tell us what you package and where the label must perform.", items: industries },
+   { key: "materials", title: "Label Materials", shortTitle: "By Material", href: "/products/materials", description: "Compare paper, BOPP, PET and specialty facestocks without treating material names as performance guarantees.", coreValue: "Compare facestocks by container, exposure and finish before a material choice reaches production.", prompt: "Share the container, surface and visual direction before choosing a facestock.", items: materials },
+   { key: "performance", title: "Performance & Specialty Labels", shortTitle: "By Performance", href: "/products/performance", description: "Define the exposure conditions behind water, oil, freezer, chemical and security requirements.", coreValue: "Turn a failure risk into a testable label brief with clear exposure conditions and pass criteria.", prompt: "Specify the medium, temperature, contact method, time and pass criteria.", items: performance },
+   { key: "rolls", title: "Roll Labels & Printing Format", shortTitle: "By Roll Format", href: "/products/roll-labels", description: "Match roll construction and packing to manual use, on-demand printing or an automatic applicator.", coreValue: "Get roll dimensions, sensing and packing aligned with the printer or applicator before production.", prompt: "Send core, roll diameter, unwind, gap, liner, sensor and line information.", items: rolls },
+ ];
+
+/** Product detail entries are derived from the catalog so routes and sitemap share one source. */
+export const catalogProductItems = catalogPaths.flatMap((path) => path.items)
+  .filter((item) => item.href.startsWith("/products/"));
+
+export const catalogProductSlugs = catalogProductItems.map((item) =>
+  item.href.slice("/products/".length),
+);
 
 function findCatalogItem(href: string) {
   const item = catalogPaths.flatMap((path) => path.items).find((entry) => entry.href === href);
@@ -81,6 +89,7 @@ function findCatalogItem(href: string) {
 
   return item;
 }
+
 
 export const priorityApplications = [
   { title: "Multi-Brand Machine-Ready Supply", href: "/solutions/oem-odm-label-supply", summary: "A controlled supply route for OEM, ODM and contract manufacturing programs.", review: "Customer and SKU matrix, approval chain, production dates, roll specifications and packing identity." },

@@ -1,4 +1,4 @@
-export type LocalizedCatalogLocale = "fr" | "de" | "pt" | "ru" | "ja" | "ar";
+export type LocalizedCatalogLocale = "es" | "fr" | "de" | "pt" | "ru" | "ja" | "ar";
 
 type CatalogCopy = {
   metaTitle: string;
@@ -24,6 +24,52 @@ type CatalogCopy = {
 };
 
 export const localizedProductCatalogCopy: Record<LocalizedCatalogLocale, CatalogCopy> = {
+  es: {
+    metaTitle: "Catálogo de Etiquetas Personalizadas | INKO",
+    metaDescription: "Explore etiquetas personalizadas para cosmética, alimentos, bebidas, mascotas, industria y materiales BOPP, papel, PET y especiales.",
+    eyebrow: "Catálogo de aplicaciones",
+    heroTitle: "Etiquetas personalizadas para cada envase y aplicación",
+    heroDescription: "Compare aplicaciones, materiales y requisitos de rendimiento antes de enviar su envase, arte y especificaciones de producción.",
+    briefInputs: [
+      { label: "Envase y superficie", detail: "Vidrio, PET, PP, aluminio o pouch" },
+      { label: "Contenido y exposición", detail: "Agua, aceite, químicos, frío o abrasión" },
+      { label: "Acabado visual", detail: "Papel, BOPP, transparente o metalizado" },
+      { label: "Aplicación y rollo", detail: "Manual, automático, núcleo y sentido" },
+    ],
+    industryEyebrow: "Aplicaciones de empaque",
+    industryTitle: "Etiquetas por industria",
+    industryDescription: "Elija el tipo de producto y revise las condiciones de envase, exposición y acabado que debe definir.",
+    industryTag: "Por industria",
+    industryDescriptions: [
+      "Cuidado de la piel, maquillaje, perfumes y envases de belleza",
+      "Frascos cuentagotas, aromaterapia y productos de bienestar",
+      "Tarros, botellas, bolsas y alimentos refrigerados",
+      "Agua, jugos, bebidas energéticas y botellas refrigeradas",
+      "Vitaminas, proteínas y productos nutracéuticos",
+      "Alimentos, suplementos y productos para mascotas",
+      "Limpiadores, detergentes y envases domésticos",
+      "Manufactura, logística, trazabilidad y superficies exigentes",
+      "Piezas, lubricantes y fluidos con exposición definida",
+    ],
+    materialEyebrow: "Construcción y acabado",
+    materialTitle: "Etiquetas por material y desempeño",
+    materialDescription: "La elección final depende del envase real, el contenido, el método de aplicación y las condiciones de uso.",
+    materialTag: "Por material",
+    materialDescriptions: [
+      "Papel blanco brillante, mate y opciones táctiles",
+      "Película opaca para envases curvos y húmedos",
+      "Efecto sin etiqueta con planificación de tinta blanca",
+      "Efectos dorados, plateados y especiales sujetos a prueba",
+      "Papel kraft natural para marcas artesanales y especiales",
+      "Para agua, condensación y cambios de temperatura definidos",
+      "Construcciones revisadas para aplicación y almacenamiento en frío",
+      "Material y protección evaluados según el químico y el contacto",
+    ],
+    viewDetails: "Ver detalles",
+    ctaTitle: "¿No encuentra la opción que busca?",
+    ctaDescription: "Comparta el envase, el contenido, el tamaño, la cantidad de versiones y las condiciones de uso. Le ayudaremos a definir una construcción adecuada.",
+    ctaLabel: "Solicitar una revisión",
+  },
   fr: {
     metaTitle: "Catalogue d'étiquettes personnalisées | INKO",
     metaDescription: "Découvrez des étiquettes personnalisées pour cosmétiques, aliments, boissons, produits pour animaux et applications industrielles en papier, BOPP et films.",
